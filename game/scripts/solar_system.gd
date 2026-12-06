@@ -1,8 +1,9 @@
 extends Node3D
 # ---------------------------------------------------------------------------
 # SolarSystem – 3D mapa Slnečnej sústavy (verzia 0.1).
-# Zatiaľ len Slnko v strede, hviezdne pozadie a raketa, ktorú hráč riadi
-# myšou. Planéty pribudnú v ďalšej verzii (data/bodies.json).
+# Slnko v strede, planéty ako jednoduché farebné gule na kruhových dráhach,
+# hviezdne pozadie a raketa, ktorú hráč riadi myšou. Veľkosti a vzdialenosti
+# nie sú v mierke. Údaje o telesách sú v data/bodies.json.
 # ---------------------------------------------------------------------------
 
 const Models = preload("res://scripts/models.gd")
@@ -17,6 +18,9 @@ var cam: Camera3D
 var view: String = "title"         # title | map
 var map_zoom: float = 1.0          # 1 = celá sústava, 0.3 = priblížené k rakete
 var steering: bool = false         # hráč drží tlačidlo myši
+var frozen: bool = false           # pri otvorenom paneli planéty sa sústava zastaví
+var _near_id: String = ""          # pri ktorom telese raketa stojí
+var _near_prev: Vector3 = Vector3.ZERO
 var nodes: Dictionary = {}         # id -> {pivot, body, angle}
 var rocket: Node3D
 var _flame: Node3D
@@ -174,6 +178,23 @@ func on_screen(world: Vector3) -> bool:
 	return not cam.is_position_behind(world)
 
 
+# Pri ktorom telese je raketa práve dosť blízko ("" = pri žiadnom).
+func near_body() -> String:
+	var best: String = ""
+	var best_gap: float = 0.0
+	for id in nodes:
+		var p: Vector3 = body_pos(id)
+		var gap: float = Vector2(p.x - _ship.x, p.z - _ship.z).length() - (body_radius(id) + 2.4)
+		if gap < best_gap:
+			best_gap = gap
+			best = str(id)
+	return best
+
+
+func ship_pos() -> Vector3:
+	return rocket.position
+
+
 func show_title() -> void:
 	view = "title"
 
@@ -201,13 +222,14 @@ func _process(delta: float) -> void:
 	for id in nodes:
 		var n: Dictionary = nodes[id]
 		var period: float = float(n["body"].get("period", 0.0))
-		if period > 0.0:
+		if period > 0.0 and not frozen:
 			n["angle"] = float(n["angle"]) + delta * 0.4 * TAU / period
 			_place(id)
 		n["pivot"].rotate_y(delta * 0.3)
 
 	if view == "map":
-		_update_pilot(delta)
+		if not frozen:
+			_update_pilot(delta)
 		var zt: float = (1.0 - map_zoom) / (1.0 - MIN_ZOOM)
 		_cam_look = OVERVIEW_LOOK * map_zoom + Vector3(_ship.x, 0.0, _ship.z) * zt
 		_cam_pos = _cam_look + (OVERVIEW_POS - OVERVIEW_LOOK) * map_zoom
@@ -223,6 +245,17 @@ func _process(delta: float) -> void:
 
 # Kým hráč drží tlačidlo myši, raketa letí za kurzorom.
 func _update_pilot(delta: float) -> void:
+	# keď raketa stojí pri planéte, planéta ju unáša so sebou po dráhe
+	var near: String = near_body()
+	if near != _near_id:
+		_near_id = near
+		if near != "":
+			_near_prev = body_pos(near)
+	if near != "":
+		var now: Vector3 = body_pos(near)
+		if not steering:
+			_ship += Vector3(now.x - _near_prev.x, 0.0, now.z - _near_prev.z)
+		_near_prev = now
 	var desired: Vector3 = Vector3.ZERO
 	if steering:
 		var goal: Vector3 = _mouse_on_plane()

@@ -4,5 +4,15 @@
   "title_sub": "Nasadni do rakety a spolu s robotom Astrom preskúmaj Slnečnú sústavu.",
   "title_play": "Hrať",
   "title_quit": "Koniec",
-  "version": "verzia 0.1"
+  "version": "verzia 0.2",
+  "next": "Ďalej",
+  "intro_1": "Ahoj! Som Astrom, palubný robot tvojej rakety. Vitaj na palube!",
+  "intro_2": "Pred nami je celá Slnečná sústava – Slnko a osem planét na svojich dráhach.",
+  "intro_3": "Raketu riadiš ty: klikni do vesmíru a drž tlačidlo myši – poletíme tým smerom. Keď priletíme k planéte, môžeme ju preskúmať.",
+  "map_hint": "Leť k niektorej planéte. Keď budeš pri nej, klikni na Preskúmať.",
+  "explore": "Preskúmať: {name}",
+  "leave": "← Odletieť na mapu",
+  "soon_title": "Čoskoro",
+  "soon_text": "Objavy, sondy, kvíz a pristátie na povrchu pripravujeme v ďalšej verzii.",
+  "after_leave": "Kam poletíme teraz?"
 }

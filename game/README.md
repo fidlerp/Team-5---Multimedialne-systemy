@@ -3,35 +3,35 @@
 Edukačná hra o Slnečnej sústave pre žiakov základnej školy (Godot 4.3 alebo
 novší, overené v 4.5). Spustenie: v Godote **Import** → `project.godot` → **F5**.
 
-## Verzia 0.1 – základ mapy
+## Verzia 0.2 – planéty a prvé preskúmanie
 
-Prvý návrh mapy Slnečnej sústavy: úvodná obrazovka a 3D mapa so Slnkom,
-hviezdnym pozadím a raketou.
+Na mape pribudlo osem planét na svojich dráhach, robot Astrom hráča privíta
+a vedie a pri každej planéte sa dá otvoriť jej panel.
 
 |Úloha|Čo je hotové|
 |-|-|
-|#79 Implementovať mapu Slnečnej sústavy|3D scéna so Slnkom v strede a hviezdnym pozadím, kamera nad sústavou, priblíženie kolieskom myši|
-|#52 Navrhnúť robota a vesmírnu loď|3D model rakety (`visuals/rocket.tscn`) s plameňom pri lete, robot Astrom na úvodnej obrazovke|
-|#53 Navrhnúť obrazovky a navigáciu|úvodná obrazovka s tlačidlami Hrať a Koniec|
+|#79 Implementovať mapu Slnečnej sústavy|Slnko a 8 planét na kruhových dráhach (jednofarebné gule, Saturn s prstencom), štítky s menami|
+|#48 Navrhnúť príbeh vesmírnej expedície|úvodný rozhovor s robotom Astromom a rady na mape|
+|#49 Navrhnúť planetárne misie a postup hráča|tlačidlo Preskúmať pri planéte a panel planéty (typ, meno, krátky popis, poznámka robota)|
 
 Ovládanie: na mape klikni a drž – raketa letí za kurzorom. Koliesko myši mapu
-priblíži.
+priblíži. Pri planéte klikni na **Preskúmať**, späť na mapu cez **Odletieť na mapu**.
 
-Pripravujeme: planéty a ich dráhy, rozhovory s robotom, navigáciu na mape,
-preskúmavanie planét.
+Pripravujeme: objavy na planétach, sondy, kvízy, vesmírny denník, pristátie
+na povrchu.
 
 ## Štruktúra projektu
 
 |Súbor|Úloha|
 |-|-|
-|`main.tscn`, `scripts/main.gd`|úvodná obrazovka a prechod na mapu|
+|`main.tscn`, `scripts/main.gd`|úvodná obrazovka, mapa a panel planéty|
 |`scripts/solar\_system.gd`|3D mapa a riadenie rakety|
 |`scripts/game.gd`|autoload `Game`: načíta texty a telesá z `data/`|
 |`scripts/models.gd`, `visuals/`|3D modely rakety a robota (upravuje grafik)|
-|`scripts/astrom.gd`|robot Astrom nakreslený kódom|
+|`scripts/astrom.gd`, `scripts/speech.gd`|robot Astrom nakreslený kódom a jeho bublina s textom|
 |`scripts/ui.gd`|farby, tlačidlá a panely rozhrania|
 |`data/texts.json`|texty v hre|
-|`data/bodies.json`|telesá na mape (zatiaľ len Slnko)|
+|`data/bodies.json`|Slnko a planéty: veľkosť, dráha, farba, popis a poznámka robota|
 
 ## Autori
 
