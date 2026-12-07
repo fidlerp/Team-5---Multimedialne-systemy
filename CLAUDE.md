@@ -86,7 +86,9 @@ Assets/          starý priečinok, zatiaľ nepresúvať
 
 ## Git a úlohy
 
-- Hlavná vetva `main`. Nová práca na vetve `feature/kratky-popis`, potom Pull Request.
+- Hlavná vetva `main` musí byť **vždy hrateľná**. Priamo do nej necommituj –
+  nová práca ide na vetvu `feature/kratky-popis` a do `main` cez Pull Request
+  (postup nižšie v časti „Testovanie a merge“).
 - Formát commitov (podľa doterajšej histórie):
   - `[Hra] Verzia 0.3 – objavy a denník (refs #12 #34)` – zmeny v hre
   - `[DOC] Návrh obrazoviek – úprava (#53)` – dokumentácia
@@ -112,12 +114,43 @@ Assets/          starý priečinok, zatiaľ nepresúvať
   (`gh issue list --state all`) – v minulosti vznikali duplicity.
 - Vytvorenie Issue, presun karty alebo zatvorenie úlohy najprv ukáž
   používateľovi a urob to až po jeho súhlase.
-- Na začiatku práce sa pozri, čo je v **To-Do** a **In progress**; po dokončení
-  presuň kartu do **Testing** (hotové, treba vyskúšať) a do **Done** až po overení.
+- Na začiatku práce sa pozri, čo je v **To-Do** a **In progress**. Po dokončení
+  ide karta do **Testing**, do **Done** až po teste a merge (pozri nižšie).
 - Na všetko toto (príkazy `gh`) použi skill **github-ulohy**.
   Potrebuješ prihlásené GitHub CLI so scope `project`: `gh auth login`,
   prípadne `gh auth refresh -s project`. Prihlasuje sa človek sám –
   nikdy si nepýtaj tokeny ani kódy.
+
+## Testovanie a merge (Pull Request)
+
+Kód sa do `main` dostane až po tom, čo ho **iný člen tímu (tester)** spustil a overil.
+
+1. **Programátor** dokončí prácu na vetve `feature/…`, pushne ju a otvorí
+   Pull Request do `main`. Popis podľa šablóny `.github/pull_request_template.md`:
+   čo sa zmenilo, `closes #číslo` pre každú dokončenú úlohu a **zoznam vecí na
+   otestovanie** (konkrétne kroky v hre, ktoré má tester prejsť).
+   Kartu presunie do **Testing**.
+2. **Tester** si v GitHub Desktop prepne na vetvu PR, spustí hru v Godote (F5)
+   a prejde zoznam. Skontroluje aj texty (slovenčina, primeranosť veku, žiadne
+   známky ani body) a že sa nič staré nepokazilo.
+3. **Funguje:** tester dá v PR **Approve** a urobí **Merge** (Squash alebo
+   Merge commit). Issues s `closes #` sa zatvoria samé, karta ide do **Done**.
+   Vetvu po merge zmaže.
+4. **Nefunguje:** tester napíše do PR, čo presne nejde (kroky, čo čakal, čo sa
+   stalo, ideálne snímka). Karta sa vráti do **In progress**, programátor
+   opraví chybu v tej istej vetve a znovu presunie kartu do Testing.
+5. Autor svoj vlastný PR nemerguje. Výnimka: drobné úpravy dokumentácie
+   (`[DOC]`) – tie môže zlúčiť autor sám.
+
+Ako má pomáhať Claude:
+- **Programátorovi:** pred otvorením PR skontroluje `git diff` proti `main`,
+  vypíše, ktoré úlohy zmena uzatvára, a pripraví popis PR so zoznamom na
+  otestovanie. PR vytvorí cez `gh pr create` až po súhlase.
+- **Testerovi:** podľa PR (`gh pr view <číslo>`, `gh pr diff <číslo>`) vysvetlí,
+  čo sa zmenilo a čo skontrolovať, prepne vetvu (`gh pr checkout <číslo>`)
+  a pomôže napísať zistenia. Approve a merge robí tester sám alebo Claude
+  (`gh pr review --approve`, `gh pr merge`) až na jeho výslovný pokyn.
+- Podrobné príkazy sú v skille **github-ulohy**.
 
 ## Po každej verzii hry
 

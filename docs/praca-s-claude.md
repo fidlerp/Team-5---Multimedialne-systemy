@@ -32,6 +32,8 @@ Píš po slovensky a konkrétne, ideálne s číslom úlohy z GitHub Projectu:
 - „Čo je v Projecte v stave To-Do?“ → použije skill `github-ulohy`
 - „Vytvor issue na zvuky pri lete rakety.“ → skontroluje duplicity, navrhne názov, po súhlase vytvorí
 - „Presuň #74 do Testing.“ → presunie kartu na boarde
+- „Mám hotovo, priprav pull request.“ → skontroluje zmeny, napíše popis so zoznamom na otestovanie
+- (tester) „Čo treba otestovať v PR #5?“ → vysvetlí zmeny a prepne vetvu; po teste „schváľ a zmerguj“
 
 Pred commitom si pozri, čo Claude zmenil (GitHub Desktop ukáže rozdiely).
 Hru po zmene vždy spusti v Godote (F5) a skontroluj.
@@ -39,6 +41,8 @@ Hru po zmene vždy spusti v Godote (F5) a skontroluj.
 ## Pravidlá v tíme
 
 - Pracuj na vlastnej vetve `feature/…`, do `main` cez Pull Request.
+- Pull Request merguje **tester** po tom, čo hru vyskúšal – nie autor
+  (postup v `CLAUDE.md`, časť „Testovanie a merge“).
 - Na začiatku práce `git pull`, aby si nepracoval na starom stave.
 - Keď Claude niečo urobí zle opakovane, oprav pravidlo v `CLAUDE.md` alebo
   v skille – pomôže to celému tímu.

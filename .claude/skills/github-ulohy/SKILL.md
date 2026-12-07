@@ -1,6 +1,6 @@
 ---
 name: github-ulohy
-description: Práca s úlohami (Issues) a boardom GitHub Project tímu – zistenie stavu, výber ďalšej úlohy, vytvorenie nového Issue bez duplicít, presun karty medzi stĺpcami (Backlog, To-Do, In progress, Testing, Done), zatvorenie úlohy. Použi pri „čo mám robiť ďalej“, „vytvor issue“, „presuň na Done“, „aký je stav boardu“.
+description: Práca s úlohami (Issues) a boardom GitHub Project tímu – zistenie stavu, výber ďalšej úlohy, vytvorenie nového Issue bez duplicít, presun karty medzi stĺpcami (Backlog, To-Do, In progress, Testing, Done), zatvorenie úlohy, Pull Request na otestovanie a test/merge PR testerom. Použi pri „čo mám robiť ďalej“, „vytvor issue“, „presuň na Done“, „aký je stav boardu“, „otvor PR“, „otestuj PR #…“.
 ---
 
 # Úlohy a board v GitHube
@@ -95,6 +95,61 @@ Ak by presun prekročil limit In progress (3), upozorni ho.
 - Vetva `feature/kratky-popis`, Pull Request do `main`.
 - Commit: `refs #číslo` počas práce, `closes #číslo` keď je hotová.
 - Komentár k Issue o postupe: `gh issue comment <číslo> --body "…"`.
+
+## 6. Pull Request – programátor (práca hotová)
+
+Postup a pravidlá sú v `CLAUDE.md`, časť „Testovanie a merge“.
+
+1. Skontroluj, čo ide do PR:
+   ```
+   git fetch origin
+   git log --oneline origin/main..HEAD
+   git diff origin/main...HEAD --stat
+   ```
+   Upozorni na súbory, ktoré tam nepatria (`.godot/`, exporty, osobné súbory).
+2. Pripomeň aktualizáciu dokumentácie – ak ide o novú verziu, skill `nova-verzia`.
+3. Priprav popis podľa `.github/pull_request_template.md`: čo sa zmenilo,
+   `closes #…`, **konkrétne kroky na otestovanie** (čo kliknúť, čo má nastať).
+   Zapíš ho do súboru, ukáž používateľovi a po súhlase:
+   ```
+   git push -u origin HEAD
+   gh pr create --base main --title "[Hra] …" --body-file pr-popis.md
+   ```
+   Pomocný súbor `pr-popis.md` potom zmaž (necommitovať).
+4. Karty uzatváraných úloh presuň do **Testing** (bod 3) a povedz používateľovi,
+   nech dá testerovi vedieť (číslo PR).
+
+## 7. Pull Request – tester
+
+1. Prehľad otvorených PR a detail:
+   ```
+   gh pr list
+   gh pr view <číslo>
+   gh pr diff <číslo>
+   ```
+   Vysvetli testerovi jednoducho, čo sa zmenilo a čo má skontrolovať
+   (zoznam z PR + čo môže ovplyvniť zmena v kóde).
+2. Prepnutie na vetvu PR (alebo v GitHub Desktop: Current branch):
+   ```
+   gh pr checkout <číslo>
+   ```
+   Tester spustí hru v Godote (F5) a prejde zoznam. Claude hru nespustí za neho.
+3. Výsledok – vždy až na výslovný pokyn testera:
+   - **OK:**
+     ```
+     gh pr review <číslo> --approve --body "Otestované: …"
+     gh pr merge <číslo> --squash --delete-branch
+     ```
+     Over, že sa Issues zatvorili a karty sú v **Done**; ak nie, presuň ich.
+   - **Chyba:**
+     ```
+     gh pr review <číslo> --request-changes --body-file zistenia.md
+     ```
+     Zistenia: kroky, čo sa malo stať, čo sa stalo. Kartu vráť do **In progress**.
+4. Po teste sa vráť na `main` a stiahni novinky: `git switch main` a `git pull`.
+
+Autor nemerguje vlastný PR (výnimka: drobné `[DOC]` úpravy).
+Ak GitHub odmietne `--approve` vlastného PR, je to správne – musí to urobiť iný člen tímu.
 
 ## PowerShell (Windows) – ak treba skript
 
