@@ -60,6 +60,10 @@ Konkrétne úlohy sú evidované v GitHub Projects.
 
 **[GitHub Project – Téma 8: Astronómia](https://github.com/users/fidlerp/projects/5)**
 
+## 🤖 Práca s Claude
+
+Tím používa pri vývoji Claude Code. Pravidlá projektu sú v [`CLAUDE.md`](CLAUDE.md), tímové postupy v [`.claude/skills/`](.claude/skills/README.md) a návod na začiatok v [`docs/praca-s-claude.md`](docs/praca-s-claude.md).
+
 ## 👥 Projektový tím
 
 **Tím 5 – Multimediálne systémy**
