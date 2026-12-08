@@ -4,16 +4,20 @@ extends Node
 #   úvodná obrazovka → mapa Slnečnej sústavy → panel planéty
 # Na mape vedie hráča robot Astrom. Keď raketa priletí k planéte, objaví sa
 # tlačidlo Preskúmať a otvorí sa jednoduchý panel planéty.
+# Verzia 0.3: ak má planéta v JSON kľúč "landing", z panela sa dá pristáť
+# na povrchu (scripts/surface.gd) a odštartovať späť do panela.
 # ---------------------------------------------------------------------------
 
 const UI = preload("res://scripts/ui.gd")
 const SolarSystem = preload("res://scripts/solar_system.gd")
 const Astrom = preload("res://scripts/astrom.gd")
 const Speech = preload("res://scripts/speech.gd")
+const Surface = preload("res://scripts/surface.gd")
 
 var solar
 var speech
-var state: String = "title"        # title | map | planet
+var surface                        # povrch planéty počas pristátia (surface.gd)
+var state: String = "title"        # title | map | planet | surface
 var current: String = ""           # id telesa, ktoré hráč skúma
 var root: Control
 var marker_layer: Control
@@ -186,13 +190,18 @@ func _open_planet() -> void:
 	var id: String = str(explore.get_meta("id", ""))
 	if id == "":
 		return
-	state = "planet"
 	current = id
 	solar.frozen = true
 	solar.steering = false
 	# kamera sa priblíži k planéte (raketa stojí pri nej)
 	_zoom_before = solar.map_zoom
 	solar.map_zoom = solar.MIN_ZOOM
+	_show_planet(id)
+
+
+# Postaví panel planéty (po otvorení aj po návrate z povrchu).
+func _show_planet(id: String) -> void:
+	state = "planet"
 	marker_layer.visible = false
 	var b: Dictionary = _body(id)
 	UI.clear(panel_layer)
@@ -220,6 +229,10 @@ func _open_planet() -> void:
 		# planéta má podrobný obsah – panel siaha po spodok obrazovky a má záložky
 		panel.anchor_bottom = 1.0
 		panel.offset_bottom = -20
+		if detail.has("landing"):
+			var land = UI.button(Game.t("land"), "good", 16)
+			land.pressed.connect(_land)
+			vb.add_child(land)
 		_build_tabs(vb, detail)
 		speech.hint(str(b.get("astrom", "")))
 		return
@@ -237,6 +250,36 @@ func _leave_planet() -> void:
 	solar.map_zoom = _zoom_before
 	_enter_map()
 	speech.hint(Game.t("after_leave"))
+
+
+# --- pristátie na povrchu --------------------------------------------------------
+# Povrch má vlastnú kameru a prostredie; mapa sa medzitým skryje.
+
+func _land() -> void:
+	var landing: Dictionary = Game.planet(current).get("landing", {})
+	if landing.is_empty() or surface != null:
+		return
+	state = "surface"
+	UI.clear(panel_layer)
+	solar.visible = false
+	surface = Surface.new()
+	surface.landing = landing
+	surface.speech = speech
+	surface.ui = panel_layer
+	surface.finished.connect(_surface_done)
+	add_child(surface)
+
+
+func _surface_done() -> void:
+	var back: String = str(surface.landing.get("back", ""))
+	surface.queue_free()
+	surface = null
+	UI.clear(panel_layer)
+	solar.visible = true
+	solar.cam.make_current()
+	_show_planet(current)
+	if back != "":
+		speech.hint(back)
 
 
 # --- záložky planéty: Fakty, Predstavy, Sondy, Kvíz ------------------------------

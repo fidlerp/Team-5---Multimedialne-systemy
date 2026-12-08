@@ -86,5 +86,70 @@
       "explain": "Oblaky Venuše sú také husté, že cez ne nevidno. Radarové vlny nimi prejdú a odrazia sa od povrchu."
     }
   ],
-  "quiz_done": "Výborne! Všetky otázky o Venuši máš za sebou. Môžeš si ich prejsť znova alebo odletieť k ďalšej planéte."
+  "quiz_done": "Výborne! Všetky otázky o Venuši máš za sebou. Môžeš si ich prejsť znova alebo odletieť k ďalšej planéte.",
+  "landing": {
+    "duration": 150,
+    "warn_at": 0.2,
+    "intro": [
+      "Pristáli sme na povrchu Venuše! Je tu horúco, šero a všade naokolo je hustý oranžový opar.",
+      "Štít lode nás chráni pred horúčavou a obrovským tlakom, ale nie navždy. Sonda Venera 13 tu v roku 1982 vydržala 127 minút – potom prestala fungovať.",
+      "Klikni na otázniky a ja ti poviem, čo vidíme. Štít lode sleduj vpravo hore."
+    ],
+    "warn": "Pozor, štít lode už slabne! Ešte chvíľu tu môžeme zostať, potom loď sama odštartuje.",
+    "empty": "Štít je vyčerpaný, štartujeme! Nevadí – aj Venera 13 tu vydržala iba 127 minút. Aj tak sme toho veľa videli.",
+    "all_done": "Všetky otázniky sú preskúmané! Môžeme ešte chvíľu zostať, alebo odštartovať.",
+    "back": "Sme späť pri Venuši. Už vieš, prečo tam zatiaľ nebol žiadny človek?",
+    "spots": [
+      {
+        "id": "rocks",
+        "prop": "rock",
+        "pos": [-3.6, 1.0, 0.5],
+        "title": "Ploché kamene",
+        "text": [
+          "Takéto ploché kamene odfotila sonda Venera 9 v roku 1975. Bola to úplne prvá fotka z povrchu inej planéty.",
+          "Kamene sú zvyšky stuhnutej lávy, ktorá kedysi vytiekla zo sopiek."
+        ]
+      },
+      {
+        "id": "volcano",
+        "prop": "volcano",
+        "pos": [-28.0, 17.0, -80.0],
+        "title": "Sopka",
+        "text": [
+          "Tam v opare je sopka. Venuša má viac sopiek ako ktorákoľvek iná planéta.",
+          "Najvyššia sopka na Venuši sa volá Maat Mons a má asi 8 km."
+        ]
+      },
+      {
+        "id": "sky",
+        "prop": "",
+        "pos": [16.0, 12.0, -38.0],
+        "title": "Obloha",
+        "text": [
+          "Je deň, a predsa je tu šero. Slnečné svetlo musí prejsť cez veľmi hrubé oblaky.",
+          "Oblaky prepustia hlavne oranžové svetlo. Takú farbu ukázali prvé farebné fotky z povrchu, ktoré poslala Venera 13."
+        ]
+      },
+      {
+        "id": "thermometer",
+        "prop": "thermometer",
+        "pos": [1.4, 2.0, 2.2],
+        "title": "Teplomer",
+        "text": [
+          "Teplomer ukazuje asi 465 °C! Roztopilo by sa tu aj olovo.",
+          "A v noci je tu rovnako horúco ako cez deň. Hustý vzduch drží teplo ako hrubá perina."
+        ]
+      },
+      {
+        "id": "pressure",
+        "prop": "gauge",
+        "pos": [5.6, 2.2, 1.6],
+        "title": "Tlakomer",
+        "text": [
+          "Tlakomer ukazuje, že vzduch tu tlačí asi 90-krát viac ako na Zemi.",
+          "Taký tlak je na Zemi v oceáne asi kilometer pod hladinou. Preto potrebuje naša loď pevný štít."
+        ]
+      }
+    ]
+  }
 }

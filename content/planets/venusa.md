@@ -38,6 +38,21 @@ overenie (V02): ku každému údaju je uvedený zdroj. Čísla sú zaokrúhlené
 
 Stav budúcich misií sa mení (rozpočet NASA). Pred odovzdaním skontrolovať.
 
+## Pristátie na povrchu (v hre `venus.json` → `landing`)
+
+| Údaj v hre | Zdroj |
+|-|-|
+| ploché kamene na prvej fotke z povrchu – Venera 9, 1975 | Science Museum London (pozri Sondy) |
+| kamene sú stuhnutá láva | NASA Science – Venus Facts (povrch tvorí láva a sopečné horniny) |
+| Venuša má viac sopiek ako ktorákoľvek iná planéta | NASA Science – Venus Facts |
+| Maat Mons – najvyššia sopka, asi 8 km | NASA/JPL, snímka Magellan PIA00254 |
+| oranžové šero, prvé farebné fotky – Venera 13, 1982 | Space.com, NASA |
+| asi 465 °C, v noci rovnako ako cez deň | NASA Venus Fact Sheet, NASA Science |
+| tlak asi 90× väčší ako na Zemi | NASA Venus Fact Sheet |
+| Venera 13 vydržala 127 minút | Space.com, NASA (pozri Sondy) |
+
+Dĺžka štítu v hre (150 s) je herné zjednodušenie, nie údaj o sonde.
+
 ## Čo ešte chýba
 
 - slovenská osobnosť pre Venušu (H01) – zatiaľ nevybraná, nevymýšľať bez overenia

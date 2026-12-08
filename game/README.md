@@ -26,13 +26,14 @@ na povrchu.
 |-|-|
 |`main.tscn`, `scripts/main.gd`|úvodná obrazovka, mapa a panel planéty|
 |`scripts/solar\_system.gd`|3D mapa a riadenie rakety|
+|`scripts/surface.gd`|pristátie na povrchu planéty: vlastná kamera a hmla, otázniky, štít lode|
 |`scripts/game.gd`|autoload `Game`: načíta texty a telesá z `data/`|
 |`scripts/models.gd`, `visuals/`|3D modely rakety a robota (upravuje grafik)|
 |`scripts/astrom.gd`, `scripts/speech.gd`|robot Astrom nakreslený kódom a jeho bublina s textom|
 |`scripts/ui.gd`|farby, tlačidlá a panely rozhrania|
 |`data/texts.json`|texty v hre|
 |`data/bodies.json`|Slnko a planéty: veľkosť, dráha, farba, popis a poznámka robota|
-|`data/planets/<id>.json`|podrobný obsah planéty: fakty, predstavy kedysi × dnes, sondy, kvíz a vety robota (zatiaľ `venus.json`)|
+|`data/planets/<id>.json`|podrobný obsah planéty: fakty, predstavy kedysi × dnes, sondy, kvíz, vety robota a pristátie na povrchu (`landing`; zatiaľ `venus.json`)|
 
 ## Autori
 

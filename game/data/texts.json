@@ -28,5 +28,9 @@
   "quiz_wrong": "Nevadí, pozri sa, ako to je:",
   "quiz_next": "Ďalšia otázka",
   "quiz_again": "Prejsť otázky znova",
-  "quiz_done": "Výborne! Všetky otázky máš za sebou."
+  "quiz_done": "Výborne! Všetky otázky máš za sebou.",
+  "land": "Pristáť na povrchu",
+  "launch": "← Odštartovať",
+  "shield": "ŠTÍT LODE",
+  "spots_seen": "Preskúmané: {n} z {total}"
 }
