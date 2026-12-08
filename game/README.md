@@ -32,6 +32,7 @@ na povrchu.
 |`scripts/ui.gd`|farby, tlačidlá a panely rozhrania|
 |`data/texts.json`|texty v hre|
 |`data/bodies.json`|Slnko a planéty: veľkosť, dráha, farba, popis a poznámka robota|
+|`data/planets/<id>.json`|podrobný obsah planéty: fakty, predstavy kedysi × dnes, sondy, kvíz a vety robota (zatiaľ `venus.json`)|
 
 ## Autori
 

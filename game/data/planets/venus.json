@@ -1,0 +1,90 @@
+{
+  "id": "venus",
+  "astrom": {
+    "facts": "Venuša je skoro rovnako veľká ako Zem, ale je to úplne iný svet. Pozri si čísla – jedno z nich ťa určite prekvapí!",
+    "ideas": "Kedysi nikto nevedel, čo sa skrýva pod oblakmi Venuše. Ľudia si predstavovali všeličo. Pozri sa, čo zistili sondy.",
+    "probes": "K Venuši letelo veľa sond. Tie, ktoré pristáli, vydržali len chvíľu – horúčava a obrovský tlak ich zničili.",
+    "quiz": "Poďme si to vyskúšať! Nejde o známky – keď sa pomýliš, vysvetlím ti, ako to je."
+  },
+  "facts": [
+    {"label": "Poradie", "value": "2. od Slnka", "note": "Je to naša najbližšia susedná planéta."},
+    {"label": "Vzdialenosť od Slnka", "value": "asi 108 mil. km", "note": "Bližšie k Slnku je už len Merkúr."},
+    {"label": "Veľkosť", "value": "priemer 12 104 km", "note": "Takmer ako Zem – preto jej hovoria sestra Zeme."},
+    {"label": "Teplota na povrchu", "value": "asi 465 °C", "note": "Roztopilo by sa tu aj olovo."},
+    {"label": "Tlak vzduchu", "value": "asi 90× viac ako na Zemi", "note": "Taký tlak je v oceáne asi kilometer pod hladinou."},
+    {"label": "Vzduch", "value": "oxid uhličitý", "note": "Oblaky sú z kyseliny sírovej, nie z vody."},
+    {"label": "Rok (obeh okolo Slnka)", "value": "225 dní", "note": "Toľko pozemských dní trvá jedna cesta okolo Slnka."},
+    {"label": "Deň (otočenie okolo osi)", "value": "243 dní", "note": "Deň je tu dlhší ako celý rok!"},
+    {"label": "Mesiace", "value": "žiadne", "note": "Venuša, rovnako ako Merkúr, nemá ani jeden mesiac."}
+  ],
+  "highlight": "Na Venuši vychádza Slnko na západe a zapadá na východe. Venuša sa totiž otáča opačným smerom ako Zem.",
+  "ideas": [
+    {
+      "when": "Pred rokom 1610",
+      "then": "Ľudia si mysleli, že Slnko aj planéty obiehajú okolo Zeme.",
+      "now": "Galileo Galilei videl ďalekohľadom, že Venuša sa mení ako Mesiac – má fázy. To sa dá vysvetliť len tak, že obieha okolo Slnka.",
+      "how": "Pozorovanie ďalekohľadom"
+    },
+    {
+      "when": "Začiatok 20. storočia",
+      "then": "Pod oblakmi sú teplé močiare a pralesy, možno plné života. Tak to opísal napríklad švédsky vedec Svante Arrhenius (1918).",
+      "now": "Povrch je suchý a rozpálený. Sú na ňom kamene, sopky a stuhnutá láva. Voda ani pralesy tam nie sú.",
+      "how": "Zistili to sondy Venera a Magellan"
+    },
+    {
+      "when": "Pred letmi sond",
+      "then": "Oblaky Venuše sú z vodnej pary, rovnako ako oblaky na Zemi.",
+      "now": "Oblaky sú z kvapôčok kyseliny sírovej a vzduch tvorí takmer celý oxid uhličitý.",
+      "how": "Merali to sondy počas letu cez atmosféru"
+    },
+    {
+      "when": "Pred rokom 1962",
+      "then": "Venuša je síce teplejšia ako Zem, ale dalo by sa na nej žiť.",
+      "now": "Hustý vzduch funguje ako hrubá perina a nepustí teplo preč (skleníkový efekt). Preto je Venuša horúcejšia ako Merkúr.",
+      "how": "Zistila to sonda Mariner 2 a potvrdili pristávacie moduly"
+    }
+  ],
+  "probes": [
+    {"year": "1962", "name": "Mariner 2", "who": "USA", "type": "prelet", "text": "Prvá sonda, ktorá úspešne preletela okolo inej planéty. Zistila, že Venuša je veľmi horúca."},
+    {"year": "1970", "name": "Venera 7", "who": "ZSSR", "type": "pristátie", "text": "Prvé pristátie na inej planéte, z ktorého prišli správy. Z povrchu vysielala asi 23 minút a namerala vyše 450 °C."},
+    {"year": "1975", "name": "Venera 9", "who": "ZSSR", "type": "pristátie", "text": "Poslala úplne prvú fotografiu z povrchu inej planéty – čiernobielu, plnú plochých kameňov."},
+    {"year": "1982", "name": "Venera 13", "who": "ZSSR", "type": "pristátie", "text": "Prvé farebné fotky povrchu. Vydržala 127 minút – na Venuši je to rekord."},
+    {"year": "1990–1994", "name": "Magellan", "who": "USA", "type": "obeh okolo planéty", "text": "Radarom „videla“ cez oblaky a zmapovala takmer celý povrch. Objavila veľa sopiek."},
+    {"year": "2006–2014", "name": "Venus Express", "who": "Európa (ESA)", "type": "obeh okolo planéty", "text": "Skúmala vzduch a oblaky Venuše. Našla stopy, že tam môžu byť činné sopky."},
+    {"year": "2015–2024", "name": "Akatsuki", "who": "Japonsko", "type": "obeh okolo planéty", "text": "Sledovala počasie a vetry v oblakoch. Bola to posledná sonda pri Venuši – teraz tam nie je žiadna."},
+    {"year": "30. roky", "name": "EnVision, VERITAS, DAVINCI", "who": "Európa a USA", "type": "pripravujú sa", "text": "Nové sondy majú zmapovať povrch podrobnejšie a preletieť atmosférou až k povrchu. EnVision má štartovať koncom roka 2031.", "future": true}
+  ],
+  "quiz": [
+    {
+      "q": "Ktorá planéta je najhorúcejšia?",
+      "options": ["Merkúr", "Venuša", "Mars"],
+      "answer": 1,
+      "explain": "Venuša! Merkúr je síce bližšie k Slnku, ale nemá hustý vzduch. Na Venuši drží teplo hrubá vrstva oxidu uhličitého ako perina."
+    },
+    {
+      "q": "Čo trvá na Venuši dlhšie?",
+      "options": ["Deň – jedno otočenie okolo osi", "Rok – jeden obeh okolo Slnka", "Trvajú rovnako dlho"],
+      "answer": 0,
+      "explain": "Deň! Venuša sa otočí raz za 243 dní, ale okolo Slnka obehne už za 225 dní."
+    },
+    {
+      "q": "Čo si ľudia kedysi mysleli, že je pod oblakmi Venuše?",
+      "options": ["Ľadová púšť", "Močiare a pralesy", "Obrovský oceán lávy"],
+      "answer": 1,
+      "explain": "Mysleli si, že tam sú teplé močiare a pralesy. Sondy však ukázali suchý, rozpálený povrch so sopkami."
+    },
+    {
+      "q": "Ktorá sonda poslala prvé farebné fotky z povrchu Venuše?",
+      "options": ["Mariner 2", "Magellan", "Venera 13"],
+      "answer": 2,
+      "explain": "Venera 13 v roku 1982. Mariner 2 iba preletel okolo a Magellan mapoval povrch radarom z obežnej dráhy."
+    },
+    {
+      "q": "Prečo sonda Magellan mapovala Venušu radarom a nie obyčajným fotoaparátom?",
+      "options": ["Venuša je príliš tmavá", "Cez husté oblaky nevidno na povrch", "Fotoaparát by sa roztopil"],
+      "answer": 1,
+      "explain": "Oblaky Venuše sú také husté, že cez ne nevidno. Radarové vlny nimi prejdú a odrazia sa od povrchu."
+    }
+  ],
+  "quiz_done": "Výborne! Všetky otázky o Venuši máš za sebou. Môžeš si ich prejsť znova alebo odletieť k ďalšej planéte."
+}

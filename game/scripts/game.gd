@@ -6,11 +6,21 @@ extends Node
 
 var texts: Dictionary = {}
 var bodies: Array = []
+var _planets: Dictionary = {}      # id -> podrobný obsah planéty (načíta sa až pri otvorení)
 
 
 func _ready() -> void:
 	texts = _load_json("res://data/texts.json", {})
 	bodies = _load_json("res://data/bodies.json", [])
+
+
+# Podrobný obsah planéty z data/planets/<id>.json (fakty, predstavy, sondy, kvíz).
+# Ak súbor ešte neexistuje, vráti prázdny slovník a panel ukáže "Čoskoro".
+func planet(id: String) -> Dictionary:
+	if not _planets.has(id):
+		var path: String = "res://data/planets/%s.json" % id
+		_planets[id] = _load_json(path, {}) if FileAccess.file_exists(path) else {}
+	return _planets[id]
 
 
 # Text podľa kľúča; {meno} sa nahradí hodnotou z args.

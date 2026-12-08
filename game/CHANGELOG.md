@@ -1,5 +1,10 @@
 # Záznam zmien
 
+## 0.3 – rozpracované
+- Venuša: panel planéty má záložky Fakty, Predstavy (kedysi × dnes), Sondy a Kvíz (P02)
+- Kvíz bez známok – po odpovedi sa ukáže správna možnosť a vysvetlenie
+- Obsah planét sa číta z `data/planets/<id>.json`; planéty bez súboru ukazujú „Čoskoro“
+
 ## 0.2 – planéty a prvé preskúmanie
 - Osem planét na dráhach so štítkami, Saturn s prstencom (#79)
 - Úvodný rozhovor s robotom Astromom a rady na mape (#48)

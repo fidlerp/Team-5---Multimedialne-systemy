@@ -24,6 +24,14 @@ var explore: Button                # tlačidlo "Preskúmať" pod raketou
 var _intro_done: bool = false
 var _zoom_before: float = 1.0       # priblíženie mapy pred otvorením planéty
 
+# záložky v paneli planéty: [kľúč v data/planets/<id>.json, kľúč textu]
+const TABS = [["facts", "tab_facts"], ["ideas", "tab_ideas"], ["probes", "tab_probes"], ["quiz", "tab_quiz"]]
+var _detail: Dictionary = {}       # obsah otvorenej planéty
+var _tabs: Dictionary = {}         # kľúč záložky -> tlačidlo
+var _scroll: ScrollContainer
+var _page: VBoxContainer           # obsah aktuálnej záložky
+var _quiz_i: int = 0               # poradie otázky v kvíze
+
 
 func _ready() -> void:
 	UI.load_fonts()
@@ -206,7 +214,15 @@ func _open_planet() -> void:
 	vb.add_child(UI.label(str(b.get("kind", "")).to_upper(), 13, UI.CYAN, true))
 	vb.add_child(UI.label(str(b["name"]), 36, UI.TEXT, true))
 	vb.add_child(UI.wrap(str(b.get("intro", "")), 17, UI.MUTED))
-	vb.add_child(UI.spacer(10))
+	vb.add_child(UI.spacer(6))
+	var detail: Dictionary = Game.planet(id)
+	if not detail.is_empty():
+		# planéta má podrobný obsah – panel siaha po spodok obrazovky a má záložky
+		panel.anchor_bottom = 1.0
+		panel.offset_bottom = -20
+		_build_tabs(vb, detail)
+		speech.hint(str(b.get("astrom", "")))
+		return
 	var soon = PanelContainer.new()
 	soon.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.06), 14, Color(1, 1, 1, 0.12), 1, 14))
 	vb.add_child(soon)
@@ -221,3 +237,192 @@ func _leave_planet() -> void:
 	solar.map_zoom = _zoom_before
 	_enter_map()
 	speech.hint(Game.t("after_leave"))
+
+
+# --- záložky planéty: Fakty, Predstavy, Sondy, Kvíz ------------------------------
+# Obsah sa číta z data/planets/<id>.json, takže ďalšie planéty stačí doplniť
+# ako nový JSON súbor – kód sa meniť nemusí.
+
+func _build_tabs(vb: VBoxContainer, detail: Dictionary) -> void:
+	_detail = detail
+	_tabs.clear()
+	var bar = UI.hbox(6)
+	vb.add_child(bar)
+	var first: String = ""
+	for t in TABS:
+		var key: String = t[0]
+		if not detail.has(key):
+			continue
+		if first == "":
+			first = key
+		var tb = UI.button(Game.t(t[1]), "ghost", 14)
+		tb.custom_minimum_size = Vector2(0, 38)
+		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tb.pressed.connect(_show_tab.bind(key))
+		bar.add_child(tb)
+		_tabs[key] = tb
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(_scroll)
+	var margin = MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_right", 12)
+	_scroll.add_child(margin)
+	_page = UI.vbox(10)
+	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_child(_page)
+	if first != "":
+		_show_tab(first, false)
+
+
+func _show_tab(key: String, talk: bool = true) -> void:
+	for k in _tabs:
+		var tb: Button = _tabs[k]
+		if k == key:
+			UI.paint(tb, UI.YELLOW, UI.BG)
+		else:
+			UI.paint(tb, Color(1, 1, 1, 0.10), UI.TEXT)
+	UI.clear(_page)
+	_scroll.scroll_vertical = 0
+	match key:
+		"facts":
+			_page_facts()
+		"ideas":
+			_page_ideas()
+		"probes":
+			_page_probes()
+		"quiz":
+			_quiz_i = 0
+			_page_quiz()
+	var lines: Dictionary = _detail.get("astrom", {})
+	if talk and lines.has(key):
+		speech.hint(str(lines[key]))
+
+
+# Zaoblená karta; vráti VBox, do ktorého sa pridáva obsah.
+func _card(parent: Control, border: Color = Color(1, 1, 1, 0.12)) -> VBoxContainer:
+	var p = PanelContainer.new()
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.06), 14, border, 1, 12))
+	parent.add_child(p)
+	var v = UI.vbox(4)
+	p.add_child(v)
+	return v
+
+
+func _page_facts() -> void:
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_page.add_child(grid)
+	for f in _detail.get("facts", []):
+		var v = _card(grid)
+		v.add_child(UI.wrap(str(f.get("label", "")).to_upper(), 11, UI.CYAN, true))
+		v.add_child(UI.wrap(str(f.get("value", "")), 18, UI.TEXT, true))
+		v.add_child(UI.wrap(str(f.get("note", "")), 13, UI.MUTED))
+	var hl: String = str(_detail.get("highlight", ""))
+	if hl != "":
+		var v = _card(_page, UI.YELLOW)
+		v.add_child(UI.label(Game.t("fun_fact"), 12, UI.YELLOW, true))
+		v.add_child(UI.wrap(hl, 15, UI.TEXT))
+
+
+func _page_ideas() -> void:
+	for it in _detail.get("ideas", []):
+		var v = _card(_page)
+		v.add_child(UI.label(str(it.get("when", "")).to_upper(), 11, UI.MUTED, true))
+		v.add_child(UI.label(Game.t("ideas_then"), 12, UI.YELLOW, true))
+		v.add_child(UI.wrap(str(it.get("then", "")), 15, UI.TEXT))
+		v.add_child(UI.spacer(4))
+		v.add_child(UI.label(Game.t("ideas_now"), 12, UI.CYAN, true))
+		v.add_child(UI.wrap(str(it.get("now", "")), 15, UI.TEXT))
+		var how: String = str(it.get("how", ""))
+		if how != "":
+			v.add_child(UI.wrap("→ " + how, 13, UI.MUTED))
+
+
+func _page_probes() -> void:
+	for p in _detail.get("probes", []):
+		var future: bool = bool(p.get("future", false))
+		var row = UI.hbox(12)
+		_page.add_child(row)
+		var year = UI.wrap(str(p.get("year", "")), 15, UI.MUTED if future else UI.YELLOW, true)
+		year.custom_minimum_size = Vector2(92, 0)
+		year.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		row.add_child(year)
+		var v = UI.vbox(2)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(v)
+		v.add_child(UI.wrap(str(p.get("name", "")), 17, UI.TEXT, true))
+		var meta: String = str(p.get("who", "")) + " · " + str(p.get("type", ""))
+		if future:
+			meta += " · " + Game.t("probe_future")
+		v.add_child(UI.wrap(meta, 13, UI.CYAN))
+		v.add_child(UI.wrap(str(p.get("text", "")), 14, UI.MUTED))
+
+
+# Kvíz bez známok: po odpovedi sa ukáže správna možnosť a vysvetlenie.
+func _page_quiz() -> void:
+	UI.clear(_page)
+	var qs: Array = _detail.get("quiz", [])
+	if _quiz_i >= qs.size():
+		var v = _card(_page, UI.GREEN)
+		v.add_child(UI.wrap(str(_detail.get("quiz_done", Game.t("quiz_done"))), 17, UI.TEXT, true))
+		var again = UI.button(Game.t("quiz_again"), "ghost", 15)
+		again.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		again.pressed.connect(_quiz_restart)
+		_page.add_child(again)
+		return
+	var q: Dictionary = qs[_quiz_i]
+	_page.add_child(UI.label(Game.t("quiz_progress", {"n": _quiz_i + 1, "total": qs.size()}), 12, UI.CYAN, true))
+	_page.add_child(UI.wrap(str(q.get("q", "")), 19, UI.TEXT, true))
+	var buttons: Array = []
+	var opts: Array = q.get("options", [])
+	for i in opts.size():
+		var ob = UI.button(str(opts[i]), "option", 16)
+		ob.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		ob.pressed.connect(_quiz_answer.bind(i, buttons))
+		buttons.append(ob)
+		_page.add_child(ob)
+
+
+func _quiz_answer(choice: int, buttons: Array) -> void:
+	var q: Dictionary = _detail["quiz"][_quiz_i]
+	var right: int = int(q.get("answer", 0))
+	for j in buttons.size():
+		var ob: Button = buttons[j]
+		ob.mouse_filter = Control.MOUSE_FILTER_IGNORE    # na otázku sa odpovedá raz
+		if j == right:
+			UI.paint(ob, UI.GREEN, UI.BG)
+		elif j == choice:
+			UI.paint(ob, UI.RED, UI.BG)
+	var ok: bool = choice == right
+	var v = _card(_page, UI.GREEN if ok else UI.YELLOW)
+	v.add_child(UI.label(Game.t("quiz_right") if ok else Game.t("quiz_wrong"), 16, UI.GREEN if ok else UI.YELLOW, true))
+	v.add_child(UI.wrap(str(q.get("explain", "")), 15, UI.TEXT))
+	var nxt = UI.button(Game.t("quiz_next"), "primary", 15)
+	nxt.size_flags_horizontal = Control.SIZE_SHRINK_END
+	nxt.pressed.connect(_quiz_next)
+	_page.add_child(nxt)
+	_reveal(nxt)
+
+
+func _quiz_next() -> void:
+	_quiz_i += 1
+	_scroll.scroll_vertical = 0
+	_page_quiz()
+
+
+func _quiz_restart() -> void:
+	_quiz_i = 0
+	_page_quiz()
+
+
+# Posunie zoznam tak, aby bol prvok viditeľný (až keď sa prepočíta rozloženie).
+func _reveal(c: Control) -> void:
+	await get_tree().process_frame
+	if is_instance_valid(c) and is_instance_valid(_scroll):
+		_scroll.ensure_control_visible(c)

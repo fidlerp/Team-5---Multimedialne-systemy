@@ -14,5 +14,19 @@
   "leave": "← Odletieť na mapu",
   "soon_title": "Čoskoro",
   "soon_text": "Objavy, sondy, kvíz a pristátie na povrchu pripravujeme v ďalšej verzii.",
-  "after_leave": "Kam poletíme teraz?"
+  "after_leave": "Kam poletíme teraz?",
+  "tab_facts": "Fakty",
+  "tab_ideas": "Predstavy",
+  "tab_probes": "Sondy",
+  "tab_quiz": "Kvíz",
+  "ideas_then": "KEDYSI SI ĽUDIA MYSLELI",
+  "ideas_now": "DNES VIEME",
+  "probe_future": "plán",
+  "fun_fact": "ZAUJÍMAVOSŤ",
+  "quiz_progress": "OTÁZKA {n} Z {total}",
+  "quiz_right": "Správne!",
+  "quiz_wrong": "Nevadí, pozri sa, ako to je:",
+  "quiz_next": "Ďalšia otázka",
+  "quiz_again": "Prejsť otázky znova",
+  "quiz_done": "Výborne! Všetky otázky máš za sebou."
 }
