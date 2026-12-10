@@ -1,0 +1,195 @@
+{
+  "id": "mars",
+  "astro": {
+    "facts": "Mars je červená planéta a náš najprebádanejší sused. Deň tu trvá skoro rovnako ako na Zemi!",
+    "ideas": "O Marse si ľudia vymysleli asi najviac príbehov – aj o Marťanoch. Pozri sa, čo z toho platí a čo nie.",
+    "probes": "Na Mars sme poslali veľa robotov – mojich kamarátov. Dvaja z nich tam jazdia aj dnes!",
+    "quiz": "Poďme si to vyskúšať! Keď sa pomýliš, nevadí – poradím ti a skúsiš znova."
+  },
+  "facts": [
+    {"label": "Poradie", "value": "4. od Slnka", "note": "Je hneď za Zemou, náš vonkajší sused."},
+    {"label": "Vzdialenosť od Slnka", "value": "asi 228 mil. km", "note": "Svetlo zo Slnka sem letí 13 minút."},
+    {"label": "Veľkosť", "value": "priemer 6 790 km", "note": "Asi polovica Zeme."},
+    {"label": "Prečo je červený", "value": "hrdzavý prach", "note": "Prach a kamene obsahujú železo, ktoré zhrdzavelo."},
+    {"label": "Teplota", "value": "priemerne −55 °C", "note": "V lete pri rovníku až +27 °C, v zime pri póloch −133 °C."},
+    {"label": "Vzduch", "value": "veľmi riedky", "note": "Je takmer celý z oxidu uhličitého. Dýchať sa ním nedá."},
+    {"label": "Deň (sol)", "value": "24 h 37 min", "note": "Skoro ako na Zemi. Deň na Marse sa volá sol."},
+    {"label": "Rok (obeh okolo Slnka)", "value": "687 dní", "note": "Takmer dvakrát dlhší ako náš rok."},
+    {"label": "Najvyššia sopka", "value": "Olympus Mons, asi 22 km", "note": "Najväčšia sopka v Slnečnej sústave – 2,5-krát vyššia ako Mount Everest."},
+    {"label": "Mesiace", "value": "2 – Phobos a Deimos", "note": "Sú malé a nepravidelné ako zemiaky."}
+  ],
+  "highlight": "Na Marse je obloha cez deň žltohnedá a západ Slnka je modrý – presne naopak ako na Zemi.",
+  "ideas": [
+    {
+      "when": "Od roku 1672",
+      "then": "Astronóm Christiaan Huygens nakreslil na Marse jasnú bielu škvrnu. Nikto nevedel, čo to je.",
+      "now": "Sú to polárne čiapočky z ľadu. Na Marse sú dve – pri severnom aj pri južnom póle, ako na Zemi.",
+      "how": "Pozorovania ďalekohľadmi a sondy na obežnej dráhe"
+    },
+    {
+      "when": "1877 – 1965",
+      "then": "Giovanni Schiaparelli videl na Marse dlhé čiary a nazval ich canali – ryhy. Percival Lowell veril, že sú to kanály s vodou, ktoré postavili Marťania.",
+      "now": "Sonda Mariner 4 v roku 1965 odfotila povrch plný kráterov – bez kanálov a bez Marťanov. Čiary boli len klam oka pri pozorovaní ďalekohľadom.",
+      "how": "Mariner 4 (1965), Mariner 6 a 7 (1969)"
+    },
+    {
+      "when": "Po roku 1965",
+      "then": "Mars je mŕtva suchá púšť plná kráterov, kde nikdy netiekla voda.",
+      "now": "Kedysi po Marse tiekli rieky. Rover Curiosity našiel v roku 2012 oblé kamienky, ktoré obrúsila tečúca voda – rieka bola hlboká po členky až po boky.",
+      "how": "Rover Curiosity (2012)"
+    },
+    {
+      "when": "Pred rokom 2008",
+      "then": "Voda na Marse dnes už nikde nie je.",
+      "now": "Voda tam je – zamrznutá. Modul Phoenix vyhrabal pri severnom póle ľad len 5 cm pod prachom.",
+      "how": "Pristávací modul Phoenix (2008)"
+    }
+  ],
+  "probes": [
+    {"year": "1965", "name": "Mariner 4", "who": "USA", "type": "prelet", "text": "Prvá sonda, ktorá preletela okolo Marsu. Poslala prvé fotky zblízka – plné kráterov."},
+    {"year": "1976", "name": "Viking 1 a 2", "who": "USA", "type": "pristátie", "text": "Viking 1 poslal 20. júla 1976 prvé fotky z povrchu Marsu. Oba moduly hľadali v pôde život, ale nenašli žiadne jasné stopy."},
+    {"year": "1997", "name": "Mars Pathfinder a Sojourner", "who": "USA", "type": "pristátie a rover", "text": "Sojourner bol prvé robotické vozidlo na Marse. Bol malý asi ako mikrovlnná rúra."},
+    {"year": "2004", "name": "Spirit a Opportunity", "who": "USA", "type": "rovery", "text": "Dva rovery – dvojčatá – hľadali stopy vody v kameňoch. Opportunity jazdil až do roku 2018."},
+    {"year": "2008", "name": "Phoenix", "who": "USA", "type": "pristátie", "text": "Pristávací modul pri severnom póle. Ako prvý sa robotickou rukou dotkol ľadu na Marse."},
+    {"year": "od 2012", "name": "Curiosity", "who": "USA", "type": "rover", "text": "Našiel koryto starej rieky a zistil, že kedysi tu boli vhodné podmienky pre drobné mikróby. Jazdí aj dnes a šplhá na horu Mount Sharp."},
+    {"year": "od 2021", "name": "Perseverance a Ingenuity", "who": "USA", "type": "rover a vrtuľník", "text": "Skúma kráter Jezero, kde bolo kedysi jazero, a odoberá vzorky hornín. Malý vrtuľník Ingenuity ako prvý lietal na inej planéte."},
+    {"year": "2021", "name": "Zhurong", "who": "Čína", "type": "rover", "text": "Prvý čínsky rover na Marse. Skúmal severné nížiny planéty."},
+    {"year": "2028", "name": "Rosalind Franklin", "who": "Európa (ESA)", "type": "rover", "text": "Má odštartovať koncom roka 2028 a pristáť v roku 2030. Bude vŕtať až 2 metre hlboko a hľadať stopy života.", "future": true}
+  ],
+  "quiz": [
+    {
+      "q": "Prečo je Mars červený?",
+      "options": ["Lebo je veľmi horúci", "Prach a kamene obsahujú hrdzu", "Odráža červené svetlo Slnka"],
+      "answer": 1,
+      "hint": "Pomysli na starý klinec, ktorý dlho ležal vonku v daždi.",
+      "explain": "Prach na Marse obsahuje železo, ktoré zhrdzavelo. Preto je celá planéta hrdzavo červená."
+    },
+    {
+      "q": "Ako dlho trvá na Marse jeden deň?",
+      "options": ["Asi 24 hodín a 37 minút", "59 dní", "10 hodín"],
+      "answer": 0,
+      "hint": "Deň na Marse je veľmi podobný nášmu dňu na Zemi.",
+      "explain": "Deň na Marse sa volá sol a trvá 24 hodín a 37 minút – len o trochu dlhšie ako na Zemi."
+    },
+    {
+      "q": "Čo si Percival Lowell myslel o čiarach na Marse?",
+      "options": ["Že sú to rieky lávy", "Že sú to kanály, ktoré postavili Marťania", "Že sú to stopy po meteoritoch"],
+      "answer": 1,
+      "hint": "Lowell veril, že na Marse žijú bytosti, ktoré potrebujú vodu.",
+      "explain": "Lowell veril, že Marťania si postavili kanály na vodu. Sonda Mariner 4 v roku 1965 ukázala, že žiadne kanály tam nie sú."
+    },
+    {
+      "q": "Ako vedci zistili, že po Marse kedysi tiekla voda?",
+      "options": ["Rover našiel oblé kamienky obrúsené riekou", "Astronauti tam videli rieku", "Na Marse pršalo pred kamerou"],
+      "answer": 0,
+      "hint": "Na Marse zatiaľ nebol žiadny človek – všetko zistili roboty.",
+      "explain": "Curiosity našiel v roku 2012 oblé kamienky. Také sa robia len vtedy, keď ich dlho valí a brúsi tečúca voda."
+    },
+    {
+      "q": "Kde našiel modul Phoenix ľad?",
+      "options": ["Na vrchole sopky Olympus Mons", "Tesne pod prachom pri severnom póle", "V kráteri pri rovníku"],
+      "answer": 1,
+      "hint": "Phoenix pristál ďalej na sever ako ktorákoľvek sonda pred ním.",
+      "explain": "Phoenix pristál pri severnom póle a robotickou rukou vyhrabal ľad len 5 cm pod prachom."
+    },
+    {
+      "q": "Ktorý rover jazdí po Marse aj dnes?",
+      "options": ["Sojourner", "Opportunity", "Perseverance"],
+      "answer": 2,
+      "hint": "Hľadáme rover, ktorý na Mars prišiel ako jeden z posledných.",
+      "explain": "Perseverance jazdí po Marse od roku 2021. Jazdí aj starší Curiosity, ktorý je tam od roku 2012."
+    }
+  ],
+  "quiz_done": "Výborne! Všetky otázky o Marse máš za sebou. Môžeš si ich prejsť znova alebo odletieť k ďalšej planéte.",
+  "landing": {
+    "duration": 150,
+    "warn_at": 0.2,
+    "look": {
+      "sky": "c49a6c",
+      "ground": "93502f",
+      "rock": "6a3a24",
+      "ambient": "ffd2a8",
+      "ambient_energy": 0.5,
+      "fog": 0.006,
+      "glow": true,
+      "sun_color": "fff1dc",
+      "sun_energy": 1.2,
+      "shadows": true,
+      "slabs": 60,
+      "craters": 6,
+      "hills": true
+    },
+    "intro": [
+      "Pristáli sme na Marse! Pozri, obloha je žltohnedá od jemného prachu.",
+      "Je tu mráz a riedky vzduch nás nechráni pred žiarením zo Slnka. Štít lode to zvládne, ale nie navždy.",
+      "Klikni na otázniky a ja ti poviem, čo vidíme. Štít lode sleduj vpravo hore."
+    ],
+    "warn": "Pozor, štít lode už slabne! Ešte chvíľu tu môžeme zostať, potom loď sama odštartuje.",
+    "empty": "Štít je vyčerpaný, štartujeme! Na Marse ešte nebol žiadny človek – možno raz poletíš práve ty.",
+    "all_done": "Všetky otázniky sú preskúmané! Môžeme ešte chvíľu zostať, alebo odštartovať.",
+    "back": "Sme späť pri Marse. Spomenieš si, ako vedci zistili, že tu kedysi tiekli rieky?",
+    "spots": [
+      {
+        "id": "rover",
+        "prop": "rover",
+        "pos": [-4.5, 2.6, -3.0],
+        "title": "Rover",
+        "text": [
+          "Pozri, rover! Takéto roboty skúmajú Mars namiesto ľudí. Perseverance je veľký asi ako malé auto.",
+          "Po Marse dnes jazdia dva: Curiosity od roku 2012 a Perseverance od roku 2021. Perseverance v októbri 2026 prekonal rekord – najazdil na inej planéte najviac zo všetkých vozidiel."
+        ]
+      },
+      {
+        "id": "pebbles",
+        "prop": "pebbles",
+        "pos": [5.5, 0.9, -2.5],
+        "title": "Oblé kamienky",
+        "text": [
+          "Tieto kamienky sú hladké a oblé. Také robí len voda, keď ich dlho valí a brúsi.",
+          "Rover Curiosity našiel podobné kamienky v roku 2012. Kedysi tu tiekla rieka, hlboká po členky až po boky."
+        ]
+      },
+      {
+        "id": "ice",
+        "prop": "ice",
+        "pos": [9.0, 1.0, -7.0],
+        "title": "Ľad pod prachom",
+        "text": [
+          "Ten biely fľak je ľad! Voda na Marse dnes nie je tekutá – je zamrznutá.",
+          "Modul Phoenix v roku 2008 vyhrabal pri severnom póle ľad len 5 cm pod prachom. Aj polárne čiapočky Marsu sú z ľadu."
+        ]
+      },
+      {
+        "id": "volcano",
+        "prop": "volcano",
+        "pos": [30.0, 16.0, -95.0],
+        "title": "Sopka",
+        "text": [
+          "V diaľke je sopka. Na Marse je najväčšia sopka celej Slnečnej sústavy – Olympus Mons.",
+          "Je vysoká asi 22 km, to je 2,5-krát viac ako Mount Everest. Dnes je už vyhasnutá."
+        ]
+      },
+      {
+        "id": "sun",
+        "prop": "sun",
+        "size": 5.0,
+        "pos": [-60.0, 35.0, -100.0],
+        "title": "Malé Slnko",
+        "text": [
+          "Mars je od Slnka ďalej ako Zem, preto tu Slnko vyzerá menšie – asi o tretinu.",
+          "A večer ťa prekvapí: západ Slnka je na Marse modrý! Jemný prach okolo Slnka rozptyľuje práve modré svetlo. Nikdy sa však nepozeraj priamo do Slnka – ani na Zemi!"
+        ]
+      },
+      {
+        "id": "thermometer",
+        "prop": "thermometer",
+        "pos": [1.4, 2.0, 2.2],
+        "title": "Teplomer",
+        "text": [
+          "Teplomer ukazuje okolo 0 °C. Pri rovníku na poludnie je to na Marse teplý deň.",
+          "Priemerná teplota je však asi −55 °C a pri póloch v zime až −133 °C."
+        ]
+      }
+    ]
+  }
+}

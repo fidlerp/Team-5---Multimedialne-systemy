@@ -12,6 +12,9 @@
 - Merkúr (P01): fakty, predstavy, sondy (Mariner 10, MESSENGER, BepiColombo), 6 otázok v kvíze a pristátie
 - Vzhľad povrchu sa nastavuje v `landing.look` (farby, hmla, svetlo, tiene, kamene, krátery);
   nové predmety pod otáznikmi: kráter, Slnko na oblohe, ľad v tieni
+- Mars (P04 – povrch, voda a sondy): fakty, 4 predstavy o vode a Marťanoch, 9 sond od Marinera 4
+  po Rosalind Franklin, 6 otázok a pristátie so 6 otáznikmi (rover, oblé kamienky, ľad, sopka, Slnko, teplomer)
+- Nové predmety na povrchu: rover a oblé kamienky
 
 ## 0.2 – planéty a prvé preskúmanie
 - Osem planét na dráhach so štítkami, Saturn s prstencom (#79)

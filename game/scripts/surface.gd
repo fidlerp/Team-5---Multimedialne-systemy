@@ -1,6 +1,6 @@
 extends Node3D
 # ---------------------------------------------------------------------------
-# Surface – pristátie na povrchu planéty (verzia 0.3, Venuša a Merkúr).
+# Surface – pristátie na povrchu planéty (verzia 0.3, Venuša, Merkúr a Mars).
 # Vlastná kamera a prostredie, zem s kameňmi a krátermi, predmety pod
 # otáznikmi. Raketa zosadne zhora, hráč kliká na otázniky a Astro
 # vysvetľuje. Štít lode pomaly klesá; keď sa minie, loď sama
@@ -211,6 +211,21 @@ func _build_prop(s: Dictionary) -> void:
 			boulder.height = 2.2
 			var bm = _mesh(boulder, _rock.darkened(0.1), base + Vector3(-1.9, 0.6, -1.6))
 			bm.scale = Vector3(1.3, 1.0, 1.0)
+		"rover":
+			_rover(base)
+		"pebbles":
+			# oblé kamienky obrúsené vodou (Curiosity, 2012)
+			var prng = RandomNumberGenerator.new()
+			prng.seed = 2012
+			for k in 16:
+				var off = Vector3(prng.randf_range(-1.2, 1.2), 0.0, prng.randf_range(-0.8, 0.8))
+				var pr: float = prng.randf_range(0.07, 0.17)
+				var peb = SphereMesh.new()
+				peb.radius = pr
+				peb.height = pr * 1.2
+				peb.radial_segments = 10
+				peb.rings = 5
+				_mesh(peb, _rock.lightened(prng.randf_range(0.0, 0.25)), base + off + Vector3(0, pr * 0.4, 0))
 		"sun":
 			# Slnko na oblohe – svietiaca guľa so žiarou okolo
 			var r: float = float(s.get("size", 8.0))
@@ -275,6 +290,35 @@ func _build_prop(s: Dictionary) -> void:
 			needle.size = Vector3(0.03, 0.22, 0.02)
 			var nm = _mesh(needle, Color(0.9, 0.15, 0.1), base + Vector3(0.06, 1.48, 0.05))
 			nm.rotation_degrees = Vector3(0, 0, -50)   # ručička skoro na konci stupnice
+
+
+# Rover s plochým telom, šiestimi kolesami a stožiarom s kamerou (ako Curiosity a Perseverance).
+func _rover(p: Vector3) -> void:
+	var white = Color(0.88, 0.88, 0.85)
+	var grey = Color(0.35, 0.35, 0.38)
+	var body = BoxMesh.new()
+	body.size = Vector3(1.7, 0.45, 1.1)
+	_mesh(body, white, p + Vector3(0, 0.8, 0))
+	for wx in [-0.7, 0.0, 0.7]:
+		for wz in [-0.62, 0.62]:
+			var wheel = CylinderMesh.new()
+			wheel.top_radius = 0.22
+			wheel.bottom_radius = 0.22
+			wheel.height = 0.16
+			wheel.radial_segments = 14
+			var wm = _mesh(wheel, grey, p + Vector3(wx, 0.22, wz))
+			wm.rotation_degrees = Vector3(90, 0, 0)
+	var mast = CylinderMesh.new()
+	mast.top_radius = 0.05
+	mast.bottom_radius = 0.05
+	mast.height = 1.0
+	_mesh(mast, white, p + Vector3(0.55, 1.5, 0.3))
+	var head = BoxMesh.new()
+	head.size = Vector3(0.22, 0.2, 0.36)
+	_mesh(head, white, p + Vector3(0.55, 2.05, 0.3))
+	var arm = BoxMesh.new()
+	arm.size = Vector3(0.7, 0.08, 0.08)
+	_mesh(arm, grey, p + Vector3(1.15, 0.75, 0.0))
 
 
 func _vec(a) -> Vector3:
