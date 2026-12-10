@@ -59,30 +59,35 @@
       "q": "Ktorá planéta je najhorúcejšia?",
       "options": ["Merkúr", "Venuša", "Mars"],
       "answer": 1,
+      "hint": "Nie je to planéta najbližšie k Slnku. Rozhoduje hustý vzduch.",
       "explain": "Venuša! Merkúr je síce bližšie k Slnku, ale nemá hustý vzduch. Na Venuši drží teplo hrubá vrstva oxidu uhličitého ako perina."
     },
     {
       "q": "Čo trvá na Venuši dlhšie?",
       "options": ["Deň – jedno otočenie okolo osi", "Rok – jeden obeh okolo Slnka", "Trvajú rovnako dlho"],
       "answer": 0,
+      "hint": "Porovnaj čísla: otočenie okolo osi trvá 243 dní, obeh okolo Slnka 225 dní.",
       "explain": "Deň! Venuša sa otočí raz za 243 dní, ale okolo Slnka obehne už za 225 dní."
     },
     {
       "q": "Čo si ľudia kedysi mysleli, že je pod oblakmi Venuše?",
       "options": ["Ľadová púšť", "Močiare a pralesy", "Obrovský oceán lávy"],
       "answer": 1,
+      "hint": "Ľudia si predstavovali, že Venuša je teplá a vlhká ako Zem v dávnej minulosti.",
       "explain": "Mysleli si, že tam sú teplé močiare a pralesy. Sondy však ukázali suchý, rozpálený povrch so sopkami."
     },
     {
       "q": "Ktorá sonda poslala prvé farebné fotky z povrchu Venuše?",
       "options": ["Mariner 2", "Magellan", "Venera 13"],
       "answer": 2,
+      "hint": "Hľadáme sondu, ktorá pristála priamo na povrchu.",
       "explain": "Venera 13 v roku 1982. Mariner 2 iba preletel okolo a Magellan mapoval povrch radarom z obežnej dráhy."
     },
     {
       "q": "Prečo sonda Magellan mapovala Venušu radarom a nie obyčajným fotoaparátom?",
       "options": ["Venuša je príliš tmavá", "Cez husté oblaky nevidno na povrch", "Fotoaparát by sa roztopil"],
       "answer": 1,
+      "hint": "Čo zakrýva celú Venušu, keď sa na ňu pozrieš z vesmíru?",
       "explain": "Oblaky Venuše sú také husté, že cez ne nevidno. Radarové vlny nimi prejdú a odrazia sa od povrchu."
     }
   ],

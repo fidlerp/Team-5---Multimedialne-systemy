@@ -407,7 +407,8 @@ func _page_probes() -> void:
 		v.add_child(UI.wrap(str(p.get("text", "")), 14, UI.MUTED))
 
 
-# Kvíz bez známok: po odpovedi sa ukáže správna možnosť a vysvetlenie.
+# Kvíz bez známok (CLAUDE.md, bod 1): pri nesprávnej odpovedi Astrom dá
+# nápovedu a hráč skúša znova; po správnej sa ukáže vysvetlenie.
 func _page_quiz() -> void:
 	UI.clear(_page)
 	var qs: Array = _detail.get("quiz", [])
@@ -435,16 +436,20 @@ func _page_quiz() -> void:
 func _quiz_answer(choice: int, buttons: Array) -> void:
 	var q: Dictionary = _detail["quiz"][_quiz_i]
 	var right: int = int(q.get("answer", 0))
-	for j in buttons.size():
-		var ob: Button = buttons[j]
-		ob.mouse_filter = Control.MOUSE_FILTER_IGNORE    # na otázku sa odpovedá raz
-		if j == right:
-			UI.paint(ob, UI.GREEN, UI.BG)
-		elif j == choice:
-			UI.paint(ob, UI.RED, UI.BG)
-	var ok: bool = choice == right
-	var v = _card(_page, UI.GREEN if ok else UI.YELLOW)
-	v.add_child(UI.label(Game.t("quiz_right") if ok else Game.t("quiz_wrong"), 16, UI.GREEN if ok else UI.YELLOW, true))
+	var picked: Button = buttons[choice]
+	if choice != right:
+		# nesprávna odpoveď sa netrestá – zafarbí sa, Astrom poradí a skúša sa znova
+		UI.paint(picked, UI.RED, UI.BG)
+		picked.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var hint: String = str(q.get("hint", ""))
+		speech.hint(Game.t("quiz_try_again") + (" " + hint if hint != "" else ""))
+		return
+	for ob in buttons:
+		var b: Button = ob
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UI.paint(picked, UI.GREEN, UI.BG)
+	var v = _card(_page, UI.GREEN)
+	v.add_child(UI.label(Game.t("quiz_right"), 16, UI.GREEN, true))
 	v.add_child(UI.wrap(str(q.get("explain", "")), 15, UI.TEXT))
 	var nxt = UI.button(Game.t("quiz_next"), "primary", 15)
 	nxt.size_flags_horizontal = Control.SIZE_SHRINK_END
