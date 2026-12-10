@@ -2,7 +2,7 @@ extends Node
 # ---------------------------------------------------------------------------
 # Main – obrazovky hry (verzia 0.2).
 #   úvodná obrazovka → mapa Slnečnej sústavy → panel planéty
-# Na mape vedie hráča robot Astrom. Keď raketa priletí k planéte, objaví sa
+# Na mape vedie hráča robot Astro. Keď raketa priletí k planéte, objaví sa
 # tlačidlo Preskúmať a otvorí sa jednoduchý panel planéty.
 # Verzia 0.3: ak má planéta v JSON kľúč "landing", z panela sa dá pristáť
 # na povrchu (scripts/surface.gd) a odštartovať späť do panela.
@@ -10,7 +10,7 @@ extends Node
 
 const UI = preload("res://scripts/ui.gd")
 const SolarSystem = preload("res://scripts/solar_system.gd")
-const Astrom = preload("res://scripts/astrom.gd")
+const Astro = preload("res://scripts/astro.gd")
 const Speech = preload("res://scripts/speech.gd")
 const Surface = preload("res://scripts/surface.gd")
 
@@ -85,7 +85,7 @@ func _show_title() -> void:
 	title_layer.add_child(box)
 	var head = UI.hbox(18)
 	box.add_child(head)
-	head.add_child(Astrom.new())
+	head.add_child(Astro.new())
 	var names = UI.vbox(0)
 	names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(names)
@@ -234,7 +234,7 @@ func _show_planet(id: String) -> void:
 			land.pressed.connect(_land)
 			vb.add_child(land)
 		_build_tabs(vb, detail)
-		speech.hint(str(b.get("astrom", "")))
+		speech.hint(str(b.get("astro", "")))
 		return
 	var soon = PanelContainer.new()
 	soon.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.06), 14, Color(1, 1, 1, 0.12), 1, 14))
@@ -243,7 +243,7 @@ func _show_planet(id: String) -> void:
 	soon.add_child(sv)
 	sv.add_child(UI.label(Game.t("soon_title"), 15, UI.YELLOW, true))
 	sv.add_child(UI.wrap(Game.t("soon_text"), 15, UI.MUTED))
-	speech.hint(str(b.get("astrom", "")))
+	speech.hint(str(b.get("astro", "")))
 
 
 func _leave_planet() -> void:
@@ -338,7 +338,7 @@ func _show_tab(key: String, talk: bool = true) -> void:
 		"quiz":
 			_quiz_i = 0
 			_page_quiz()
-	var lines: Dictionary = _detail.get("astrom", {})
+	var lines: Dictionary = _detail.get("astro", {})
 	if talk and lines.has(key):
 		speech.hint(str(lines[key]))
 
@@ -407,7 +407,7 @@ func _page_probes() -> void:
 		v.add_child(UI.wrap(str(p.get("text", "")), 14, UI.MUTED))
 
 
-# Kvíz bez známok (CLAUDE.md, bod 1): pri nesprávnej odpovedi Astrom dá
+# Kvíz bez známok (CLAUDE.md, bod 1): pri nesprávnej odpovedi Astro dá
 # nápovedu a hráč skúša znova; po správnej sa ukáže vysvetlenie.
 func _page_quiz() -> void:
 	UI.clear(_page)
@@ -438,7 +438,7 @@ func _quiz_answer(choice: int, buttons: Array) -> void:
 	var right: int = int(q.get("answer", 0))
 	var picked: Button = buttons[choice]
 	if choice != right:
-		# nesprávna odpoveď sa netrestá – zafarbí sa, Astrom poradí a skúša sa znova
+		# nesprávna odpoveď sa netrestá – zafarbí sa, Astro poradí a skúša sa znova
 		UI.paint(picked, UI.RED, UI.BG)
 		picked.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var hint: String = str(q.get("hint", ""))

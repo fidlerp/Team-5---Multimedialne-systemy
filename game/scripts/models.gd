@@ -1,9 +1,9 @@
 extends RefCounted
 # ---------------------------------------------------------------------------
-# Models – 3D modely rakety a robota Astroma. Hra si model "objedná" a jeho
+# Models – 3D modely rakety a robota Astra. Hra si model "objedná" a jeho
 # vzhľad určuje scéna v priečinku visuals/ (tam pracuje grafik):
 #   visuals/rocket.tscn  – špic nahor (+Y), plameň je uzol "Flame"
-#   visuals/astrom.tscn  – robot Astrom
+#   visuals/astro.tscn  – robot Astro
 # Časti s menom "Tint..." hra prefarbí na farbu rakety.
 # ---------------------------------------------------------------------------
 
@@ -31,5 +31,5 @@ static func rocket(color: Color) -> Node3D:
 	return m
 
 
-static func astrom() -> Node3D:
-	return _scene("astrom")
+static func astro() -> Node3D:
+	return _scene("astro")

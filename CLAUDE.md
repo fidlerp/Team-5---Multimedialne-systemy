@@ -19,7 +19,9 @@ Platí pre celý tím. Osobné poznámky si každý píše do `CLAUDE.local.md`
    priebežné krátke kvízy, ktoré po odpovedi vysvetlia, prečo je to tak.
    Nesprávna odpoveď sa netrestá – hráč dostane nápovedu a skúsi znova.
    Toto platí aj pre „záverečnú misiu“ – je to príbeh, kde hráč použije, čo sa naučil, nie test.
-2. **Sprievodca je robot**, rodovo neutrálny; hráč je mladý astronaut.
+2. **Sprievodca je robot Astro**, rodovo neutrálny; hráč je mladý astronaut.
+   Meno skloňuj: Astro, bez Astra, k Astrovi, s Astrom. V hre ho ber z `texts.json`
+   (kľúč `robot_name`), v kóde je to `scripts/astro.gd` a `visuals/astro.tscn`.
 3. Pri planétach porovnávame **„čo si ľudia mysleli pred sondami“ vs. „čo zistili sondy“**
    (ktoré sondy, kedy, čo objavili).
 4. Po splnení vybraných úloh sa odomkne krátka informácia o **slovenskej osobnosti**
@@ -29,12 +31,6 @@ Platí pre celý tím. Osobné poznámky si každý píše do `CLAUDE.local.md`
 6. Vzdelávací obsah vychádza zo štandardu ŠPÚ *Astronómia – voliteľný predmet,
    nižšie stredné vzdelávanie* (kap. Slnečná sústava, s. 7–8). Štandard je pre celý
    2. stupeň, preto obsah **zjednodušujeme pre 5. ročník**.
-
-### Otvorené otázky
-
-- **Meno robota:** v pôvodných dokumentoch je *Astro*, v hre a kóde *Astrom*
-  („Som Astrom“). Kým tím nerozhodne, nemeň ho v hre a v nových textoch použi to,
-  čo je v `game/data/texts.json`.
 
 ## Štruktúra repozitára
 

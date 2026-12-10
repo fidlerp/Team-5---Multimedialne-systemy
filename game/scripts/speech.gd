@@ -1,13 +1,13 @@
 extends HBoxContainer
 # ---------------------------------------------------------------------------
-# Speech – Astrom s bublinou v ľavom dolnom rohu.
+# Speech – Astro s bublinou v ľavom dolnom rohu.
 #   say([vety], po_skončení)  – rozhovor s tlačidlom "Ďalej"
 #   hint(veta)                – krátka rada bez tlačidla
 #   clear()                   – schová bublinu
 # ---------------------------------------------------------------------------
 
 const UI = preload("res://scripts/ui.gd")
-const Astrom = preload("res://scripts/astrom.gd")
+const Astro = preload("res://scripts/astro.gd")
 
 var _lines: Array = []
 var _index: int = 0
@@ -21,7 +21,7 @@ var _tween: Tween
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_avatar = Astrom.new()
+	_avatar = Astro.new()
 	_avatar.size_flags_vertical = Control.SIZE_SHRINK_END
 	add_child(_avatar)
 	var panel = PanelContainer.new()
@@ -31,7 +31,7 @@ func _ready() -> void:
 	add_child(panel)
 	var vb = UI.vbox(6)
 	panel.add_child(vb)
-	vb.add_child(UI.label("ASTROM", 13, UI.CYAN, true))
+	vb.add_child(UI.label(Game.t("robot_name").to_upper(), 13, UI.CYAN, true))
 	_label = UI.wrap("", 18)
 	vb.add_child(_label)
 	_next = UI.button(Game.t("next"), "primary", 16)

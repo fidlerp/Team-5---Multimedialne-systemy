@@ -1,7 +1,7 @@
 extends Control
 # ---------------------------------------------------------------------------
-# Astrom – palubný robot. Je nakreslený kódom (žiadny obrázok), takže sa dá
-# ľahko prefarbiť. Astrom je zámerne rodovo neutrálny: hovorí v prítomnom čase
+# Astro – palubný robot. Je nakreslený kódom (žiadny obrázok), takže sa dá
+# ľahko prefarbiť. Astro je zámerne rodovo neutrálny: hovorí v prítomnom čase
 # a nepoužíva tvary typu "bol som / bola som".
 # ---------------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ var _t: float = 0.0
 var _head: StyleBoxFlat
 var _face: StyleBoxFlat
 var _torso: StyleBoxFlat
-var _tex: Texture2D = null     # vlastný obrázok robota: assets/art/ui/astrom.png
+var _tex: Texture2D = null     # vlastný obrázok robota: assets/art/ui/astro.png
 
 
 func _ready() -> void:
@@ -26,7 +26,7 @@ func _ready() -> void:
 	_head = _box(BODY, 20)
 	_face = _box(SCREEN, 14)
 	_torso = _box(BODY_DARK, 12)
-	_tex = Art.texture("ui/astrom")
+	_tex = Art.texture("ui/astro")
 
 
 func _box(c: Color, radius: int) -> StyleBoxFlat:
