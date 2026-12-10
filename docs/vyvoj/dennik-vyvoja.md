@@ -9,7 +9,7 @@ podľa šablóny na konci dokumentu.
 
 | Verzia | Dátum | Čo pribudlo | Úlohy |
 |---|---|---|---|
-| 0.2 | 6. 12. 2026 | planéty na mape, robot Astrom, panel planéty | #79, #48, #49 |
+| 0.2 | 6. 12. 2026 | planéty na mape, robot Astro, panel planéty | #79, #48, #49 |
 | 0.1 | 29. 11. 2026 | úvodná obrazovka, 3D mapa so Slnkom, raketa | #79, #52, #53 |
 | – | 29. 11. 2026 | návrh obrazoviek a navigácie (dokument) | #53 |
 | – | 15. 11. 2026 | štruktúra repozitára a README projektu | – |
@@ -25,7 +25,7 @@ vesmírnej expedície, #49 Navrhnúť planetárne misie a postup hráča
 
 - Na mapu pribudlo osem planét na kruhových dráhach so štítkami s menami.
   Planéty sú zatiaľ jednofarebné gule, Saturn má prstenec.
-- Po spustení hry robot Astrom hráča privíta krátkym rozhovorom a vysvetlí
+- Po spustení hry robot Astro hráča privíta krátkym rozhovorom a vysvetlí
   ovládanie. Na mape dáva rady, čo robiť ďalej.
 - Keď raketa priletí k planéte, objaví sa pod ňou tlačidlo **Preskúmať**.
   Otvorí panel planéty s typom, menom, krátkym popisom a poznámkou robota.
@@ -70,7 +70,7 @@ a vesmírnu loď, #53 Navrhnúť obrazovky, ikony a navigáciu hry
 **Čo sme urobili**
 
 - Projekt v Godote 4.5 v priečinku `game/`.
-- Úvodná obrazovka s robotom Astromom a tlačidlami Hrať a Koniec.
+- Úvodná obrazovka s robotom Astrom a tlačidlami Hrať a Koniec.
 - 3D mapa so Slnkom v strede a hviezdnym pozadím.
 - Raketa, ktorú hráč riadi myšou (klikni a drž); pri lete jej horí plameň.
 - Priblíženie mapy kolieskom myši.

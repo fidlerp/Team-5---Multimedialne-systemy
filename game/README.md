@@ -5,13 +5,13 @@ novší, overené v 4.5). Spustenie: v Godote **Import** → `project.godot` →
 
 ## Verzia 0.2 – planéty a prvé preskúmanie
 
-Na mape pribudlo osem planét na svojich dráhach, robot Astrom hráča privíta
+Na mape pribudlo osem planét na svojich dráhach, robot Astro hráča privíta
 a vedie a pri každej planéte sa dá otvoriť jej panel.
 
 |Úloha|Čo je hotové|
 |-|-|
 |#79 Implementovať mapu Slnečnej sústavy|Slnko a 8 planét na kruhových dráhach (jednofarebné gule, Saturn s prstencom), štítky s menami|
-|#48 Navrhnúť príbeh vesmírnej expedície|úvodný rozhovor s robotom Astromom a rady na mape|
+|#48 Navrhnúť príbeh vesmírnej expedície|úvodný rozhovor s robotom Astrom a rady na mape|
 |#49 Navrhnúť planetárne misie a postup hráča|tlačidlo Preskúmať pri planéte a panel planéty (typ, meno, krátky popis, poznámka robota)|
 
 Ovládanie: na mape klikni a drž – raketa letí za kurzorom. Koliesko myši mapu
@@ -29,7 +29,7 @@ na povrchu.
 |`scripts/surface.gd`|pristátie na povrchu planéty: vlastná kamera a hmla, otázniky, štít lode|
 |`scripts/game.gd`|autoload `Game`: načíta texty a telesá z `data/`|
 |`scripts/models.gd`, `visuals/`|3D modely rakety a robota (upravuje grafik)|
-|`scripts/astrom.gd`, `scripts/speech.gd`|robot Astrom nakreslený kódom a jeho bublina s textom|
+|`scripts/astro.gd`, `scripts/speech.gd`|robot Astro nakreslený kódom a jeho bublina s textom|
 |`scripts/ui.gd`|farby, tlačidlá a panely rozhrania|
 |`data/texts.json`|texty v hre|
 |`data/bodies.json`|Slnko a planéty: veľkosť, dráha, farba, popis a poznámka robota|

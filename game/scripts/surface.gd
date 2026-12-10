@@ -2,7 +2,7 @@ extends Node3D
 # ---------------------------------------------------------------------------
 # Surface – pristátie na povrchu planéty (verzia 0.3, Venuša a Merkúr).
 # Vlastná kamera a prostredie, zem s kameňmi a krátermi, predmety pod
-# otáznikmi. Raketa zosadne zhora, hráč kliká na otázniky a Astrom
+# otáznikmi. Raketa zosadne zhora, hráč kliká na otázniky a Astro
 # vysvetľuje. Štít lode pomaly klesá; keď sa minie, loď sama
 # odštartuje (žiadny trest). Všetky texty a rozmiestnenie otáznikov sú
 # v data/planets/<id>.json pod kľúčom "landing". Vzhľad povrchu (farby, hmla,
@@ -28,7 +28,7 @@ const ROCK = Color(0.3, 0.25, 0.2)
 
 var landing: Dictionary = {}       # obsah "landing" z JSON planéty
 var _rock: Color = ROCK            # farba kameňov podľa "look"
-var speech                         # bublina Astroma (speech.gd)
+var speech                         # bublina Astra (speech.gd)
 var ui: Control                    # vrstva, do ktorej sa pridá rozhranie
 
 var cam: Camera3D

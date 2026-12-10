@@ -42,9 +42,9 @@ BepiColombo je práve v príletovej fáze. Pred odovzdaním skontrolovať na str
 ## Pristátie v hre
 
 Na Merkúr zatiaľ nepristála žiadna sonda (MESSENGER na konci misie v roku 2015 dopadol
-na povrch). Pristátie v hre je vymyslená výprava – Astrom to na konci povie.
+na povrch). Pristátie v hre je vymyslená výprava – Astro to na konci povie.
 Ľad je v skutočnosti len pri póloch; v hre ho ukazuje „Večný tieň“ pri balvane
-a Astrom vysvetlí, že skutočný ľad je v polárnych kráteroch.
+a Astro vysvetlí, že skutočný ľad je v polárnych kráteroch.
 
 ## Čo ešte chýba
 

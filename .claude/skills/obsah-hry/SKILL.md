@@ -26,7 +26,7 @@ hneď jednoducho vysvetli. Oslovenie „ty“, priateľský tón robota.
 ## Formát
 
 - Karta objavu: nadpis + najviac 3–4 vety.
-- Poznámka robota (`astrom` v bodies.json): 1–2 vety, zaujímavosť alebo rada.
+- Poznámka robota (`astro` v bodies.json): 1–2 vety, zaujímavosť alebo rada.
 - Pri planéte pár **„Kedysi si ľudia mysleli…“ / „Sonda … zistila…“** – uveď
   sondu a rok.
 - Texty UI patria do `game/data/texts.json`, údaje o telesách do

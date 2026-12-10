@@ -9,13 +9,13 @@ Pravidlá navigácie:
 
 - Z každej obrazovky sa dá jedným kliknutím vrátiť o krok späť (tlačidlo vľavo hore).
 - Okná (karta objavu, kvíz, pokus, denník) sa otvárajú nad hrou a zatvárajú tlačidlom vpravo dole alebo hore.
-- Robot Astrom je vľavo dole na mape, pri planéte aj na povrchu a vždy radí, čo robiť ďalej.
+- Robot Astro je vľavo dole na mape, pri planéte aj na povrchu a vždy radí, čo robiť ďalej.
 
 ## 1. Úvodná obrazovka
 
 ![Úvodná obrazovka](wireframes/01-uvodna-obrazovka.png)
 
-1. **Názov hry a robot Astrom** – prvé, čo hráč uvidí. Nad názvom krátky podtitul, pod ním jedna veta o tom, o čom hra je.
+1. **Názov hry a robot Astro** – prvé, čo hráč uvidí. Nad názvom krátky podtitul, pod ním jedna veta o tom, o čom hra je.
 2. **Hrať** – najväčšie tlačidlo, žlté.
 3. **Koniec** – zatvorí hru.
 
@@ -27,7 +27,7 @@ Pozadie: 3D pohľad na Slnečnú sústavu, ktorý sa pomaly otáča.
 
 1. **Slnko a planéty** – planéty obiehajú po dráhach, pri každej je štítok s menom.
 2. **Raketa a tlačidlo Preskúmať** – keď raketa priletí k planéte, objaví sa pod ňou tlačidlo s jej menom.
-3. **Astrom s bublinou** – rada, kam letieť ďalej.
+3. **Astro s bublinou** – rada, kam letieť ďalej.
 4. **Priblíženie mapy** – tlačidlá + a − pre tých, ktorí nemajú koliesko myši.
 
 Ovládanie: hráč klikne do vesmíru a drží tlačidlo myši, raketa letí za kurzorom. Klik na meno planéty pošle raketu k nej.
@@ -42,7 +42,7 @@ Ovládanie: hráč klikne do vesmíru a drží tlačidlo myši, raketa letí za 
 4. **Pristáť** – hlavná akcia na tejto obrazovke.
 5. **Zoznam úloh** – tri objavy a kvíz. Splnené úlohy sú zelené, kvíz je sivý, kým nie sú nájdené všetky objavy.
 6. **Denník** – otvorí vesmírny denník.
-7. **Astrom** – krátka zaujímavosť o planéte.
+7. **Astro** – krátka zaujímavosť o planéte.
 
 ## 4. Karta objavu
 
@@ -76,7 +76,7 @@ Ovládanie: hráč klikne do vesmíru a drží tlačidlo myši, raketa letí za 
 ![Povrch planéty](wireframes/07-povrch-planety.png)
 
 1. **Späť na obežnú dráhu.**
-2. **Raketa, astronaut a robot** – astronaut chodí po povrchu šípkami alebo klávesmi W A S D, Astrom letí vedľa neho.
+2. **Raketa, astronaut a robot** – astronaut chodí po povrchu šípkami alebo klávesmi W A S D, Astro letí vedľa neho.
 3. **Maják s objavom** – žiariaci stĺp s otáznikom; keď k nemu astronaut dôjde, otvorí sa karta objavu.
 4. **Panel povrchu** – názov, gravitácia v porovnaní so Zemou a tlačidlá „choď tam“, ktoré astronauta pošlú k objavu.
 
