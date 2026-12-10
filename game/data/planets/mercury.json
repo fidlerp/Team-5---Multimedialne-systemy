@@ -1,0 +1,180 @@
+{
+  "id": "mercury",
+  "astrom": {
+    "facts": "Merkúr je najmenšia planéta a k Slnku má najbližšie. Pozri sa, aké zvláštne je tu striedanie dňa a noci!",
+    "ideas": "O Merkúre sa ľudia dlho mýlili – je malý a stále sa schováva v žiare Slnka. Pozri, čo zistili radary a sondy.",
+    "probes": "K Merkúru je ťažké doletieť. Sonda musí veľmi spomaliť, inak ju Slnko pritiahne. Doteraz to dokázali len tri sondy.",
+    "quiz": "Poďme si to vyskúšať! Keď sa pomýliš, nevadí – poradím ti a skúsiš znova."
+  },
+  "facts": [
+    {"label": "Poradie", "value": "1. od Slnka", "note": "Je k Slnku najbližšie zo všetkých planét."},
+    {"label": "Vzdialenosť od Slnka", "value": "asi 58 mil. km", "note": "Svetlo zo Slnka sem doletí za 3 minúty."},
+    {"label": "Veľkosť", "value": "priemer 4 880 km", "note": "Najmenšia planéta – len o trochu väčšia ako náš Mesiac."},
+    {"label": "Teplota cez deň", "value": "až 430 °C", "note": "Roztopilo by sa tu olovo."},
+    {"label": "Teplota v noci", "value": "až −180 °C", "note": "Nemá hustý vzduch, ktorý by teplo udržal."},
+    {"label": "Vzduch", "value": "takmer žiadny", "note": "Len nepatrná stopa plynov. Preto je obloha čierna aj cez deň."},
+    {"label": "Rok (obeh okolo Slnka)", "value": "88 dní", "note": "Najrýchlejšia planéta – letí asi 47 km za sekundu."},
+    {"label": "Otočenie okolo osi", "value": "59 dní", "note": "Merkúr sa otáča veľmi pomaly."},
+    {"label": "Od východu po východ Slnka", "value": "176 dní", "note": "Jeden deň s nocou trvá dlhšie ako dva roky Merkúra!"},
+    {"label": "Mesiace", "value": "žiadne", "note": "Merkúr nemá ani jeden mesiac."}
+  ],
+  "highlight": "Z Merkúra by Slnko vyzeralo asi trikrát väčšie ako zo Zeme. A obloha by bola čierna aj cez deň.",
+  "ideas": [
+    {
+      "when": "Približne 1890 – 1965",
+      "then": "Astronómovia si viac ako 70 rokov mysleli, že Merkúr je k Slnku otočený stále tou istou stranou – ako Mesiac k Zemi. Jedna strana by mala večný deň a druhá večnú noc.",
+      "now": "V roku 1965 vedci odrazili od Merkúra rádiové vlny obrovským rádioteleskopom Arecibo. Zistili, že Merkúr sa otočí raz za 59 dní, takže deň a noc sa tu striedajú všade.",
+      "how": "Radar – rádioteleskop Arecibo (1965)"
+    },
+    {
+      "when": "Pred rokom 1974",
+      "then": "Nikto nevedel, ako vyzerá povrch Merkúra. V ďalekohľade bolo vidieť len rozmazané škvrny.",
+      "now": "Povrch je posiaty krátermi a veľmi sa podobá na náš Mesiac.",
+      "how": "Ukázala to sonda Mariner 10"
+    },
+    {
+      "when": "Pred rokom 1991",
+      "then": "Na planéte tak blízko Slnka predsa nemôže byť ľad.",
+      "now": "Na póloch sú krátery, do ktorých Slnko nikdy nezasvieti. Je v nich taká zima, že tam vydrží ľad.",
+      "how": "Naznačil to radar z Areciba (1991), potvrdila sonda MESSENGER (2012)"
+    },
+    {
+      "when": "Častý omyl aj dnes",
+      "then": "Najhorúcejšia planéta musí byť Merkúr, veď je najbližšie k Slnku.",
+      "now": "Najhorúcejšia je Venuša. Merkúr nemá hustý vzduch ako perinu, preto v noci vychladne až na −180 °C.",
+      "how": "Merania sond a ďalekohľadov"
+    }
+  ],
+  "probes": [
+    {"year": "1974–1975", "name": "Mariner 10", "who": "USA", "type": "prelet", "text": "Prvá sonda pri Merkúre. Preletela okolo neho trikrát a odfotila asi 45 % povrchu. Cestou jej pomohla príťažlivosť Venuše."},
+    {"year": "2011–2015", "name": "MESSENGER", "who": "USA", "type": "obeh okolo planéty", "text": "Prvá sonda, ktorá obiehala okolo Merkúra. Zmapovala celý povrch a našla ľad v tieni kráterov na póloch."},
+    {"year": "od 2026", "name": "BepiColombo", "who": "Európa (ESA) a Japonsko (JAXA)", "type": "obeh okolo planéty", "text": "Letela 8 rokov a k Merkúru dorazila 21. novembra 2026. Sú to dve sondy naraz. Skúmať začnú v apríli 2027."}
+  ],
+  "quiz": [
+    {
+      "q": "Ktorá planéta je najbližšie k Slnku?",
+      "options": ["Merkúr", "Venuša", "Mars"],
+      "answer": 0,
+      "hint": "Je to aj najmenšia planéta Slnečnej sústavy.",
+      "explain": "Merkúr! Je od Slnka asi 58 miliónov km a slnečné svetlo k nemu doletí za 3 minúty."
+    },
+    {
+      "q": "Prečo je na Merkúre v noci až −180 °C, hoci je tak blízko Slnka?",
+      "options": ["V noci sa vzďaľuje od Slnka", "Nemá hustý vzduch, ktorý by udržal teplo", "Má ľadové oblaky"],
+      "answer": 1,
+      "hint": "Spomeň si na Venušu – tá je horúca aj v noci. Čo má Venuša a Merkúr nie?",
+      "explain": "Merkúr nemá hustý vzduch. Keď Slnko zapadne, teplo hneď unikne do vesmíru."
+    },
+    {
+      "q": "Ako vyzerá povrch Merkúra?",
+      "options": ["Je pokrytý oceánmi", "Je plný kráterov ako Mesiac", "Je hladký ako ľad"],
+      "answer": 1,
+      "hint": "Spomeň si, ako vyzerá náš Mesiac.",
+      "explain": "Merkúr je plný kráterov ako náš Mesiac. Nemá vzduch ani vodu, ktoré by ich zahladili."
+    },
+    {
+      "q": "Čo si astronómovia mysleli o Merkúre až do roku 1965?",
+      "options": ["Že má veľký mesiac", "Že je k Slnku otočený stále tou istou stranou", "Že je celý z plynu"],
+      "answer": 1,
+      "hint": "Súvisí to s tým, ako sa Merkúr otáča.",
+      "explain": "Mysleli si, že jedna strana má večný deň a druhá večnú noc. Radar v roku 1965 ukázal, že Merkúr sa otočí raz za 59 dní."
+    },
+    {
+      "q": "Ktorá sonda ako prvá obiehala okolo Merkúra?",
+      "options": ["Mariner 10", "MESSENGER", "BepiColombo"],
+      "answer": 1,
+      "hint": "Mariner 10 iba preletel okolo a BepiColombo dorazila až v roku 2026.",
+      "explain": "MESSENGER obiehala okolo Merkúra v rokoch 2011 až 2015 a zmapovala celý jeho povrch."
+    },
+    {
+      "q": "Kde na Merkúre našli ľad?",
+      "options": ["Na vrcholoch hôr", "V tieni kráterov na póloch", "Pod povrchom na rovníku"],
+      "answer": 1,
+      "hint": "Ľad vydrží len tam, kam Slnko nikdy nezasvieti.",
+      "explain": "Na póloch sú krátery, do ktorých Slnko nikdy nezasvieti. Je v nich taká zima, že ľad sa neroztopí."
+    }
+  ],
+  "quiz_done": "Výborne! Všetky otázky o Merkúre máš za sebou. Môžeš si ich prejsť znova alebo odletieť k ďalšej planéte.",
+  "landing": {
+    "duration": 150,
+    "warn_at": 0.2,
+    "look": {
+      "sky": "040509",
+      "ground": "5a5651",
+      "rock": "6e6962",
+      "ambient": "8a94b0",
+      "ambient_energy": 0.22,
+      "fog": 0,
+      "glow": true,
+      "sun_color": "fff6e8",
+      "sun_energy": 1.8,
+      "shadows": true,
+      "slabs": 30,
+      "craters": 16,
+      "hills": true
+    },
+    "intro": [
+      "Pristáli sme na Merkúre! Pozri, obloha je čierna, hoci je deň.",
+      "Slnko tu páli oveľa viac ako na Zemi. Štít lode nás chráni pred horúčavou a žiarením, ale nie navždy.",
+      "Klikni na otázniky a ja ti poviem, čo vidíme. Štít lode sleduj vpravo hore."
+    ],
+    "warn": "Pozor, štít lode už slabne! Ešte chvíľu tu môžeme zostať, potom loď sama odštartuje.",
+    "empty": "Štít je vyčerpaný, štartujeme! Na Merkúre zatiaľ nepristála žiadna skutočná sonda – my sme tu boli prví, aspoň v hre.",
+    "all_done": "Všetky otázniky sú preskúmané! Môžeme ešte chvíľu zostať, alebo odštartovať.",
+    "back": "Sme späť pri Merkúre. Pamätáš si, ako dlho tu trvá jeden deň s nocou?",
+    "spots": [
+      {
+        "id": "crater",
+        "prop": "crater",
+        "size": 3.5,
+        "pos": [-6.0, 1.2, -7.0],
+        "title": "Kráter",
+        "text": [
+          "Merkúr je posiaty krátermi ako náš Mesiac. Vznikli, keď do neho narážali kamene z vesmíru.",
+          "Merkúr nemá vzduch ani vodu, ktoré by krátery zahladili, a tak tu ostávajú veľmi dlho. Jeden z najväčších sa volá Caloris a meria asi 1 550 km – to je skoro tretina šírky celého Merkúra."
+        ]
+      },
+      {
+        "id": "sun",
+        "prop": "sun",
+        "size": 9.0,
+        "pos": [-70.0, 40.0, -90.0],
+        "title": "Slnko",
+        "text": [
+          "Slnko vyzerá odtiaľto asi trikrát väčšie ako zo Zeme a svieti oveľa silnejšie.",
+          "Nikdy sa nepozeraj priamo do Slnka – ani na Zemi! Poškodilo by ti to zrak."
+        ]
+      },
+      {
+        "id": "sky",
+        "prop": "",
+        "pos": [22.0, 13.0, -40.0],
+        "title": "Čierna obloha",
+        "text": [
+          "Je deň, a predsa je obloha čierna. Na Zemi ju farbí na modro vzduch.",
+          "Merkúr má len nepatrnú stopu plynov. Preto tu nie je modrá obloha, vietor, oblaky ani dážď."
+        ]
+      },
+      {
+        "id": "thermometer",
+        "prop": "thermometer",
+        "pos": [1.4, 2.0, 2.2],
+        "title": "Teplomer",
+        "text": [
+          "Teplomer ukazuje vyše 400 °C! Cez deň tu môže byť až 430 °C.",
+          "V noci teplota spadne až na −180 °C. Taký veľký rozdiel medzi dňom a nocou nemá žiadna iná kamenná planéta."
+        ]
+      },
+      {
+        "id": "ice",
+        "prop": "ice",
+        "pos": [7.5, 1.0, -4.0],
+        "title": "Večný tieň",
+        "text": [
+          "V tieni balvana je oveľa chladnejšie ako na slnku.",
+          "Na póloch Merkúra sú krátery, do ktorých Slnko nikdy nezasvieti. Je v nich taká zima, že tam vydrží ľad. Potvrdila to sonda MESSENGER v roku 2012."
+        ]
+      }
+    ]
+  }
+}

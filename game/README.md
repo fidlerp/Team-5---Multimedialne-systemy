@@ -33,7 +33,7 @@ na povrchu.
 |`scripts/ui.gd`|farby, tlačidlá a panely rozhrania|
 |`data/texts.json`|texty v hre|
 |`data/bodies.json`|Slnko a planéty: veľkosť, dráha, farba, popis a poznámka robota|
-|`data/planets/<id>.json`|podrobný obsah planéty: fakty, predstavy kedysi × dnes, sondy, kvíz, vety robota a pristátie na povrchu (`landing`; zatiaľ `venus.json`)|
+|`data/planets/<id>.json`|podrobný obsah planéty: fakty, predstavy kedysi × dnes, sondy, kvíz, vety robota a pristátie na povrchu (`landing`, vzhľad povrchu v `landing.look`; zatiaľ `venus.json` a `mercury.json`)|
 
 ## Autori
 

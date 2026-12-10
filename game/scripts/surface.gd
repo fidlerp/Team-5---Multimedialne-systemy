@@ -1,11 +1,13 @@
 extends Node3D
 # ---------------------------------------------------------------------------
-# Surface – pristátie na povrchu planéty (verzia 0.3, zatiaľ Venuša).
-# Vlastná kamera s oranžovým šerom a hustou hmlou, tmavá zem s plochými
-# kameňmi a sopka v diaľke. Raketa zosadne zhora, hráč kliká na otázniky
-# a Astrom vysvetľuje. Štít lode pomaly klesá; keď sa minie, loď sama
+# Surface – pristátie na povrchu planéty (verzia 0.3, Venuša a Merkúr).
+# Vlastná kamera a prostredie, zem s kameňmi a krátermi, predmety pod
+# otáznikmi. Raketa zosadne zhora, hráč kliká na otázniky a Astrom
+# vysvetľuje. Štít lode pomaly klesá; keď sa minie, loď sama
 # odštartuje (žiadny trest). Všetky texty a rozmiestnenie otáznikov sú
-# v data/planets/<id>.json pod kľúčom "landing".
+# v data/planets/<id>.json pod kľúčom "landing". Vzhľad povrchu (farby, hmla,
+# svetlo, počet kameňov a kráterov) je v "landing.look" – čo tam chýba,
+# zostane ako na Venuši (konštanty nižšie).
 #
 # Použitie (main.gd): nastav landing, speech a ui, potom add_child().
 # Po odštartovaní pošle signál finished.
@@ -25,6 +27,7 @@ const GROUND = Color(0.2, 0.15, 0.11)
 const ROCK = Color(0.3, 0.25, 0.2)
 
 var landing: Dictionary = {}       # obsah "landing" z JSON planéty
+var _rock: Color = ROCK            # farba kameňov podľa "look"
 var speech                         # bublina Astroma (speech.gd)
 var ui: Control                    # vrstva, do ktorej sa pridá rozhranie
 
@@ -56,15 +59,22 @@ func _ready() -> void:
 # --- 3D svet ------------------------------------------------------------------
 
 func _build_world() -> void:
+	var look: Dictionary = landing.get("look", {})
+	var sky: Color = _color(look, "sky", SKY)
+	var ground_c: Color = _color(look, "ground", GROUND)
+	_rock = _color(look, "rock", ROCK)
+	var fog: float = float(look.get("fog", 0.018))
+
 	var env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = SKY
+	env.background_color = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(1.0, 0.62, 0.3)
-	env.ambient_light_energy = 0.55
-	env.fog_enabled = true
-	env.fog_light_color = SKY
-	env.fog_density = 0.018
+	env.ambient_light_color = _color(look, "ambient", Color(1.0, 0.62, 0.3))
+	env.ambient_light_energy = float(look.get("ambient_energy", 0.55))
+	env.fog_enabled = fog > 0.0
+	env.fog_light_color = sky
+	env.fog_density = fog
+	env.glow_enabled = bool(look.get("glow", false))
 	cam = Camera3D.new()
 	cam.fov = 60.0
 	cam.far = 400.0
@@ -74,9 +84,11 @@ func _build_world() -> void:
 	cam.look_at(CAM_LOOK, Vector3.UP)
 	cam.make_current()
 
-	var sun = DirectionalLight3D.new()       # slabé svetlo, ktoré prešlo cez oblaky
-	sun.light_color = Color(1.0, 0.72, 0.42)
-	sun.light_energy = 0.7
+	# Slnko: na Venuši slabé svetlo cez oblaky, na Merkúre ostré s tieňmi
+	var sun = DirectionalLight3D.new()
+	sun.light_color = _color(look, "sun_color", Color(1.0, 0.72, 0.42))
+	sun.light_energy = float(look.get("sun_energy", 0.7))
+	sun.shadow_enabled = bool(look.get("shadows", false))
 	sun.rotation_degrees = Vector3(-55, 25, 0)
 	add_child(sun)
 
@@ -84,25 +96,41 @@ func _build_world() -> void:
 	var pm = PlaneMesh.new()
 	pm.size = Vector2(600, 600)
 	ground.mesh = pm
-	ground.material_override = _material(GROUND)
+	ground.material_override = _material(ground_c)
 	add_child(ground)
 
-	# ploché kamene – zvyšky stuhnutej lávy (ako na fotkách Venery 9)
+	# kamene (na Venuši ploché zvyšky stuhnutej lávy ako na fotkách Venery 9)
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 1975
-	for i in 90:
+	for i in int(look.get("slabs", 90)):
 		var p = Vector3(rng.randf_range(-34, 34), 0.0, rng.randf_range(-45, 6))
 		if p.distance_to(ROCKET_AT) < 2.2:
 			continue
 		var r: float = rng.randf_range(0.3, 1.4)
-		_slab(p, r, rng.randf_range(0.08, 0.25), rng.randf_range(0.5, 1.0), rng.randf() * TAU, ROCK.darkened(rng.randf_range(0.0, 0.35)))
+		_slab(p, r, rng.randf_range(0.08, 0.25), rng.randf_range(0.5, 1.0), rng.randf() * TAU, _rock.darkened(rng.randf_range(0.0, 0.35)))
+
+	# náhodné krátery (Merkúr)
+	for i in int(look.get("craters", 0)):
+		var c = Vector3(rng.randf_range(-45, 45), 0.0, rng.randf_range(-90, -4))
+		if c.distance_to(ROCKET_AT) < 8.0 or (absf(c.x) < 6.0 and c.z > -12.0):
+			continue
+		_crater(c, rng.randf_range(1.0, 6.5), ground_c)
 
 	# nízke kopce na obzore
-	_cone(Vector3(45, 0, -110), 7.0, 40.0, 4.0, GROUND.lightened(0.05))
-	_cone(Vector3(80, 0, -70), 5.0, 30.0, 3.0, GROUND.lightened(0.05))
+	if bool(look.get("hills", true)):
+		_cone(Vector3(45, 0, -110), 7.0, 40.0, 4.0, ground_c.lightened(0.05))
+		_cone(Vector3(80, 0, -70), 5.0, 30.0, 3.0, ground_c.lightened(0.05))
 
 	for s in landing.get("spots", []):
 		_build_prop(s)
+		# svetlo svieti zo smeru, kde je na oblohe nakreslené Slnko
+		if str(s.get("prop", "")) == "sun":
+			var from: Vector3 = _vec(s.get("pos", []))
+			sun.look_at_from_position(from, Vector3.ZERO, Vector3.UP)
+
+
+func _color(d: Dictionary, key: String, fallback: Color) -> Color:
+	return Color(str(d[key])) if d.has(key) else fallback
 
 
 func _material(color: Color) -> StandardMaterial3D:
@@ -134,6 +162,23 @@ func _slab(p: Vector3, r: float, h: float, stretch: float, turn: float, color: C
 	mi.rotation.y = turn
 
 
+# Kráter: nízky val dookola a o niečo tmavšie dno.
+func _crater(p: Vector3, r: float, color: Color) -> void:
+	var rim = TorusMesh.new()
+	rim.inner_radius = r
+	rim.outer_radius = r * 1.3
+	rim.rings = 32
+	rim.ring_segments = 8
+	var mi = _mesh(rim, color.lightened(0.08), p)
+	mi.scale = Vector3(1.0, 0.35, 1.0)
+	var bottom = CylinderMesh.new()
+	bottom.top_radius = r
+	bottom.bottom_radius = r
+	bottom.height = 0.02
+	bottom.radial_segments = 32
+	_mesh(bottom, color.darkened(0.25), p + Vector3(0, 0.01, 0))
+
+
 func _cone(base: Vector3, h: float, r_bottom: float, r_top: float, color: Color) -> void:
 	var m = CylinderMesh.new()
 	m.radial_segments = 24
@@ -149,7 +194,53 @@ func _build_prop(s: Dictionary) -> void:
 	var base = Vector3(p.x, 0.0, p.z)
 	match str(s.get("prop", "")):
 		"rock":
-			_slab(base, 1.5, 0.35, 0.7, 0.4, ROCK)
+			_slab(base, 1.5, 0.35, 0.7, 0.4, _rock)
+		"crater":
+			_crater(base, float(s.get("size", 3.0)), _rock)
+		"ice":
+			# malý kráter s bielou škvrnou v tieni veľkého balvana
+			_crater(base, 1.8, _rock)
+			var patch = CylinderMesh.new()
+			patch.top_radius = 1.0
+			patch.bottom_radius = 1.0
+			patch.height = 0.04
+			patch.radial_segments = 20
+			_mesh(patch, Color(0.86, 0.92, 1.0), base + Vector3(0, 0.03, 0))
+			var boulder = SphereMesh.new()
+			boulder.radius = 1.1
+			boulder.height = 2.2
+			var bm = _mesh(boulder, _rock.darkened(0.1), base + Vector3(-1.9, 0.6, -1.6))
+			bm.scale = Vector3(1.3, 1.0, 1.0)
+		"sun":
+			# Slnko na oblohe – svietiaca guľa so žiarou okolo
+			var r: float = float(s.get("size", 8.0))
+			var ball = SphereMesh.new()
+			ball.radius = r
+			ball.height = r * 2.0
+			var bmat = StandardMaterial3D.new()
+			bmat.albedo_color = Color(0, 0, 0)
+			bmat.emission_enabled = true
+			bmat.emission = Color(1.0, 0.96, 0.85)
+			bmat.emission_energy_multiplier = 3.0
+			var ball_i = MeshInstance3D.new()
+			ball_i.mesh = ball
+			ball_i.material_override = bmat
+			ball_i.position = p
+			ball_i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # stojí presne v smere svetla
+			add_child(ball_i)
+			var halo = SphereMesh.new()
+			halo.radius = r * 1.6
+			halo.height = r * 3.2
+			var hmat = StandardMaterial3D.new()
+			hmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			hmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			hmat.albedo_color = Color(1.0, 0.92, 0.7, 0.18)
+			var halo_i = MeshInstance3D.new()
+			halo_i.mesh = halo
+			halo_i.material_override = hmat
+			halo_i.position = p
+			halo_i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(halo_i)
 		"volcano":
 			var h: float = maxf(p.y - 3.0, 6.0)
 			_cone(base, h, h * 2.4, h * 0.18, Color(0.17, 0.12, 0.09))
