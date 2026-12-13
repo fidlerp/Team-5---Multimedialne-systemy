@@ -35,6 +35,24 @@ hneď jednoducho vysvetli. Oslovenie „ty“, priateľský tón robota.
   anglicky malými písmenami, napr. `mars`, texty po slovensky).
 - Po úprave JSON over, že je platný (napr. `python -m json.tool súbor.json`).
 
+## Objav, ktorý niečo ukáže na oblohe (kľúč `show`)
+
+Objav v `bodies.json` môže mať voliteľný kľúč `"show"` (verzia 0.4). Keď hráč
+na povrchu dôjde k jeho majáku, na oblohe sa niečo ukáže a Astro na to
+upozorní textom `sky_<hodnota>` z `texts.json`.
+
+| Hodnota | Čo sa ukáže | Podmienka |
+|---|---|---|
+| `"moons"` | mesiace telesa z jeho poľa `"moons"`, pomaly sa posúvajú | teleso má `"moons"` a `"surface"` |
+
+```
+{ "title": "Dva malé mesiace", "text": "…", "show": "moons" }
+```
+
+Nové hodnoty pridáva programátor (`show_sky` v `scripts/surface.gd`
+a `SHOW_KINDS` v `tools/check_content.py`). Po úprave spusti
+`python3 tools/check_content.py` – nepovolenú hodnotu nahlási.
+
 ## Ako vybrať učivo
 
 Podklad je štandard ŠPÚ *Astronómia – voliteľný predmet* (kap. Slnečná sústava,
