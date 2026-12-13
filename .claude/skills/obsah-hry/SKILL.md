@@ -31,7 +31,9 @@ hneď jednoducho vysvetli. Oslovenie „ty“, priateľský tón robota.
 - Slová robota **Astro** (`intro`, `surface.note`): 1–2 vety, zaujímavosť
   alebo rada, rodovo neutrálne.
 - Pri planéte pár **„Kedysi si ľudia mysleli…“ / „Sonda … zistila…“** – uveď
-  sondu a rok.
+  sondu a rok. `bodies.json` na to **zatiaľ nemá pole**; formát navrhnú úlohy
+  #63 S02 a #65 S04. Dovtedy tieto páry **nepíš do `facts`** – priprav ich
+  len ako podklad (napr. do `content/planets/`).
 - Cieľ pre každú planétu: **4 objavy a aspoň 3 otázky** kvízu.
 
 ## Kde je čo (`game/data/`)
@@ -97,4 +99,8 @@ s. 7–8). Je pre celý 2. stupeň, preto vyber a zjednoduš. Zjednodušený mod
 7. zapíše objav do denníka.
 
 Pokročilé pojmy (konjunkcia, opozícia, elongácia, retrográdny pohyb, ohniská elipsy)
-daj len ako voliteľné „pre zvedavých“, ak vôbec.
+sú v hre súčasťou **pokusov podľa ŠPÚ** (`mission_…` a texty `vp_`, `orb_`, `mot_`,
+`rom_` v `texts.json`). Používaj ich **len v pokusoch a v objavoch, ktoré k nim
+patria**, nie v ostatných kartách a kvízoch. Vysvetľuj ich jednoducho
+a s prirovnaním z bežného života, napr. retrográdny pohyb: „Ako keď auto, v ktorom
+sedíš, predbieha pomalšie auto – zdá sa, že ide dozadu, hoci ide dopredu.“
