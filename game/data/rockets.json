@@ -1,0 +1,5 @@
+[
+  { "id": "psotka", "name": "Psotka", "color": "e63946", "about": "Jozef Psotka vystúpil v roku 1984 na Mount Everest, najvyššiu horu sveta – ako 50-ročný a bez kyslíkového prístroja." },
+  { "id": "demjan", "name": "Demján", "color": "3d8bfd", "about": "Zoltán Demján stál v roku 1984 spolu s Jozefom Psotkom na vrchole Mount Everestu. Boli to prví Slováci na najvyššej hore sveta." },
+  { "id": "hamor", "name": "Hámor", "color": "2a9d8f", "about": "Peter Hámor ako prvý Slovák vystúpil na všetkých 14 osemtisícoviek – najvyšších hôr sveta." }
+]

@@ -1,11 +1,1271 @@
 [
-  {"id": "sun", "name": "Slnko", "kind": "Hviezda", "radius": 3.0, "orbit": 0, "period": 0, "phase": 0, "color": "ffb000", "intro": "Naša najbližšia hviezda", "astrom": "Pozor, horúce! Toto je Slnko. Nie je to planéta, ale hviezda – obrovská žeravá guľa plynu. Klikaj na otázniky a zisti o ňom viac."},
-  {"id": "mercury", "name": "Merkúr", "kind": "Kamenná planéta", "radius": 0.35, "orbit": 6.0, "period": 16, "phase": 40, "color": "8c867d", "intro": "Najmenšia planéta, najbližšie k Slnku", "astrom": "Merkúr je najmenší a k Slnku má najbližšie. Vyzerá trochu ako náš Mesiac, však? Je plný kráterov."},
-  {"id": "venus", "name": "Venuša", "kind": "Kamenná planéta", "radius": 0.57, "orbit": 8.5, "period": 24, "phase": 150, "color": "e3b867", "intro": "Najhorúcejšia planéta", "astrom": "Venuša je zahalená v hustých oblakoch. Zo Zeme ju vidíš ako veľmi jasnú „hviezdu“ – volá sa aj Zornička alebo Večernica."},
-  {"id": "earth", "name": "Zem", "kind": "Kamenná planéta", "radius": 0.6, "orbit": 11.5, "period": 34, "phase": 250, "color": "2e86c1", "intro": "Náš domov", "astrom": "Vitaj doma! Zem je jediná planéta, o ktorej vieme, že na nej je život. Čakajú ťa tu aj dva pokusy – so Slnkom a s Mesiacom."},
-  {"id": "mars", "name": "Mars", "kind": "Kamenná planéta", "radius": 0.45, "orbit": 14.5, "period": 46, "phase": 330, "color": "c05a30", "intro": "Červená planéta", "astrom": "Mars! Ľudia sem zatiaľ poslali len roboty – mojich kamarátov. Jedného dňa sem možno poletí aj človek."},
-  {"id": "jupiter", "name": "Jupiter", "kind": "Plynný obor", "radius": 1.6, "orbit": 20.0, "period": 80, "phase": 80, "color": "d9b48a", "intro": "Kráľ planét", "astrom": "Jupiter je najväčšia planéta. Nemá pevný povrch, na ktorom by sa dalo pristáť – je celý z plynu. Preto zostaneme pekne na obežnej dráhe."},
-  {"id": "saturn", "name": "Saturn", "kind": "Plynný obor", "radius": 1.35, "orbit": 26.5, "period": 110, "phase": 200, "color": "e3cf9c", "intro": "Pán prstencov", "ring": true, "astrom": "Tú krásu si pozri! Saturn má najkrajšie prstence v Slnečnej sústave. Vieš, z čoho sú? Poď to zistiť."},
-  {"id": "uranus", "name": "Urán", "kind": "Ľadový obor", "radius": 1.0, "orbit": 32.0, "period": 150, "phase": 290, "color": "9fe3e6", "intro": "Planéta, ktorá sa kotúľa", "astrom": "Všimni si prstence Uránu – stoja takmer zvislo! Urán je totiž prevrátený na bok. Aj on má prstence, len sú tmavé a tenké."},
-  {"id": "neptune", "name": "Neptún", "kind": "Ľadový obor", "radius": 0.95, "orbit": 37.0, "period": 190, "phase": 20, "color": "3c6be8", "intro": "Veterná planéta na okraji", "astrom": "Sme na konci cesty. Neptún je najvzdialenejšia planéta. Slnko odtiaľto vyzerá len ako veľmi jasná hviezda."}
+  {
+    "id": "sun",
+    "name": "Slnko",
+    "kind": "Hviezda",
+    "star": true,
+    "radius": 3.0,
+    "orbit": 0,
+    "period": 0,
+    "spin": 0.08,
+    "tilt": 7,
+    "cam": 1.0,
+    "texture": {
+      "type": "noise",
+      "colors": [
+        "ff7b00",
+        "ffa200",
+        "ffd24a",
+        "ffb000",
+        "ff8800"
+      ],
+      "freq": 0.02,
+      "seed": 7
+    },
+    "tagline": "Naša najbližšia hviezda",
+    "intro": "Pozor, horúce! Toto je Slnko. Nie je to planéta, ale hviezda – obrovská žeravá guľa plynu. Klikaj na otázniky a zisti o ňom viac.",
+    "stats": [
+      [
+        "Typ",
+        "hviezda"
+      ],
+      [
+        "Priemer",
+        "109 × Zem"
+      ],
+      [
+        "Povrch",
+        "asi 5 500 °C"
+      ],
+      [
+        "Svetlo k Zemi",
+        "8 minút"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Hviezda, nie planéta",
+        "text": "Slnko je hviezda. Samo vyrába svetlo a teplo. Planéty nesvietia – vidíme ich len preto, že ich Slnko osvetľuje."
+      },
+      {
+        "title": "Obor medzi trpaslíkmi",
+        "text": "Slnko je také veľké, že vedľa seba by sa naprieč ním zmestilo 109 Zemí. Všetky planéty obiehajú okolo neho, lebo ich priťahuje."
+      },
+      {
+        "title": "Osem minút cesty",
+        "text": "Svetlo je najrýchlejšie vo vesmíre, a predsa mu cesta zo Slnka na Zem trvá asi 8 minút. Slnko teda vidíme také, aké bolo pred 8 minútami."
+      },
+      {
+        "title": "Dráhy sú elipsy",
+        "text": "Planéty neobiehajú po kružniciach, ale po elipsách. Slnko je v jednom z dvoch ohnísk elipsy. Najbližší bod dráhy k Slnku je perihélium, najvzdialenejší afélium. Polovica najdlhšieho priemeru elipsy je veľká poloos. Dráhy planét sú elipsy takmer ako kružnice, dráhy komét sú veľmi natiahnuté."
+      }
+    ],
+    "probe": {
+      "name": "Parker Solar Probe",
+      "text": "Táto sonda lieta k Slnku bližšie než čokoľvek, čo ľudia vyrobili. Chráni ju hrubý tepelný štít. Je to zároveň najrýchlejší stroj, aký človek postavil."
+    },
+    "quiz": [
+      {
+        "q": "Čo je Slnko?",
+        "options": [
+          "Hviezda",
+          "Planéta",
+          "Mesiac"
+        ],
+        "correct": 0,
+        "hint": "Spomeň si: svieti samo, alebo ho niečo osvetľuje?",
+        "explain": "Slnko je hviezda – samo vyrába svetlo a teplo."
+      },
+      {
+        "q": "Prečo planéty obiehajú okolo Slnka?",
+        "options": [
+          "Lebo ich fúka vietor",
+          "Lebo ich Slnko priťahuje",
+          "Lebo majú motory"
+        ],
+        "correct": 1,
+        "hint": "Slnko je obrovské a ťažké. Čo robia ťažké telesá s tými ľahšími?",
+        "explain": "Slnko planéty priťahuje svojou gravitáciou a drží ich na obežných dráhach."
+      },
+      {
+        "q": "Kde je Slnko na eliptickej dráhe planéty?",
+        "options": [
+          "V jednom z dvoch ohnísk elipsy",
+          "Presne v strede elipsy",
+          "Mimo elipsy"
+        ],
+        "correct": 0,
+        "hint": "Spomeň si na pokus Elipsa a kométa.",
+        "explain": "Slnko je v jednom ohnisku. Druhé ohnisko je prázdne."
+      },
+      {
+        "q": "Kam smeruje chvost kométy?",
+        "options": [
+          "Vždy od Slnka",
+          "Vždy dozadu za kométou",
+          "Vždy k Zemi"
+        ],
+        "correct": 0,
+        "hint": "Čo chvost vytvára? Žiarenie a vietor zo Slnka.",
+        "explain": "Slnečné žiarenie a slnečný vietor odfukujú plyn a prach z kométy, preto chvost smeruje vždy od Slnka."
+      },
+      {
+        "q": "Kedy letí kométa najrýchlejšie?",
+        "options": [
+          "V perihéliu, najbližšie k Slnku",
+          "V aféliu, najďalej od Slnka",
+          "Stále rovnako rýchlo"
+        ],
+        "correct": 0,
+        "hint": "Sleduj ukazovateľ rýchlosti v pokuse.",
+        "explain": "Pri Slnku kométa najviac zrýchli, ďaleko od neho najviac spomalí."
+      }
+    ],
+    "missions": [
+      "orbits"
+    ],
+    "sk": [
+      "stefanik",
+      "lomnicak"
+    ],
+    "real": {
+      "diameter": 1392700,
+      "distance": 0,
+      "day": "asi 27 dní",
+      "year": "–",
+      "moons": "–"
+    }
+  },
+  {
+    "id": "mercury",
+    "name": "Merkúr",
+    "kind": "Kamenná planéta",
+    "radius": 0.35,
+    "orbit": 6.0,
+    "ecc": 0.206,
+    "peri": 77,
+    "period": 16,
+    "phase": 40,
+    "spin": 0.15,
+    "tilt": 0,
+    "texture": {
+      "type": "noise",
+      "colors": [
+        "55514b",
+        "8c867d",
+        "b8b0a4",
+        "7a746b",
+        "5f5a54"
+      ],
+      "freq": 0.03,
+      "seed": 11
+    },
+    "tagline": "Najmenšia planéta, najbližšie k Slnku",
+    "intro": "Merkúr je najmenší a k Slnku má najbližšie. Vyzerá trochu ako náš Mesiac, však? Je plný kráterov.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "1."
+      ],
+      [
+        "Rok",
+        "88 dní"
+      ],
+      [
+        "Mesiace",
+        "0"
+      ],
+      [
+        "Teplota",
+        "−180 až 430 °C"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Najrýchlejší bežec",
+        "text": "Merkúr obehne Slnko za 88 dní. Kým na Zemi prejde jeden rok, na Merkúre by boli tvoje narodeniny viac ako štyrikrát."
+      },
+      {
+        "title": "Horúco aj mráz",
+        "text": "Cez deň je na Merkúre až 430 °C, v noci mrzne na −180 °C. Nemá totiž takmer žiadnu atmosféru, ktorá by teplo udržala ako perina."
+      },
+      {
+        "title": "Krátery ako na Mesiaci",
+        "text": "Povrch Merkúra je posiaty krátermi. Sú to stopy po dopadoch kameňov z vesmíru – meteoritov."
+      },
+      {
+        "title": "Ťažko ho uvidíš",
+        "text": "Merkúr sa na oblohe od Slnka vzdiali najviac asi o 28 stupňov. Vidno ho preto len krátko a nízko nad obzorom – večer tesne po západe Slnka alebo ráno pred jeho východom, v súmraku. O polnoci nikdy."
+      }
+    ],
+    "probe": {
+      "name": "BepiColombo",
+      "text": "Európsko-japonská sonda, ktorá odštartovala v roku 2018. Cesta k Merkúru je taká náročná, že letí veľa rokov a cestou využíva príťažlivosť planét ako prak."
+    },
+    "quiz": [
+      {
+        "q": "Ktorá planéta je najbližšie k Slnku?",
+        "options": [
+          "Venuša",
+          "Zem",
+          "Merkúr"
+        ],
+        "correct": 2,
+        "hint": "Je to najmenšia planéta a práve si na nej.",
+        "explain": "Merkúr je prvá planéta od Slnka."
+      },
+      {
+        "q": "Prečo je na Merkúre v noci taký mráz, hoci je blízko Slnka?",
+        "options": [
+          "Nemá skoro žiadnu atmosféru, ktorá by držala teplo",
+          "Je celý z ľadu",
+          "Slnko tam v noci zhasne"
+        ],
+        "correct": 0,
+        "hint": "Pomysli na perinu, ktorá drží teplo.",
+        "explain": "Atmosféra funguje ako perina. Merkúr ju takmer nemá, preto teplo v noci rýchlo unikne."
+      },
+      {
+        "q": "Prečo je Merkúr ťažké pozorovať?",
+        "options": [
+          "Na oblohe je vždy blízko Slnka, vidno ho len nízko v súmraku",
+          "Je najďalej zo všetkých planét",
+          "Vidno ho iba v zime"
+        ],
+        "correct": 0,
+        "hint": "Merkúr obieha najbližšie k Slnku.",
+        "explain": "Merkúr sa od Slnka na oblohe vzdiali najviac asi o 28°, preto ho vidno len krátko po západe alebo pred východom Slnka."
+      }
+    ],
+    "missions": [],
+    "sk": [],
+    "surface": {
+      "name": "Merkúr",
+      "gravity": 0.38,
+      "ground": [
+        "4f4b46",
+        "8c867d",
+        "6f6a63",
+        "a39c91"
+      ],
+      "sky": "000000",
+      "sun_size": 2.6,
+      "rocks": 90,
+      "note": "Na Merkúre nie je vzduch, preto je obloha čierna aj cez deň a Slnko je obrovské. Gravitácia je slabšia ako doma – skús skočiť!"
+    },
+    "real": {
+      "diameter": 4879,
+      "distance": 58,
+      "day": "59 dní",
+      "year": "88 dní",
+      "moons": "0"
+    }
+  },
+  {
+    "id": "venus",
+    "name": "Venuša",
+    "kind": "Kamenná planéta",
+    "radius": 0.57,
+    "orbit": 8.5,
+    "ecc": 0.007,
+    "peri": 131,
+    "period": 24,
+    "phase": 150,
+    "spin": -0.06,
+    "tilt": 3,
+    "atmosphere": "f0c878",
+    "atmosphere_strength": 0.9,
+    "texture": {
+      "type": "noise",
+      "colors": [
+        "c48a35",
+        "e3b867",
+        "f4dfaa",
+        "dba85c",
+        "c9913d"
+      ],
+      "freq": 0.008,
+      "seed": 23
+    },
+    "tagline": "Najhorúcejšia planéta",
+    "intro": "Venuša je zahalená v hustých oblakoch. Zo Zeme ju vidíš ako veľmi jasnú „hviezdu“ – volá sa aj Zornička alebo Večernica.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "2."
+      ],
+      [
+        "Rok",
+        "225 dní"
+      ],
+      [
+        "Mesiace",
+        "0"
+      ],
+      [
+        "Teplota",
+        "asi 465 °C"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Planéta ako pec",
+        "text": "Venuša je najhorúcejšia planéta, hoci nie je k Slnku najbližšie. Jej hustá atmosféra drží teplo ako skleník. Je tam asi 465 °C."
+      },
+      {
+        "title": "Točí sa naopak",
+        "text": "Venuša sa otáča opačným smerom ako väčšina planét. Slnko tam vychádza na západe a zapadá na východe."
+      },
+      {
+        "title": "Zornička a Večernica",
+        "text": "Venušu vidíme zo Zeme ráno pred východom Slnka (Zornička) alebo večer po západe (Večernica). Po Mesiaci je to najjasnejšie teleso nočnej oblohy."
+      },
+      {
+        "title": "Prečo nie o polnoci",
+        "text": "Venuša obieha bližšie k Slnku ako Zem. Na oblohe sa preto od Slnka vzdiali najviac asi o 47 stupňov – tomuto uhlu hovoríme najväčšia elongácia. O polnoci je Slnko pod obzorom na opačnej strane Zeme a Venuša je s ním."
+      }
+    ],
+    "probe": {
+      "name": "Venera 7",
+      "text": "V roku 1970 pristála na Venuši ako prvá sonda v histórii, ktorá mäkko dosadla na inú planétu. V obrovskej horúčave vydržala vysielať len niekoľko minút."
+    },
+    "quiz": [
+      {
+        "q": "Prečo je Venuša horúcejšia než Merkúr?",
+        "options": [
+          "Je bližšie k Slnku",
+          "Hustá atmosféra na nej drží teplo",
+          "Má veľa sopiek"
+        ],
+        "correct": 1,
+        "hint": "Bližšie k Slnku je Merkúr. Čo má Venuša, a Merkúr nie?",
+        "explain": "Hustá atmosféra Venuše zachytáva teplo ako skleník."
+      },
+      {
+        "q": "Ako sa ľudovo volá Venuša, keď ju vidíme ráno?",
+        "options": [
+          "Polárka",
+          "Zornička",
+          "Veľký voz"
+        ],
+        "correct": 1,
+        "hint": "Súvisí to so slovom „zore“ – ranné svitanie.",
+        "explain": "Ráno je to Zornička, večer Večernica. Vždy je to tá istá planéta."
+      },
+      {
+        "q": "Prečo nikdy neuvidíš Venušu o polnoci?",
+        "options": [
+          "Obieha bližšie k Slnku ako Zem, preto je na oblohe vždy blízko Slnka",
+          "O polnoci ju zakryje Mesiac",
+          "O polnoci nesvieti"
+        ],
+        "correct": 0,
+        "hint": "Kde je Slnko o polnoci?",
+        "explain": "Venuša sa od Slnka na oblohe vzdiali najviac asi o 47°. O polnoci je Slnko pod obzorom, a s ním aj Venuša."
+      },
+      {
+        "q": "Kedy vidíme Venušu ako veľký tenký kosáčik?",
+        "options": [
+          "Keď je takmer medzi Zemou a Slnkom",
+          "Keď je za Slnkom",
+          "Keď je najďalej od Zeme"
+        ],
+        "correct": 0,
+        "hint": "Spomeň si na pokus Fázy Venuše.",
+        "explain": "Blízko Zeme je Venuša veľká, ale k nám je otočená prevažne jej neosvetlená strana – vidíme kosáčik."
+      }
+    ],
+    "missions": [
+      "venusphases"
+    ],
+    "sk": [],
+    "surface": {
+      "name": "Venuša",
+      "gravity": 0.9,
+      "ground": [
+        "6e4319",
+        "b06a2a",
+        "8f5522",
+        "c98a3f"
+      ],
+      "sky": "d9a04a",
+      "fog": true,
+      "light": 0.7,
+      "sun_size": 0,
+      "rocks": 70,
+      "note": "Husté oblaky zakrývajú Slnko a všade je oranžové šero. V skutočnosti by tu skafander dlho nevydržal – je tu 465 °C."
+    },
+    "real": {
+      "diameter": 12104,
+      "distance": 108,
+      "day": "243 dní",
+      "year": "225 dní",
+      "moons": "0"
+    }
+  },
+  {
+    "id": "earth",
+    "name": "Zem",
+    "kind": "Kamenná planéta",
+    "radius": 0.6,
+    "orbit": 11.5,
+    "ecc": 0.017,
+    "peri": 103,
+    "period": 34,
+    "phase": 250,
+    "spin": 0.35,
+    "tilt": 23,
+    "atmosphere": "5aa8ff",
+    "atmosphere_strength": 1.1,
+    "texture": {
+      "type": "image",
+      "path": "res://assets/earth.png"
+    },
+    "moons": [
+      {
+        "radius": 0.16,
+        "dist": 1.5,
+        "period": 9,
+        "color": "c9c9c9"
+      }
+    ],
+    "pin": {
+      "lat": 48.7,
+      "lon": 19.7,
+      "label": "Slovensko"
+    },
+    "tagline": "Náš domov",
+    "intro": "Vitaj doma! Zem je jediná planéta, o ktorej vieme, že na nej je život. Čakajú ťa tu aj dva pokusy – so Slnkom a s Mesiacom.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "3."
+      ],
+      [
+        "Deň",
+        "24 hodín"
+      ],
+      [
+        "Rok",
+        "365 dní"
+      ],
+      [
+        "Mesiace",
+        "1"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Modrá planéta",
+        "text": "Viac ako dve tretiny povrchu Zeme pokrýva voda. Preto z vesmíru vyzerá modrá. Voda, vzduch a príjemná teplota umožňujú život."
+      },
+      {
+        "title": "Deň a rok",
+        "text": "Zem sa otáča okolo svojej osi – jedna otočka trvá 24 hodín, to je deň. Okolo Slnka obehne za 365 dní, to je rok."
+      },
+      {
+        "title": "Naklonená os",
+        "text": "Zemská os je naklonená. Počas roka je preto k Slnku viac privrátená raz severná, raz južná pologuľa. Tak vznikajú ročné obdobia."
+      },
+      {
+        "title": "Meteor, či meteorit?",
+        "text": "Keď malé teleso z vesmíru vletí do atmosféry, rozžeraví sa a na oblohe vidíme svetelnú stopu – meteor, ľudovo padajúcu hviezdu. Ak jeho kúsok prežije a dopadne na zem, voláme ho meteorit. Na Slovensku spadol napríklad meteorit Košice v roku 2010."
+      }
+    ],
+    "probe": {
+      "name": "skCUBE",
+      "sk": true,
+      "text": "Prvá slovenská družica! Je to kocka s hranou 10 cm a váži asi 1 kg. Do vesmíru odštartovala 23. júna 2017 z Indie. Postavili ju slovenskí inžinieri a študenti."
+    },
+    "quiz": [
+      {
+        "q": "Ako dlho trvá, kým sa Zem raz otočí okolo svojej osi?",
+        "options": [
+          "24 hodín",
+          "365 dní",
+          "Jeden mesiac"
+        ],
+        "correct": 0,
+        "hint": "Za ten čas sa vystrieda deň a noc.",
+        "explain": "Jedna otočka okolo osi trvá 24 hodín – jeden deň."
+      },
+      {
+        "q": "Prečo máme ročné obdobia?",
+        "options": [
+          "Lebo Slnko v zime slabšie svieti",
+          "Lebo zemská os je naklonená",
+          "Lebo Mesiac zakrýva Slnko"
+        ],
+        "correct": 1,
+        "hint": "Súvisí to s tým, ako je Zem „nakrivo“.",
+        "explain": "Os Zeme je naklonená, a tak je k Slnku viac privrátená raz jedna, raz druhá pologuľa."
+      },
+      {
+        "q": "Ako voláme kameň z vesmíru, ktorý dopadol na zem?",
+        "options": [
+          "Meteorit",
+          "Meteor",
+          "Kométa"
+        ],
+        "correct": 0,
+        "hint": "Svetelná stopa na oblohe je meteor. Kameň na zemi má na konci slova -it.",
+        "explain": "Meteor je svetelná stopa na oblohe. Kúsok, ktorý dopadne na zem, je meteorit."
+      }
+    ],
+    "missions": [
+      "daynight",
+      "phases"
+    ],
+    "sk": [
+      "bella"
+    ],
+    "surface": {
+      "name": "Mesiac",
+      "gravity": 0.17,
+      "ground": [
+        "6f6f6f",
+        "b5b5b5",
+        "8f8f8f",
+        "d0d0d0"
+      ],
+      "sky": "000000",
+      "sun_size": 1.0,
+      "sky_body": "earth",
+      "sky_size": 15,
+      "rocks": 80,
+      "note": "Sme na Mesiaci! Vážiš tu šesťkrát menej ako na Zemi, takže vyskočíš poriadne vysoko. Na oblohe vidíš Zem."
+    },
+    "real": {
+      "diameter": 12742,
+      "distance": 150,
+      "day": "24 hodín",
+      "year": "365 dní",
+      "moons": "1"
+    }
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "kind": "Kamenná planéta",
+    "radius": 0.45,
+    "orbit": 14.5,
+    "ecc": 0.093,
+    "peri": 336,
+    "period": 46,
+    "phase": 330,
+    "spin": 0.33,
+    "tilt": 25,
+    "atmosphere": "e89a6a",
+    "atmosphere_strength": 0.45,
+    "texture": {
+      "type": "noise",
+      "colors": [
+        "6e2812",
+        "a8432a",
+        "d9703f",
+        "c05a30",
+        "8f3a1c"
+      ],
+      "freq": 0.015,
+      "seed": 31
+    },
+    "moons": [
+      {
+        "radius": 0.05,
+        "dist": 0.8,
+        "period": 4,
+        "color": "9a8f85"
+      },
+      {
+        "radius": 0.04,
+        "dist": 1.1,
+        "period": 8,
+        "color": "8a8078"
+      }
+    ],
+    "tagline": "Červená planéta",
+    "intro": "Mars! Ľudia sem zatiaľ poslali len roboty – mojich kamarátov. Jedného dňa sem možno poletí aj človek.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "4."
+      ],
+      [
+        "Deň",
+        "24,6 hodiny"
+      ],
+      [
+        "Rok",
+        "687 dní"
+      ],
+      [
+        "Mesiace",
+        "2"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Prečo je červený",
+        "text": "Pôda na Marse obsahuje veľa železa, ktoré zhrdzavelo. Hrdza je červenohnedá – preto Mars voláme Červená planéta."
+      },
+      {
+        "title": "Najvyššia sopka",
+        "text": "Na Marse stojí Olympus Mons, najvyššia sopka Slnečnej sústavy. Meria takmer 22 km – je viac ako dvakrát vyššia než Mount Everest."
+      },
+      {
+        "title": "Dva malé mesiace",
+        "text": "Mars má dva mesiačiky, Phobos a Deimos. Sú malé a hrboľaté, pripomínajú zemiaky."
+      },
+      {
+        "title": "Pás planétok",
+        "text": "Medzi Marsom a Jupiterom obieha Slnko množstvo malých kamenných telies – planétok (asteroidov). Planétka je oveľa menšia ako planéta a väčšinou nemá ani guľatý tvar. Najväčšia z nich, Ceres, je dnes trpasličia planéta."
+      }
+    ],
+    "probe": {
+      "name": "Perseverance",
+      "text": "Robotické vozidlo veľké ako auto, ktoré od roku 2021 jazdí po Marse a hľadá stopy dávneho života. Priviezlo si aj malý vrtuľník Ingenuity – prvý stroj, ktorý lietal na inej planéte."
+    },
+    "quiz": [
+      {
+        "q": "Prečo je Mars červený?",
+        "options": [
+          "Je rozpálený od Slnka",
+          "V jeho pôde je zhrdzavené železo",
+          "Pokrývajú ho červené rastliny"
+        ],
+        "correct": 1,
+        "hint": "Akú farbu má stará hrdzavá brána?",
+        "explain": "Pôda Marsu obsahuje zhrdzavené železo. Hrdza je červenohnedá."
+      },
+      {
+        "q": "Kto zatiaľ skúma povrch Marsu?",
+        "options": [
+          "Kozmonauti",
+          "Roboty a sondy",
+          "Nikto"
+        ],
+        "correct": 1,
+        "hint": "Človek na Marse ešte nebol.",
+        "explain": "Na Marse zatiaľ pracujú len roboty, napríklad vozidlo Perseverance."
+      },
+      {
+        "q": "Čím sa líši planétka od planéty?",
+        "options": [
+          "Je oveľa menšia a často nepravidelného tvaru",
+          "Svieti vlastným svetlom",
+          "Obieha okolo Zeme"
+        ],
+        "correct": 0,
+        "hint": "Kde sa nachádza pás planétok a aké telesá v ňom sú?",
+        "explain": "Planétky sú malé, väčšinou nepravidelné telesá. Najviac ich obieha v páse medzi Marsom a Jupiterom."
+      },
+      {
+        "q": "Čo je opozícia Marsu?",
+        "options": [
+          "Mars je na opačnej strane oblohy ako Slnko a vidno ho celú noc",
+          "Mars je za Slnkom a nevidno ho",
+          "Mars je najďalej od Zeme"
+        ],
+        "correct": 0,
+        "hint": "Spomeň si na pokus Pohyb planét.",
+        "explain": "V opozícii je Zem medzi Slnkom a Marsom. Mars je vtedy najbližšie, najjasnejší a vidno ho celú noc."
+      },
+      {
+        "q": "Prečo sa zdá, že Mars na oblohe niekedy cúva?",
+        "options": [
+          "Zem ho na svojej kratšej a rýchlejšej dráhe predbieha",
+          "Mars naozaj obráti smer",
+          "Odfúkne ho slnečný vietor"
+        ],
+        "correct": 0,
+        "hint": "Ktorá planéta obieha rýchlejšie – Zem, alebo Mars?",
+        "explain": "Okolo opozície Zem Mars predbieha, a preto sa nám zdá, že sa na oblohe na čas posúva späť. Tomu hovoríme retrográdny pohyb."
+      }
+    ],
+    "missions": [
+      "motion"
+    ],
+    "sk": [
+      "musilova",
+      "sopky"
+    ],
+    "surface": {
+      "name": "Mars",
+      "gravity": 0.38,
+      "ground": [
+        "7d3a20",
+        "c0623a",
+        "9a4a2a",
+        "d98454"
+      ],
+      "sky": "d8a27a",
+      "sun_glow": "bcd6ff",
+      "sun_size": 0.7,
+      "rocks": 110,
+      "note": "Mars! Obloha je tu cez deň ružovohnedá od prachu a Slnko vyzerá menšie ako zo Zeme."
+    },
+    "real": {
+      "diameter": 6779,
+      "distance": 228,
+      "day": "24,6 hodiny",
+      "year": "687 dní",
+      "moons": "2"
+    }
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "kind": "Plynný obor",
+    "radius": 1.6,
+    "orbit": 20.0,
+    "ecc": 0.049,
+    "peri": 14,
+    "period": 80,
+    "phase": 80,
+    "spin": 0.6,
+    "tilt": 3,
+    "atmosphere": "e8c9a0",
+    "atmosphere_strength": 0.5,
+    "texture": {
+      "type": "bands",
+      "colors": [
+        "b8875c",
+        "e8d3b0",
+        "b07a4f",
+        "f0e2c4",
+        "c58f5e",
+        "ead7b6",
+        "a9683f",
+        "f1e3c8",
+        "c79a70",
+        "dcc09a",
+        "b98a62"
+      ]
+    },
+    "moons": [
+      {
+        "radius": 0.09,
+        "dist": 2.3,
+        "period": 5,
+        "color": "e8d27a"
+      },
+      {
+        "radius": 0.08,
+        "dist": 2.8,
+        "period": 8,
+        "color": "d9d2c4"
+      },
+      {
+        "radius": 0.12,
+        "dist": 3.4,
+        "period": 12,
+        "color": "a89f92"
+      },
+      {
+        "radius": 0.11,
+        "dist": 4.0,
+        "period": 18,
+        "color": "6f675e"
+      }
+    ],
+    "tagline": "Kráľ planét",
+    "intro": "Jupiter je najväčšia planéta. Nemá pevný povrch, na ktorom by sa dalo pristáť – je celý z plynu. Preto zostaneme pekne na obežnej dráhe.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "5."
+      ],
+      [
+        "Priemer",
+        "11 × Zem"
+      ],
+      [
+        "Rok",
+        "12 rokov"
+      ],
+      [
+        "Mesiace",
+        "viac ako 90"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Najväčšia planéta",
+        "text": "Jupiter je taký obrovský, že by sa doň zmestilo viac ako 1 300 Zemí. Je to plynný obor – nemá pevný povrch."
+      },
+      {
+        "title": "Veľká červená škvrna",
+        "text": "Na Jupiteri zúri búrka väčšia ako celá Zem. Volá sa Veľká červená škvrna a ľudia ju pozorujú už stovky rokov."
+      },
+      {
+        "title": "Veľa mesiacov",
+        "text": "Okolo Jupitera obieha viac ako 90 mesiacov. Štyri najväčšie objavil Galileo Galilei už v roku 1610. Ganymedes je najväčší mesiac v Slnečnej sústave."
+      },
+      {
+        "title": "Rømer a rýchlosť svetla",
+        "text": "Dánsky astronóm Ole Rømer v roku 1676 zistil, že zatmenia mesiaca Io nastávajú neskôr, keď je Zem od Jupitera ďalej. Svetlo musí vtedy prejsť dlhšiu cestu. Tak ako prvý ukázal, že svetlo má konečnú rýchlosť. Z jeho meraní ju Christiaan Huygens odhadol asi na 220 000 km/s – dnes vieme, že je to takmer 300 000 km/s."
+      }
+    ],
+    "probe": {
+      "name": "Juno",
+      "text": "Sonda Juno obieha okolo Jupitera od roku 2016. Energiu jej dodávajú tri obrovské slnečné panely a fotí aj jeho búrlivé póly."
+    },
+    "quiz": [
+      {
+        "q": "Čo je Veľká červená škvrna?",
+        "options": [
+          "Sopka",
+          "Obrovská búrka",
+          "Červené more"
+        ],
+        "correct": 1,
+        "hint": "Jupiter nemá pevný povrch, takže sopka to nebude.",
+        "explain": "Je to búrka väčšia ako Zem, ktorá trvá už stovky rokov."
+      },
+      {
+        "q": "Dalo by sa na Jupiteri pristáť raketou?",
+        "options": [
+          "Áno, na skalách",
+          "Nie, je z plynu a nemá pevný povrch",
+          "Áno, na ľade"
+        ],
+        "correct": 1,
+        "hint": "Jupiter je plynný obor.",
+        "explain": "Jupiter je plynný obor. Nie je tam pevná zem, na ktorej by raketa mohla stáť."
+      },
+      {
+        "q": "Čo zistil Ole Rømer pozorovaním mesiaca Io?",
+        "options": [
+          "Že svetlo má konečnú rýchlosť",
+          "Že Jupiter má prstence",
+          "Že Io je najväčší mesiac"
+        ],
+        "correct": 0,
+        "hint": "Zatmenia Io meškali, keď bola Zem od Jupitera ďalej.",
+        "explain": "Svetlo z ďalšej polohy letí dlhšie, preto zatmenie vidíme neskôr. Svetlo teda nie je nekonečne rýchle."
+      }
+    ],
+    "missions": [
+      "romer"
+    ],
+    "sk": [],
+    "surface": {
+      "name": "Európa",
+      "gravity": 0.13,
+      "ground": [
+        "a9b8c9",
+        "eef3f8",
+        "cfd8e3",
+        "b89f8a"
+      ],
+      "sky": "000000",
+      "sun_size": 0.35,
+      "sky_body": "jupiter",
+      "sky_size": 42,
+      "rocks": 40,
+      "note": "Jupiter nemá pevný povrch, preto pristávame na jeho ľadovom mesiaci Európa. Pod ľadom sa skrýva oceán. A ten výhľad na Jupiter!"
+    },
+    "real": {
+      "diameter": 139820,
+      "distance": 778,
+      "day": "10 hodín",
+      "year": "12 rokov",
+      "moons": "viac ako 90"
+    },
+    "flatten": 0.935
+  },
+  {
+    "id": "saturn",
+    "name": "Saturn",
+    "kind": "Plynný obor",
+    "radius": 1.35,
+    "orbit": 26.5,
+    "ecc": 0.057,
+    "peri": 93,
+    "period": 110,
+    "phase": 200,
+    "spin": 0.55,
+    "tilt": 27,
+    "cam": 1.55,
+    "atmosphere": "ecd9a8",
+    "atmosphere_strength": 0.45,
+    "texture": {
+      "type": "bands",
+      "colors": [
+        "d2b77e",
+        "eedfb3",
+        "cdb07a",
+        "f3e6c0",
+        "d9c391",
+        "e9d8a8",
+        "cfb27c"
+      ]
+    },
+    "rings": [
+      {
+        "inner": 1.25,
+        "outer": 1.55,
+        "color": "bfa980",
+        "alpha": 0.55
+      },
+      {
+        "inner": 1.58,
+        "outer": 2.0,
+        "color": "e6d5a8",
+        "alpha": 0.85
+      },
+      {
+        "inner": 2.08,
+        "outer": 2.35,
+        "color": "c9b78f",
+        "alpha": 0.65
+      }
+    ],
+    "moons": [
+      {
+        "radius": 0.12,
+        "dist": 3.9,
+        "period": 14,
+        "color": "d9a85c"
+      }
+    ],
+    "tagline": "Pán prstencov",
+    "intro": "Tú krásu si pozri! Saturn má najkrajšie prstence v Slnečnej sústave. Vieš, z čoho sú? Poď to zistiť.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "6."
+      ],
+      [
+        "Priemer",
+        "9 × Zem"
+      ],
+      [
+        "Rok",
+        "29 rokov"
+      ],
+      [
+        "Mesiace",
+        "viac ako 100"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Z čoho sú prstence",
+        "text": "Prstence nie sú pevné obruče. Tvoria ich miliardy kúskov ľadu a kameňa – od zrniek prachu až po balvany veľké ako dom. Každý kúsok obieha okolo Saturna sám."
+      },
+      {
+        "title": "Široké, ale tenké",
+        "text": "Prstence sú široké státisíce kilometrov, ale hrubé väčšinou len desiatky metrov. Sú tenšie ako list papiera v porovnaní s futbalovým ihriskom."
+      },
+      {
+        "title": "Planéta, ktorá by plávala",
+        "text": "Saturn je obrovský, ale veľmi „ľahký“ – tvorí ho najmä plyn. Keby existovala dosť veľká vaňa s vodou, Saturn by v nej plával."
+      }
+    ],
+    "probe": {
+      "name": "Cassini a Huygens",
+      "text": "Sonda Cassini skúmala Saturn 13 rokov (2004 – 2017) a preletela aj pomedzi prstence. Niesla so sebou malý modul Huygens, ktorý pristál na mesiaci Titan."
+    },
+    "quiz": [
+      {
+        "q": "Z čoho sú Saturnove prstence?",
+        "options": [
+          "Z jednej pevnej obruče",
+          "Z kúskov ľadu a kameňa",
+          "Z farebného plynu"
+        ],
+        "correct": 1,
+        "hint": "Zblízka vidno miliardy malých kúskov.",
+        "explain": "Prstence tvoria miliardy kúskov ľadu a kameňa, ktoré obiehajú okolo Saturna."
+      },
+      {
+        "q": "Ktorá veta o prstencoch je pravdivá?",
+        "options": [
+          "Sú veľmi široké, ale tenké",
+          "Sú hrubé ako celá planéta",
+          "Sú z ohňa"
+        ],
+        "correct": 0,
+        "hint": "Spomeň si na list papiera a ihrisko.",
+        "explain": "Prstence sú široké státisíce kilometrov, no hrubé väčšinou len desiatky metrov."
+      }
+    ],
+    "missions": [],
+    "sk": [],
+    "surface": {
+      "name": "Titan",
+      "gravity": 0.14,
+      "ground": [
+        "6e4518",
+        "b57a30",
+        "8a5a22",
+        "3d2a14"
+      ],
+      "sky": "b9792f",
+      "fog": true,
+      "light": 0.6,
+      "sun_size": 0,
+      "rocks": 70,
+      "note": "Saturn je z plynu, pristávame teda na jeho najväčšom mesiaci Titan. Má hustú oranžovú atmosféru a jazerá tekutého metánu."
+    },
+    "real": {
+      "diameter": 116460,
+      "distance": 1434,
+      "day": "10,7 hodiny",
+      "year": "29 rokov",
+      "moons": "viac ako 100"
+    },
+    "flatten": 0.9
+  },
+  {
+    "id": "uranus",
+    "name": "Urán",
+    "kind": "Ľadový obor",
+    "radius": 1.0,
+    "orbit": 32.0,
+    "ecc": 0.046,
+    "peri": 173,
+    "period": 150,
+    "phase": 290,
+    "spin": 0.4,
+    "tilt": 98,
+    "cam": 1.3,
+    "atmosphere": "a8f0f2",
+    "atmosphere_strength": 0.7,
+    "texture": {
+      "type": "bands",
+      "colors": [
+        "9fe3e6",
+        "b5eef0",
+        "a6e6e8",
+        "bdf0f1",
+        "9fe3e6"
+      ]
+    },
+    "rings": [
+      {
+        "inner": 1.55,
+        "outer": 1.6,
+        "color": "c7d3dd",
+        "alpha": 0.55
+      },
+      {
+        "inner": 1.75,
+        "outer": 1.79,
+        "color": "c7d3dd",
+        "alpha": 0.5
+      },
+      {
+        "inner": 1.95,
+        "outer": 2.03,
+        "color": "dfe7ee",
+        "alpha": 0.75
+      }
+    ],
+    "tagline": "Planéta, ktorá sa kotúľa",
+    "intro": "Všimni si prstence Uránu – stoja takmer zvislo! Urán je totiž prevrátený na bok. Aj on má prstence, len sú tmavé a tenké.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "7."
+      ],
+      [
+        "Priemer",
+        "4 × Zem"
+      ],
+      [
+        "Rok",
+        "84 rokov"
+      ],
+      [
+        "Prstence",
+        "13"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Leží na boku",
+        "text": "Urán je naklonený tak veľmi, že sa okolo Slnka skôr kotúľa ako lopta, než aby sa točil ako vĺčik. Vedci si myslia, že do neho kedysi dávno narazilo veľké teleso."
+      },
+      {
+        "title": "Aj Urán má prstence",
+        "text": "Urán má 13 prstencov. Na rozdiel od Saturnových sú tmavé a úzke, preto ich ľudia objavili až v roku 1977. Keďže Urán leží na boku, jeho prstence stoja takmer zvislo."
+      },
+      {
+        "title": "Objavený ďalekohľadom",
+        "text": "Urán je prvá planéta, ktorú ľudia objavili ďalekohľadom. V roku 1781 si ho všimol astronóm William Herschel."
+      }
+    ],
+    "probe": {
+      "name": "Ďalekohľad Jamesa Webba",
+      "text": "Nie je to sonda, ale vesmírny ďalekohľad. V roku 2023 odfotil Urán tak ostro, že na snímke krásne vidno jeho prstence aj mesiace."
+    },
+    "quiz": [
+      {
+        "q": "Čím je Urán výnimočný?",
+        "options": [
+          "Je najbližšie k Slnku",
+          "Je prevrátený na bok",
+          "Je celý zo železa"
+        ],
+        "correct": 1,
+        "hint": "Pozri sa, ako stoja jeho prstence.",
+        "explain": "Urán je naklonený takmer o 98 stupňov – okolo Slnka sa kotúľa na boku."
+      },
+      {
+        "q": "Má Urán prstence?",
+        "options": [
+          "Nie, prstence má len Saturn",
+          "Áno, ale sú tmavé a úzke",
+          "Áno, a sú väčšie než Saturnove"
+        ],
+        "correct": 1,
+        "hint": "Práve sa na ne pozeráš.",
+        "explain": "Urán má 13 tmavých úzkych prstencov. Prstence majú aj Jupiter a Neptún, len ich zle vidno."
+      }
+    ],
+    "missions": [],
+    "sk": [],
+    "surface": {
+      "name": "Titania",
+      "gravity": 0.04,
+      "ground": [
+        "6f757e",
+        "b9c0c9",
+        "8d939c",
+        "d5dbe2"
+      ],
+      "sky": "000000",
+      "sun_size": 0.2,
+      "sky_body": "uranus",
+      "sky_size": 26,
+      "rocks": 60,
+      "note": "Sme na Titanii, najväčšom mesiaci Uránu. Gravitácia je tu veľmi slabá – jeden skok trvá celú večnosť."
+    },
+    "real": {
+      "diameter": 50724,
+      "distance": 2871,
+      "day": "17 hodín",
+      "year": "84 rokov",
+      "moons": "takmer 30"
+    },
+    "flatten": 0.977
+  },
+  {
+    "id": "neptune",
+    "name": "Neptún",
+    "kind": "Ľadový obor",
+    "radius": 0.95,
+    "orbit": 37.0,
+    "ecc": 0.011,
+    "peri": 48,
+    "period": 190,
+    "phase": 20,
+    "spin": 0.42,
+    "tilt": 28,
+    "atmosphere": "5a8cff",
+    "atmosphere_strength": 0.8,
+    "texture": {
+      "type": "bands",
+      "colors": [
+        "2747c4",
+        "3c6be8",
+        "2f58d8",
+        "4a7df0",
+        "3160dc",
+        "2747c4"
+      ]
+    },
+    "tagline": "Veterná planéta na okraji",
+    "intro": "Sme na konci cesty. Neptún je najvzdialenejšia planéta. Slnko odtiaľto vyzerá len ako veľmi jasná hviezda.",
+    "stats": [
+      [
+        "Poradie od Slnka",
+        "8."
+      ],
+      [
+        "Priemer",
+        "4 × Zem"
+      ],
+      [
+        "Rok",
+        "165 rokov"
+      ],
+      [
+        "Vietor",
+        "až 2 000 km/h"
+      ]
+    ],
+    "facts": [
+      {
+        "title": "Najďalej od Slnka",
+        "text": "Neptún je ôsma a najvzdialenejšia planéta. Jeden obeh okolo Slnka mu trvá 165 rokov. Odkedy ho ľudia v roku 1846 objavili, stihol Slnko obehnúť len raz."
+      },
+      {
+        "title": "Najsilnejší vietor",
+        "text": "Na Neptúne fúkajú najsilnejšie vetry v Slnečnej sústave – až 2 000 km za hodinu. To je rýchlejšie ako stíhačka."
+      },
+      {
+        "title": "Prečo je modrý",
+        "text": "V atmosfére Neptúna je plyn metán. Ten pohlcuje červené svetlo a modré odráža, preto je Neptún krásne modrý."
+      }
+    ],
+    "probe": {
+      "name": "Voyager 2",
+      "text": "Jediná sonda, ktorá navštívila Urán aj Neptún. Okolo Neptúna preletela v roku 1989. Odštartovala už v roku 1977, stále letí a dnes je ďaleko za hranicou Slnečnej sústavy."
+    },
+    "quiz": [
+      {
+        "q": "Ktorá planéta je najďalej od Slnka?",
+        "options": [
+          "Jupiter",
+          "Neptún",
+          "Mars"
+        ],
+        "correct": 1,
+        "hint": "Je ôsma v poradí a práve si pri nej.",
+        "explain": "Neptún je ôsma a najvzdialenejšia planéta Slnečnej sústavy."
+      },
+      {
+        "q": "Ako dlho trvá jeden rok na Neptúne?",
+        "options": [
+          "165 pozemských rokov",
+          "Jeden mesiac",
+          "Rovnako ako na Zemi"
+        ],
+        "correct": 0,
+        "hint": "Čím je planéta ďalej od Slnka, tým dlhšiu má cestu.",
+        "explain": "Neptún má veľmi dlhú obežnú dráhu – jeden obeh mu trvá 165 rokov."
+      }
+    ],
+    "missions": [],
+    "sk": [
+      "pajdusakova"
+    ],
+    "surface": {
+      "name": "Triton",
+      "gravity": 0.08,
+      "ground": [
+        "a08f98",
+        "e6dde2",
+        "c9b8c0",
+        "8f9aa8"
+      ],
+      "sky": "000000",
+      "sun_size": 0.15,
+      "sky_body": "neptune",
+      "sky_size": 26,
+      "rocks": 50,
+      "note": "Triton, mesiac Neptúna, je jedno z najchladnejších miest Slnečnej sústavy: −235 °C. Slnko je odtiaľto len jasná bodka."
+    },
+    "real": {
+      "diameter": 49244,
+      "distance": 4495,
+      "day": "16 hodín",
+      "year": "165 rokov",
+      "moons": "viac ako 10"
+    },
+    "flatten": 0.983
+  }
 ]

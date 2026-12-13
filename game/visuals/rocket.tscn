@@ -1,84 +1,383 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=38 format=3]
 
 [sub_resource type="StandardMaterial3D" id="mat_1"]
-albedo_color = Color(0.95, 0.96, 1, 1)
-roughness = 0.6
+albedo_color = Color(0.96, 0.97, 1, 1)
+metallic = 0.05
+roughness = 0.32
 
 [sub_resource type="CylinderMesh" id="mesh_1"]
 material = SubResource("mat_1")
-top_radius = 0.16
-bottom_radius = 0.16
-height = 0.8
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.6
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_2"]
+material = SubResource("mat_1")
+top_radius = 0.125
+bottom_radius = 0.17
+height = 0.14
+radial_segments = 32
+rings = 1
 
 [sub_resource type="StandardMaterial3D" id="mat_2"]
 albedo_color = Color(0.9, 0.22, 0.27, 1)
-roughness = 0.6
-
-[sub_resource type="CylinderMesh" id="mesh_2"]
-material = SubResource("mat_2")
-top_radius = 0
-bottom_radius = 0.16
-height = 0.36
-
-[sub_resource type="StandardMaterial3D" id="mat_3"]
-shading_mode = 0
-albedo_color = Color(0.298, 0.788, 0.941, 1)
-roughness = 0.6
+roughness = 0.4
 
 [sub_resource type="SphereMesh" id="mesh_3"]
+material = SubResource("mat_2")
+radius = 0.125
+height = 0.25
+radial_segments = 32
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="mat_3"]
+albedo_color = Color(0.95, 0.75, 0.3, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="mesh_4"]
 material = SubResource("mat_3")
-radius = 0.07
-height = 0.14
+radius = 0.022
+height = 0.044
+radial_segments = 32
+rings = 16
 
 [sub_resource type="StandardMaterial3D" id="mat_4"]
-shading_mode = 0
-albedo_color = Color(1, 0.65, 0.1, 1)
-roughness = 0.6
+albedo_color = Color(0.55, 0.6, 0.68, 1)
+metallic = 0.7
+roughness = 0.3
 
-[sub_resource type="CylinderMesh" id="mesh_4"]
+[sub_resource type="CylinderMesh" id="mesh_5"]
 material = SubResource("mat_4")
-top_radius = 0.11
+top_radius = 0.004
+bottom_radius = 0.008
+height = 0.07
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_6"]
+material = SubResource("mat_2")
+top_radius = 0.174
+bottom_radius = 0.174
+height = 0.045
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_7"]
+material = SubResource("mat_3")
+top_radius = 0.176
+bottom_radius = 0.176
+height = 0.012
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_8"]
+material = SubResource("mat_2")
+top_radius = 0.174
+bottom_radius = 0.174
+height = 0.05
+radial_segments = 32
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_5"]
+albedo_color = Color(0.16, 0.18, 0.24, 1)
+metallic = 0.5
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="mesh_9"]
+material = SubResource("mat_5")
+top_radius = 0.17
+bottom_radius = 0.125
+height = 0.08
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_10"]
+material = SubResource("mat_4")
+top_radius = 0.07
+bottom_radius = 0.115
+height = 0.09
+radial_segments = 32
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_6"]
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.15, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="mesh_11"]
+material = SubResource("mat_6")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.006
+radial_segments = 32
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_7"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.5, 0.08, 0.85)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="mesh_12"]
+material = SubResource("mat_7")
+top_radius = 0.1
 bottom_radius = 0
-height = 0.45
+height = 0.5
+radial_segments = 32
+rings = 1
 
-[sub_resource type="BoxMesh" id="mesh_5"]
-material = SubResource("mat_2")
-size = Vector3(0.03, 0.3, 0.26)
+[sub_resource type="StandardMaterial3D" id="mat_8"]
+shading_mode = 0
+albedo_color = Color(1, 0.92, 0.55, 1)
+roughness = 0.5
 
-[sub_resource type="BoxMesh" id="mesh_6"]
-material = SubResource("mat_2")
-size = Vector3(0.03, 0.3, 0.26)
+[sub_resource type="CylinderMesh" id="mesh_13"]
+material = SubResource("mat_8")
+top_radius = 0.055
+bottom_radius = 0
+height = 0.3
+radial_segments = 32
+rings = 1
 
-[sub_resource type="BoxMesh" id="mesh_7"]
+[sub_resource type="PrismMesh" id="mesh_14"]
 material = SubResource("mat_2")
-size = Vector3(0.03, 0.3, 0.26)
+left_to_right = 0
+size = Vector3(0.24, 0.36, 0.035)
+
+[sub_resource type="CapsuleMesh" id="mesh_15"]
+material = SubResource("mat_5")
+radius = 0.028
+height = 0.12
+radial_segments = 24
+rings = 6
+
+[sub_resource type="TorusMesh" id="mesh_16"]
+material = SubResource("mat_3")
+inner_radius = 0.045
+outer_radius = 0.07
+rings = 32
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="mat_9"]
+albedo_color = Color(0.35, 0.85, 1, 1)
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.35, 0.85, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="SphereMesh" id="mesh_17"]
+material = SubResource("mat_9")
+radius = 0.05
+height = 0.1
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereMesh" id="mesh_18"]
+material = SubResource("mat_4")
+radius = 0.012
+height = 0.024
+radial_segments = 32
+rings = 16
+
+[sub_resource type="PrismMesh" id="mesh_19"]
+material = SubResource("mat_2")
+left_to_right = 0
+size = Vector3(0.24, 0.36, 0.035)
+
+[sub_resource type="CapsuleMesh" id="mesh_20"]
+material = SubResource("mat_5")
+radius = 0.028
+height = 0.12
+radial_segments = 24
+rings = 6
+
+[sub_resource type="TorusMesh" id="mesh_21"]
+material = SubResource("mat_3")
+inner_radius = 0.045
+outer_radius = 0.07
+rings = 32
+ring_segments = 12
+
+[sub_resource type="SphereMesh" id="mesh_22"]
+material = SubResource("mat_9")
+radius = 0.05
+height = 0.1
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereMesh" id="mesh_23"]
+material = SubResource("mat_4")
+radius = 0.012
+height = 0.024
+radial_segments = 32
+rings = 16
+
+[sub_resource type="PrismMesh" id="mesh_24"]
+material = SubResource("mat_2")
+left_to_right = 0
+size = Vector3(0.24, 0.36, 0.035)
+
+[sub_resource type="CapsuleMesh" id="mesh_25"]
+material = SubResource("mat_5")
+radius = 0.028
+height = 0.12
+radial_segments = 24
+rings = 6
+
+[sub_resource type="TorusMesh" id="mesh_26"]
+material = SubResource("mat_3")
+inner_radius = 0.045
+outer_radius = 0.07
+rings = 32
+ring_segments = 12
+
+[sub_resource type="SphereMesh" id="mesh_27"]
+material = SubResource("mat_9")
+radius = 0.05
+height = 0.1
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereMesh" id="mesh_28"]
+material = SubResource("mat_4")
+radius = 0.012
+height = 0.024
+radial_segments = 32
+rings = 16
 
 [node name="Rocket" type="Node3D"]
 
 [node name="Body" type="MeshInstance3D" parent="."]
 mesh = SubResource("mesh_1")
 
-[node name="TintNose" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+[node name="Shoulder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0)
 mesh = SubResource("mesh_2")
 
-[node name="Window" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.15, 0)
+[node name="TintNose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2.45, 0, 0, 0, 1, 0, 0.44, 0)
 mesh = SubResource("mesh_3")
 
-[node name="Flame" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62, 0)
-visible = false
+[node name="NoseTip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 mesh = SubResource("mesh_4")
 
-[node name="TintFin1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.2)
+[node name="Antenna" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
 mesh = SubResource("mesh_5")
 
-[node name="TintFin2" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, 0.17321, -0.3, -0.1)
+[node name="TintBandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
 mesh = SubResource("mesh_6")
 
-[node name="TintFin3" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.5, 0, -0.86603, 0, 1, 0, 0.86603, 0, -0.5, -0.17321, -0.3, -0.1)
+[node name="RingTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.302, 0)
 mesh = SubResource("mesh_7")
+
+[node name="TintBandLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("mesh_8")
+
+[node name="Skirt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("mesh_9")
+
+[node name="Nozzle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.425, 0)
+mesh = SubResource("mesh_10")
+
+[node name="NozzleGlow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.468, 0)
+mesh = SubResource("mesh_11")
+
+[node name="Flame" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47, 0)
+visible = false
+
+[node name="FlameOuter" type="MeshInstance3D" parent="Flame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("mesh_12")
+
+[node name="FlameInner" type="MeshInstance3D" parent="Flame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("mesh_13")
+
+[node name="Fin1" type="Node3D" parent="."]
+
+[node name="TintFin1" type="MeshInstance3D" parent="Fin1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, -0.29, 0)
+mesh = SubResource("mesh_14")
+
+[node name="Foot" type="MeshInstance3D" parent="Fin1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, -0.41, 0)
+mesh = SubResource("mesh_15")
+
+[node name="Window1" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 0, 0, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Window1"]
+transform = Transform3D(0, -0.6, 0, 1, 0, 0, 0, 0, 1, 0.163, 0.08, 0)
+mesh = SubResource("mesh_16")
+
+[node name="Glass" type="MeshInstance3D" parent="Window1"]
+transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 1, 0.158, 0.08, 0)
+mesh = SubResource("mesh_17")
+
+[node name="Rivet" type="MeshInstance3D" parent="Window1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.08, 0)
+mesh = SubResource("mesh_18")
+
+[node name="Fin2" type="Node3D" parent="."]
+transform = Transform3D(-0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, -0.5, 0, 0, 0)
+
+[node name="TintFin2" type="MeshInstance3D" parent="Fin2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, -0.29, 0)
+mesh = SubResource("mesh_19")
+
+[node name="Foot" type="MeshInstance3D" parent="Fin2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, -0.41, 0)
+mesh = SubResource("mesh_20")
+
+[node name="Window2" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Window2"]
+transform = Transform3D(0, -0.6, 0, 1, 0, 0, 0, 0, 1, 0.163, 0.08, 0)
+mesh = SubResource("mesh_21")
+
+[node name="Glass" type="MeshInstance3D" parent="Window2"]
+transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 1, 0.158, 0.08, 0)
+mesh = SubResource("mesh_22")
+
+[node name="Rivet" type="MeshInstance3D" parent="Window2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.08, 0)
+mesh = SubResource("mesh_23")
+
+[node name="Fin3" type="Node3D" parent="."]
+transform = Transform3D(-0.5, 0, -0.86603, 0, 1, 0, 0.86603, 0, -0.5, 0, 0, 0)
+
+[node name="TintFin3" type="MeshInstance3D" parent="Fin3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, -0.29, 0)
+mesh = SubResource("mesh_24")
+
+[node name="Foot" type="MeshInstance3D" parent="Fin3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, -0.41, 0)
+mesh = SubResource("mesh_25")
+
+[node name="Window3" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, -0.86603, 0, 1, 0, 0.86603, 0, 0.5, 0, 0, 0)
+
+[node name="Frame" type="MeshInstance3D" parent="Window3"]
+transform = Transform3D(0, -0.6, 0, 1, 0, 0, 0, 0, 1, 0.163, 0.08, 0)
+mesh = SubResource("mesh_26")
+
+[node name="Glass" type="MeshInstance3D" parent="Window3"]
+transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 1, 0.158, 0.08, 0)
+mesh = SubResource("mesh_27")
+
+[node name="Rivet" type="MeshInstance3D" parent="Window3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.08, 0)
+mesh = SubResource("mesh_28")

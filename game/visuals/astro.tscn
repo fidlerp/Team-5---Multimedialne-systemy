@@ -71,7 +71,7 @@ top_radius = 0.1
 bottom_radius = 0
 height = 0.16
 
-[node name="Astrom" type="Node3D"]
+[node name="Astro" type="Node3D"]
 
 [node name="Head" type="MeshInstance3D" parent="."]
 mesh = SubResource("mesh_1")

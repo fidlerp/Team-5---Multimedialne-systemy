@@ -1,0 +1,41 @@
+{
+  "note": "Sem doplňte mená členov tímu a čo kto urobil. Zobrazuje sa v hre na obrazovke Autori.",
+  "team": [
+    {
+      "role": "Programovanie",
+      "name": "(doplň meno)",
+      "work": [
+        "herná logika a stavy hry",
+        "ovládanie rakety na mape",
+        "pristátie a chôdza po povrchu",
+        "ukladanie postupu, kvízy, odznaky"
+      ]
+    },
+    {
+      "role": "Grafika",
+      "name": "(doplň meno)",
+      "work": [
+        "3D modely v priečinku visuals/",
+        "textúry planét a povrchov v assets/art/",
+        "ilustrácie kariet, odznaky, logo",
+        "farby a vzhľad povrchov v data/bodies.json"
+      ]
+    },
+    {
+      "role": "Obsah a testovanie",
+      "name": "(doplň meno)",
+      "work": [
+        "texty objavov a otázky kvízov",
+        "overenie faktov",
+        "testovanie so žiakmi"
+      ]
+    }
+  ],
+  "tools": [
+    "Godot Engine 4",
+    "Základ kódu a textov vznikol s pomocou AI asistenta Claude a tím ho ďalej upravoval",
+    "Textúry planét, pôdy a hviezdneho pozadia vygeneroval skript tools/make_textures.py, modely rakety a astronauta skript tools/make_models.py (oba napísané s pomocou AI asistenta Claude)",
+    "Pokusy a texty podľa výkonového štandardu ŠPÚ (verzia 0.3) navrhnuté s pomocou AI asistenta Claude, odborne ich treba overiť",
+    "Písmo Inter (SIL Open Font License)"
+  ]
+}

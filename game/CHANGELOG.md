@@ -1,5 +1,11 @@
 # Záznam zmien
 
+## 0.3 – spoločný základ tímu
+- Do hry je prevzatá rozpracovaná verzia tímu (interne označovaná 1.8), ďalej sa vyvíja z nej
+- Všetkých osem planét s objavmi, kvízmi a pokusmi, pristátie na povrchu
+- Vesmírny denník, odznaky, body a hodnosti, galéria a Slovenský kútik
+- Robot sa volá Astro (predtým Astrom)
+
 ## 0.2 – planéty a prvé preskúmanie
 - Osem planét na dráhach so štítkami, Saturn s prstencom (#79)
 - Úvodný rozhovor s robotom Astromom a rady na mape (#48)

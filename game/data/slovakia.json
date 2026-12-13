@@ -1,0 +1,58 @@
+[
+  {
+    "id": "bella",
+    "title": "Ivan Bella",
+    "subtitle": "Prvý Slovák vo vesmíre",
+    "text": "Ivan Bella, rodák z Brezna, odštartoval 20. februára 1999 v lodi Sojuz na vesmírnu stanicu Mir. Vo vesmíre strávil takmer 8 dní. Jeho misia sa volala Štefánik a robil na nej vedecké pokusy – skúmal napríklad, ako sa vo vesmíre darí prepeliciam.",
+    "question": "Ako by sa volala tvoja vlastná vesmírna misia?"
+  },
+  {
+    "id": "cernan",
+    "title": "Eugene Cernan",
+    "subtitle": "Posledný človek na Mesiaci mal slovenské korene",
+    "text": "Americký astronaut Eugene Cernan bol veliteľom Apolla 17 a zatiaľ ako posledný človek kráčal po Mesiaci (1972). Jeho starí rodičia pochádzali z Vysokej nad Kysucou. Slovensko navštívil trikrát a v obci má pamätnú izbu.",
+    "question": "Nájdeš Vysokú nad Kysucou na mape Slovenska?"
+  },
+  {
+    "id": "musilova",
+    "title": "Michaela Musilová",
+    "subtitle": "Slovenská astrobiologička a „Marťanka“",
+    "text": "Astrobiológovia skúmajú, či môže byť život aj inde ako na Zemi. Michaela Musilová velila mnohým cvičným misiám, pri ktorých posádka týždne žije na odľahlej základni ako na Marse alebo na Mesiaci – von sa chodí len v skafandri a vodou sa musí šetriť.",
+    "question": "Čo by ti na takej základni chýbalo najviac?"
+  },
+  {
+    "id": "sopky",
+    "title": "Sopky u nás a na Marse",
+    "subtitle": "Poľana a Vihorlat",
+    "text": "Aj Slovensko má sopky – našťastie dávno vyhasnuté. Poľana pri Detve patrí medzi najväčšie vyhasnuté sopky v Európe a sopečného pôvodu je aj pohorie Vihorlat na východe. Na Marse stojí Olympus Mons, najvyššia sopka Slnečnej sústavy. Aj tá je už vyhasnutá.",
+    "question": "Ktorá vyhasnutá sopka je najbližšie k vašej škole?"
+  },
+  {
+    "id": "stefanik",
+    "title": "Milan Rastislav Štefánik",
+    "subtitle": "Astronóm a cestovateľ",
+    "text": "Štefánika poznáme ako generála a politika, ale bol aj astronóm. Oblohu pozoroval z vrcholu Mont Blancu, najvyššej hory Álp, a za zatmeniami Slnka cestoval až na ostrovy v Tichom oceáne. Jeho meno nieslo aj vedecké poslanie Ivana Bellu.",
+    "question": "Prečo astronómovia stavajú ďalekohľady vysoko v horách?"
+  },
+  {
+    "id": "lomnicak",
+    "title": "Lomnický štít",
+    "subtitle": "Observatórium vo výške 2 634 m",
+    "text": "Na vrchole Lomnického štítu vo Vysokých Tatrách stojí observatórium, z ktorého slovenskí vedci pozorujú Slnko – najmä jeho žiarivú vonkajšiu vrstvu, korónu. Vysoko v horách je vzduch čistý a riedky, takže vidno lepšie.",
+    "question": "Nikdy sa nepozeraj priamo do Slnka! Vieš, prečo?"
+  },
+  {
+    "id": "pajdusakova",
+    "title": "Ľudmila Pajdušáková",
+    "subtitle": "Lovkyňa komét zo Skalnatého plesa",
+    "text": "Kométy sú ľadové telesá, ktoré k nám prilietajú z chladného okraja Slnečnej sústavy. Slovenská astronómka Ľudmila Pajdušáková objavila z observatória na Skalnatom plese v Tatrách päť komét. Niektoré nesú aj jej meno.",
+    "question": "Ako by sa volala tvoja kométa?"
+  },
+  {
+    "id": "poloniny",
+    "title": "Park tmavej oblohy Poloniny",
+    "subtitle": "Najtmavšia obloha na Slovensku",
+    "text": "V mestách prekáža hviezdam svetlo lámp. V Poloninách na východe Slovenska je taká tma, že voľným okom vidno tisíce hviezd aj Mliečnu cestu. V roku 2010 tu vyhlásili prvý park tmavej oblohy na Slovensku.",
+    "question": "Koľko hviezd vidíš večer z okna ty?"
+  }
+]

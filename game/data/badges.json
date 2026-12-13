@@ -1,0 +1,205 @@
+[
+  {
+    "id": "sun",
+    "name": "Odznak Slnka",
+    "desc": "Všetko o našej hviezde",
+    "color": "ffb000",
+    "rule": {
+      "type": "body",
+      "id": "sun"
+    }
+  },
+  {
+    "id": "mercury",
+    "name": "Odznak Merkúra",
+    "desc": "Preskúmaná najmenšia planéta",
+    "color": "a8a196",
+    "rule": {
+      "type": "body",
+      "id": "mercury"
+    }
+  },
+  {
+    "id": "venus",
+    "name": "Odznak Venuše",
+    "desc": "Preskúmaná najhorúcejšia planéta",
+    "color": "e3b867",
+    "rule": {
+      "type": "body",
+      "id": "venus"
+    }
+  },
+  {
+    "id": "earth",
+    "name": "Odznak Zeme",
+    "desc": "Objavy aj oba pokusy na Zemi",
+    "color": "4c9be8",
+    "rule": {
+      "type": "body",
+      "id": "earth"
+    }
+  },
+  {
+    "id": "mars",
+    "name": "Odznak Marsu",
+    "desc": "Preskúmaná Červená planéta",
+    "color": "d9603a",
+    "rule": {
+      "type": "body",
+      "id": "mars"
+    }
+  },
+  {
+    "id": "jupiter",
+    "name": "Odznak Jupitera",
+    "desc": "Preskúmaný kráľ planét",
+    "color": "c99b6d",
+    "rule": {
+      "type": "body",
+      "id": "jupiter"
+    }
+  },
+  {
+    "id": "saturn",
+    "name": "Odznak Saturna",
+    "desc": "Tajomstvo prstencov odhalené",
+    "color": "e6d5a8",
+    "rule": {
+      "type": "body",
+      "id": "saturn"
+    }
+  },
+  {
+    "id": "uranus",
+    "name": "Odznak Uránu",
+    "desc": "Planéta, ktorá sa kotúľa",
+    "color": "9fe3e6",
+    "rule": {
+      "type": "body",
+      "id": "uranus"
+    }
+  },
+  {
+    "id": "neptune",
+    "name": "Odznak Neptúna",
+    "desc": "Až na okraj Slnečnej sústavy",
+    "color": "4a7df0",
+    "rule": {
+      "type": "body",
+      "id": "neptune"
+    }
+  },
+  {
+    "id": "daynight",
+    "name": "Deň a noc",
+    "desc": "Pokus s otáčaním Zeme",
+    "color": "ffd166",
+    "rule": {
+      "type": "key",
+      "key": "exp:daynight"
+    }
+  },
+  {
+    "id": "phases",
+    "name": "Fázy Mesiaca",
+    "desc": "Pokus s Mesiacom",
+    "color": "d5d9e6",
+    "rule": {
+      "type": "key",
+      "key": "exp:phases"
+    }
+  },
+  {
+    "id": "venusphases",
+    "name": "Fázy Venuše",
+    "desc": "Pokus s Venušou ako Galileo",
+    "color": "f0c878",
+    "rule": {
+      "type": "key",
+      "key": "exp:venusphases"
+    }
+  },
+  {
+    "id": "orbits",
+    "name": "Strážca elipsy",
+    "desc": "Pokus Elipsa a kométa",
+    "color": "8fd6f0",
+    "rule": {
+      "type": "key",
+      "key": "exp:orbits"
+    }
+  },
+  {
+    "id": "motion",
+    "name": "Lovec opozície",
+    "desc": "Pokus Pohyb planét",
+    "color": "e8774a",
+    "rule": {
+      "type": "key",
+      "key": "exp:motion"
+    }
+  },
+  {
+    "id": "romer",
+    "name": "Rømerove stopky",
+    "desc": "Pokus s rýchlosťou svetla",
+    "color": "d9a066",
+    "rule": {
+      "type": "key",
+      "key": "exp:romer"
+    }
+  },
+  {
+    "id": "stars",
+    "name": "Hviezdna navigácia",
+    "desc": "Všetky súhvezdia pospájané",
+    "color": "b79cff",
+    "rule": {
+      "type": "count",
+      "prefix": "con:",
+      "n": 4
+    }
+  },
+  {
+    "id": "probes",
+    "name": "Lov sond",
+    "desc": "Nájdené všetky sondy",
+    "color": "7ae582",
+    "rule": {
+      "type": "count",
+      "prefix": "probe:",
+      "n": 9
+    }
+  },
+  {
+    "id": "slovakia",
+    "name": "Slovenská stopa",
+    "desc": "Všetky karty Slovenského kútika",
+    "color": "ee4b5a",
+    "rule": {
+      "type": "count",
+      "prefix": "sk:",
+      "n": 8
+    }
+  },
+  {
+    "id": "antipode",
+    "name": "Okolo sveta",
+    "desc": "Prechádzka až na opačnú stranu gule",
+    "color": "ff9f6b",
+    "rule": {
+      "type": "key",
+      "key": "walk:antipode"
+    }
+  },
+  {
+    "id": "final",
+    "name": "Malý astronóm",
+    "desc": "Záverečná misia splnená",
+    "color": "ffd166",
+    "rule": {
+      "type": "key",
+      "key": "final"
+    }
+  }
+]
