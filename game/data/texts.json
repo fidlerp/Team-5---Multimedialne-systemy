@@ -242,5 +242,13 @@
   "rom_task_2": "Teraz posuň Zem na druhú stranu Slnka, najďalej od Jupitera. O koľko neskôr uvidíme zatmenie Io?",
   "rom_status": "Svetlo z Jupitera letí k Zemi {m} min · zatmenie Io vidíme o {l} min neskôr ako pri najbližšej polohe",
   "rom_done": "Ole Rømer si v roku 1676 všimol, že zatmenia mesiaca Io meškajú, keď je Zem od Jupitera ďalej. Rozdiel, asi 17 minút, je čas, ktorý svetlo potrebuje na prelet cez celú dráhu Zeme. Tak prvý ukázal, že svetlo má konečnú rýchlosť. Rømer rozdiel odhadol na 22 minút a Christiaan Huygens z toho vypočítal asi 220 000 km/s. Dnes vieme, že svetlo letí takmer 300 000 km/s.",
-  "comet_label": "Kométa"
+  "comet_label": "Kométa",
+  "ring_row": "Preletieť prstencami",
+  "ring_quit": "✕ Ukončiť prelet",
+  "ring_approach": "Letíme k prstencom planéty {name}! Z diaľky vyzerajú ako jeden široký plný pás.",
+  "ring_thin": "Vidíš, aké sú tenké? Keď sme presne v ich rovine, skoro zmiznú – ostane z nich len tenká čiara.",
+  "ring_inside": "Pozor, letíme cez prstenec! Okolo nás sú kúsky ľadu – väčšina malých, ale aj pár veľkých balvanov.",
+  "ring_end_1_saturn": "Sme na druhej strane! Prstence tvoria miliardy kúskov – takmer celé z vodného ľadu, s trochou prachu a kameňa. Každý kúsok obieha okolo Saturna sám.",
+  "ring_end_2_saturn": "Poctivo ti poviem: skutočná sonda Cassini v roku 2017 letela 22-krát medzerou medzi Saturnom a prstencami. Cez husté prstence by to bolo nebezpečné – v hre si to môžeme dovoliť.",
+  "ring_after": "Sme späť na obežnej dráhe. Prstence už poznáš aj zblízka!"
 }
