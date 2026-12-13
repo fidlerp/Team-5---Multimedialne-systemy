@@ -614,7 +614,8 @@
       },
       {
         "title": "Dva malé mesiace",
-        "text": "Mars má dva mesiačiky, Phobos a Deimos. Sú malé a hrboľaté, pripomínajú zemiaky."
+        "text": "Mars má dva mesiačiky, Phobos a Deimos. Sú malé a hrboľaté, pripomínajú zemiaky.",
+        "show": "moons"
       },
       {
         "title": "Pás planétok",

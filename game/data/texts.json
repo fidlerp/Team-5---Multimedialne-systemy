@@ -130,6 +130,7 @@
   "surface_beacon_found": "✓ {title}",
   "jump": "Skok",
   "after_takeoff": "Sme späť na obežnej dráhe. Čo ďalej?",
+  "sky_moons": "Pozri hore na oblohu! Vidíš mesiace planéty {name}. Pomaly sa posúvajú, lebo planétu obiehajú.",
   "antipode": "Si presne na opačnej strane! Raketa je teraz „pod“ tebou, na druhej strane gule. Planéty nie sú ploché dosky – keď pôjdeš stále rovno, vrátiš sa späť k rakete.",
   "cmp_title": "Porovnanie planét",
   "cmp_tab_size": "Veľkosť",
