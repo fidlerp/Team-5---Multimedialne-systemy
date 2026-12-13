@@ -1031,7 +1031,8 @@
       "year": "29 rokov",
       "moons": "viac ako 100"
     },
-    "flatten": 0.9
+    "flatten": 0.9,
+    "ring_flight": true
   },
   {
     "id": "uranus",
