@@ -17,6 +17,9 @@ extends Node
 #   walk:antipode           prechádzka na opačnú stranu gule
 # Okrem toho sa ukladá, pri ktorej otázke hráč prerušil kvíz (quiz_pos)
 # a pri ktorej planéte nechal raketu (settings["at"]).
+#
+# Testy (verzia 0.4): spustenie s voľbou --test-save (napr. za "--") číta
+# a ukladá postup do user://test_save.json, skutočné uloženie hráča sa nemení.
 # ---------------------------------------------------------------------------
 
 signal changed
@@ -27,6 +30,7 @@ signal rank_changed(rank)
 
 const Art = preload("res://scripts/art.gd")
 const SAVE_PATH = "user://maly_astronom_save.json"
+const TEST_SAVE_PATH = "user://test_save.json"   # pri voľbe --test-save
 # Body za splnené veci podľa začiatku kľúča (fact:mars:0 -> "fact").
 const POINTS = {"fact": 50, "probe": 80, "exp": 100, "ring": 100, "quiz": 150, "con": 60, "sample": 20, "walk": 100, "final": 300}
 const SAMPLES_PER_BODY = 6          # vzorky hornín na každom povrchu
@@ -47,6 +51,7 @@ var credits: Dictionary = {}
 var quiz_pos: Dictionary = {}     # rozrobené kvízy: kľúč kvízu -> číslo otázky (ukladá sa)
 
 var done: Dictionary = {}
+var save_path: String = SAVE_PATH  # kam sa ukladá postup (pri testoch TEST_SAVE_PATH)
 var settings: Dictionary = {"rocket": "", "sound": true, "fullscreen": false}
 
 var _sfx: Dictionary = {}
@@ -66,6 +71,9 @@ func _ready() -> void:
 		body_by_id[str(b["id"])] = b
 	for c in sk_cards:
 		sk_by_id[str(c["id"])] = c
+	if OS.get_cmdline_user_args().has("--test-save") or OS.get_cmdline_args().has("--test-save"):
+		save_path = TEST_SAVE_PATH
+		print("Game: testovacie uloženie ", ProjectSettings.globalize_path(save_path))
 	_load_save()
 	if bool(settings.get("fullscreen", false)):
 		apply_window()
@@ -348,7 +356,7 @@ func _input(event: InputEvent) -> void:
 # --- ukladanie -------------------------------------------------------------
 
 func save() -> void:
-	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f = FileAccess.open(save_path, FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_string(JSON.stringify({"done": done, "settings": settings, "quiz_pos": quiz_pos}))
@@ -365,9 +373,9 @@ func reset_progress() -> void:
 
 
 func _load_save() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path):
 		return
-	var data = _load_json(SAVE_PATH, {})
+	var data = _load_json(save_path, {})
 	if typeof(data) != TYPE_DICTIONARY:
 		return
 	var d = data.get("done", {})
