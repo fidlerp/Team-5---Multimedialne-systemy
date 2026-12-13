@@ -737,6 +737,7 @@
       "sun_glow": "bcd6ff",
       "sun_size": 0.7,
       "rocks": 110,
+      "dust_devils": 2,
       "note": "Mars! Obloha je tu cez deň ružovohnedá od prachu a Slnko vyzerá menšie ako zo Zeme."
     },
     "real": {
