@@ -1,2 +1,4 @@
 .godot/
 export/
+# nahrávky z Movie Makera (trailer) – patria mimo repozitára
+*.avi
