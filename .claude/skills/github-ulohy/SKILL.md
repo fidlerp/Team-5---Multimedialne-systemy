@@ -56,7 +56,8 @@ na odkaze vyššie.
    ```
    Pri dlhšom popise zapíš text do súboru a použi `--body-file subor.md`
    (bezpečné pre diakritiku).
-4. Workflow ho pridá na board do Backlogu sám – **nevolaj `gh project item-add`**.
+4. Workflow ho pridá na board do Backlogu sám – pre nové Issue
+   **nevolaj `gh project item-add`** (skončí chybou „Content already exists“).
    Over o chvíľu cez `item-list`, že tam je.
 
 Viac Issues naraz: najprv vypíš zoznam (suchý beh), po súhlase vytváraj
@@ -84,6 +85,13 @@ gh project item-edit --id <PVTI_…> --project-id <PVT_…> --field-id <PVTSSF_�
 Pred presunom povedz používateľovi, ktorú kartu kam presúvaš.
 Ak by presun prekročil limit In progress (3), upozorni ho.
 
+**Karta na boarde chýba** (Issue nemá položku v `item-list`, napr. vzniklo
+pred zapnutím workflow): najprv ju pridaj – po súhlase – a z výstupu vezmi `id`:
+```
+gh project item-add 5 --owner fidlerp --url https://github.com/fidlerp/Team-5---Multimedialne-systemy/issues/<číslo> --format json
+```
+Pre nové Issues to nerob, tie pridá workflow.
+
 ## 4. Zatvorenie úlohy
 
 - Najlepšie commitom alebo PR s `closes #číslo` – Issue sa zatvorí po zlúčení do `main`.
@@ -93,7 +101,12 @@ Ak by presun prekročil limit In progress (3), upozorni ho.
 ## 5. Prepojenie práce s úlohami
 
 - Vetva `feature/kratky-popis`, Pull Request do `main`.
+- Commit začína značkou roly `[KOD]`, `[GFX]`, `[DATA]` alebo `[DOC]`
+  (verzia hry: `[KOD] Verzia X.Y – …`), pravidlá v `CLAUDE.md`.
 - Commit: `refs #číslo` počas práce, `closes #číslo` keď je hotová.
+- Pred commitom over identitu: `git config user.name` a `git config user.email`.
+  Ak sú prázdne, **nenastavuj ich sám** – povedz používateľovi a opýtaj sa,
+  pod akým menom commitovať (každý commituje pod vlastným menom, `game/TIM.md`).
 - Komentár k Issue o postupe: `gh issue comment <číslo> --body "…"`.
 
 ## 6. Pull Request – programátor (práca hotová)
@@ -113,8 +126,10 @@ Postup a pravidlá sú v `CLAUDE.md`, časť „Testovanie a merge“.
    Zapíš ho do súboru, ukáž používateľovi a po súhlase:
    ```
    git push -u origin HEAD
-   gh pr create --base main --title "[Hra] …" --body-file pr-popis.md
+   gh pr create --base main --title "[KOD] …" --body-file pr-popis.md
    ```
+   Názov PR začína rovnakou značkou ako commity (`[KOD]`, `[GFX]`, `[DATA]`,
+   `[DOC]`); pri viacerých rolách tou hlavnou.
    Pomocný súbor `pr-popis.md` potom zmaž (necommitovať).
 4. Karty uzatváraných úloh presuň do **Testing** (bod 3) a povedz používateľovi,
    nech dá testerovi vedieť (číslo PR).

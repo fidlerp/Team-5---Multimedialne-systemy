@@ -1,9 +1,9 @@
 # Malý astronóm
 
 Edukačná 3D hra o Slnečnej sústave pre žiakov 5. ročníka ZŠ (10–11 rokov).
-Hráč riadi raketu
-po mape Slnečnej sústavy, s robotom Astro pristáva na planétach a mesiacoch,
-chodí po ich povrchu, hľadá sondy, robí pokusy a zbiera odznaky.
+Hráč riadi raketu po mape Slnečnej sústavy, s robotom Astro pristáva na
+planétach a mesiacoch, chodí po ich povrchu, hľadá sondy, robí pokusy
+a zbiera odznaky.
 
 Projekt je pre **Godot 4.3 alebo novší** (overený v 4.5). Spustenie: v Godote
 **Import** → `project.godot` → **F5**.
