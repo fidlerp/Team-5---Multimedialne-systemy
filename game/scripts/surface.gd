@@ -508,9 +508,12 @@ func _place_sky_moons(delta: float) -> void:
 
 func _build_beacons() -> void:
 	var facts: Array = body.get("facts", [])
+	# čím vyššie číslo objavu, tým ďalej od rakety (od 52° až po 150° od nej).
+	# Pri 4 objavoch je krok 36° ako doteraz; pri viacerých (napr. Mars so 7,
+	# verzia 0.4) sa krok zmenší, aby sa majáky nezhlukli pri odvrátenej strane.
+	var step: float = minf(36.0, 98.0 / float(maxi(1, facts.size() - 1)))
 	for i in facts.size():
-		# čím vyššie číslo objavu, tým ďalej od rakety (až na druhú stranu gule)
-		var polar: float = deg_to_rad(minf(52.0 + 36.0 * float(i), 150.0))
+		var polar: float = deg_to_rad(minf(52.0 + step * float(i), 150.0))
 		var az: float = -1.2 + 2.4 * float(i)
 		var dir: Vector3 = Vector3(sin(polar) * cos(az), cos(polar), sin(polar) * sin(az)).normalized()
 		var node = Node3D.new()

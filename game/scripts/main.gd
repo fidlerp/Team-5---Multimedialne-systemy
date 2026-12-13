@@ -785,18 +785,30 @@ func _build_surface_ui() -> void:
 	var percent: int = int(round(float(s.get("gravity", 1.0)) * 100.0))
 	vb.add_child(UI.label(Game.t("surface_gravity", {"g": percent}), 15, UI.YELLOW, true))
 	vb.add_child(UI.wrap(Game.t("surface_controls"), 14, UI.MUTED))
+	# pri viac ako 5 objavoch (napr. Mars, verzia 0.4) sú riadky nižšie
+	# a zoznam sa posúva, aby panel neprekryl radar vpravo dole
+	var compact: bool = facts.size() > 5
+	var rows: VBoxContainer = vb
+	if compact:
+		var sc = ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.custom_minimum_size = Vector2(0, 5 * 34)
+		rows = UI.vbox(4)
+		rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(rows)
+		vb.add_child(sc)
 	for i in facts.size():
 		var known: bool = Game.has("fact:%s:%d" % [current, i])
 		var text: String = Game.t("surface_beacon_found", {"title": str(facts[i].get("title", ""))}) if known else Game.t("surface_beacon", {"n": i + 1})
-		var row = UI.button(text, "ghost", 15)
+		var row = UI.button(text, "ghost", 14 if compact else 15)
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		row.custom_minimum_size = Vector2(0, 38)
+		row.custom_minimum_size = Vector2(0, 30 if compact else 38)
 		row.clip_text = true
 		row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		if known:
 			UI.paint(row, Color(UI.GREEN.r, UI.GREEN.g, UI.GREEN.b, 0.16), UI.GREEN)
 		row.pressed.connect(_walk_to.bind(i))
-		vb.add_child(row)
+		rows.add_child(row)
 	var jump = UI.button(Game.t("jump"), "ghost", 16)
 	jump.pressed.connect(_jump)
 	vb.add_child(jump)
