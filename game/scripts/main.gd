@@ -14,7 +14,8 @@ extends Node3D
 #   map         mapa Slnečnej sústavy, hráč riadi raketu (klik a drž)
 #   travel      raketa prilieta k planéte, kamera sa približuje
 #   body        obežná dráha planéty: úlohy, sonda, pokusy, kvíz
-#   landing     krátke stmavenie pri pristávaní a štarte
+#   landing     pristávanie a štart z povrchu (animácia rakety a stmavenie;
+#               štart z povrchu je animovaný od verzie 0.4)
 #   surface     chôdza po povrchu (scripts/surface.gd)
 #   experiment  beží pokus Deň a noc
 #
@@ -689,6 +690,7 @@ func _start_surface() -> void:
 	add_child(surface)
 	surface.fact_reached.connect(_open_fact)
 	surface.landed.connect(_on_landed)
+	surface.took_off.connect(_on_took_off)
 	surface.antipode_reached.connect(_on_antipode)
 	surface.sample_collected.connect(_on_sample)
 	_fade_to(0.0, _fade_done)
@@ -711,13 +713,20 @@ func _on_antipode() -> void:
 	Game.mark("walk:antipode")
 
 
+# Štart z povrchu (verzia 0.4): najprv animácia v surface.gd, po signáli
+# took_off stmavne obrazovka. Počas štartu je UI preč a kliky blokuje
+# (zatiaľ priehľadná) vrstva fade.
 func _take_off() -> void:
-	if state != "surface":
+	if state != "surface" or surface == null:
 		return
 	state = "landing"
 	_clear_body_ui()
 	speech.clear()
-	Game.sfx("launch")
+	fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	surface.take_off()
+
+
+func _on_took_off() -> void:
 	_fade_to(1.0, _end_surface)
 
 

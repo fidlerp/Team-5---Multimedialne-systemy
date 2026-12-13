@@ -8,6 +8,8 @@ extends Node3D
 #
 # Raketa pristane, hráč vystúpi a hľadá svietiace majáky. Každý maják je jeden
 # "objav" z data/bodies.json. Výška skoku závisí od gravitácie telesa.
+# Pri štarte (take_off, verzia 0.4) hráč a Astro nastúpia a raketa odletí
+# rovnako, ako priletela.
 #
 # Ovládanie: W / šípka hore = dopredu, S = dozadu, A a D = otáčanie,
 #            medzerník = skok, klik na objav = astronaut tam dôjde sám.
@@ -29,6 +31,7 @@ extends Node3D
 
 signal fact_reached(index)
 signal landed
+signal took_off                  # raketa po štarte zmizla hore (verzia 0.4)
 signal antipode_reached
 signal sample_collected(index)
 
@@ -643,6 +646,43 @@ func _landing_done() -> void:
 	_robot.visible = true
 	Game.sfx("ok")
 	landed.emit()
+
+
+# Štart z povrchu – zrkadlo pristátia (verzia 0.4). Astronaut a Astro
+# "nastúpia" (zmenšia sa a zmiznú pri rakete), kamera prejde do pohľadu ako
+# pri pristátí, raketa zvíri prach a stúpa 3 s o 40 jednotiek. Potom pošle
+# signál took_off. Počas štartu sa nedá chodiť (_landing = true).
+func take_off() -> void:
+	if _landing:
+		return
+	_landing = true
+	_has_target = false
+	_jump_request = false
+	var base: Vector3 = Vector3(0, RADIUS + 0.5, 0)      # pätka rakety
+	var board = create_tween().set_parallel(true)
+	for actor in [player, _robot]:
+		var a: Node3D = actor
+		# kto stojí blízko, dôjde k rakete; kto je ďaleko, zmizne na mieste
+		var goal: Vector3 = base if a.position.distance_to(base) < 10.0 else a.position
+		board.tween_property(a, "position", goal, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		board.tween_property(a, "scale", a.scale * 0.05, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	board.chain().tween_callback(_hide_crew)
+	board.chain().tween_interval(0.5)                    # kamera sa presunie k rakete
+	board.chain().tween_callback(_ignite)
+	board.chain().tween_property(_rocket, "position:y", _rocket.position.y + 40.0, 3.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	board.chain().tween_callback(func() -> void: took_off.emit())
+
+
+func _hide_crew() -> void:
+	player.visible = false
+	_robot.visible = false
+
+
+func _ignite() -> void:
+	if _flame != null:
+		_flame.visible = true
+	_puff()
+	Game.sfx("launch")
 
 
 # --- pohyb ---------------------------------------------------------------------
