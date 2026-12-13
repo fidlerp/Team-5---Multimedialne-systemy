@@ -619,6 +619,18 @@
       {
         "title": "Pás planétok",
         "text": "Medzi Marsom a Jupiterom obieha Slnko množstvo malých kamenných telies – planétok (asteroidov). Planétka je oveľa menšia ako planéta a väčšinou nemá ani guľatý tvar. Najväčšia z nich, Ceres, je dnes trpasličia planéta."
+      },
+      {
+        "title": "Riedky vzduch",
+        "text": "Mars má atmosféru, ale je asi stokrát redšia ako na Zemi a skoro celá z oxidu uhličitého – dýchať by sa tu nedalo. Aj tak tu fúka vietor, tvoria sa oblaky a prachové búrky niekedy zahalia celú planétu."
+      },
+      {
+        "title": "Prachové tornáda",
+        "text": "Keď Slnko zohreje pôdu, teplý vzduch stúpa a začne sa krútiť. Vznikne prachový vír – malé tornádo z prachu. Na Marse bývajú obrovské: rover Perseverance natočil v roku 2023 jeden vysoký asi 2 kilometre."
+      },
+      {
+        "title": "Kde je voda?",
+        "text": "Kedysi po Marse tiekli rieky. Rover Curiosity našiel v roku 2012 oblé kamienky, ktoré obrúsila tečúca voda. Dnes je voda zamrznutá – sonda Phoenix v roku 2008 vyhrabala ľad len pár centimetrov pod prachom."
       }
     ],
     "probe": {
@@ -680,6 +692,28 @@
         "correct": 0,
         "hint": "Ktorá planéta obieha rýchlejšie – Zem, alebo Mars?",
         "explain": "Okolo opozície Zem Mars predbieha, a preto sa nám zdá, že sa na oblohe na čas posúva späť. Tomu hovoríme retrográdny pohyb."
+      },
+      {
+        "q": "Čo je prachový vír na Marse?",
+        "options": [
+          "Krútiaci sa stĺp vzduchu, ktorý dvíha prach",
+          "Sopka, z ktorej letí prach",
+          "Stopa po roveri"
+        ],
+        "correct": 0,
+        "hint": "Na Zemi ho niekedy uvidíš v lete nad suchým poľom.",
+        "explain": "Zohriaty vzduch stúpa a krúti sa. Na Marse bývajú víry obrovské, aj vyše kilometra vysoké."
+      },
+      {
+        "q": "Ako vedci zistili, že po Marse kedysi tiekla voda?",
+        "options": [
+          "Rover našiel oblé kamienky obrúsené vodou",
+          "Astronauti tam videli rieku",
+          "Na Marse prší každé ráno"
+        ],
+        "correct": 0,
+        "hint": "Na Marse zatiaľ nebol žiadny človek – všetko zistili roboty.",
+        "explain": "Oblé kamienky vznikajú, keď ich dlho valí a brúsi tečúca voda. Curiosity ich našiel v roku 2012."
       }
     ],
     "missions": [
