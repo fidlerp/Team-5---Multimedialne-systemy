@@ -1,7 +1,7 @@
 # Malý astronóm
 
-Edukačná 3D hra o Slnečnej sústave pre žiakov ZŠ (cieľový ročník treba ešte
-zjednotiť – pozri časť Súlad s výkonovým štandardom ŠPÚ). Hráč riadi raketu
+Edukačná 3D hra o Slnečnej sústave pre žiakov 5. ročníka ZŠ (10–11 rokov).
+Hráč riadi raketu
 po mape Slnečnej sústavy, s robotom Astro pristáva na planétach a mesiacoch,
 chodí po ich povrchu, hľadá sondy, robí pokusy a zbiera odznaky.
 

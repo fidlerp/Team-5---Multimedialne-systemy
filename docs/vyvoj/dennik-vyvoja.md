@@ -9,10 +9,99 @@ podľa šablóny na konci dokumentu.
 
 | Verzia | Dátum | Čo pribudlo | Úlohy |
 |---|---|---|---|
+| 0.3 | 13. 12. 2026 | prvý hrateľný prototyp: 8 planét s objavmi a kvízmi, povrch, pokusy, denník, odznaky, Slovenský kútik | #50, #51, #68–#71, #73–#76, #78, #80 |
+| – | 7.–10. 12. 2026 | obsah Venuše, Merkúra a Marsa na verzii 0.2 (do 0.3 sa neprenášal) | #54, #55, #57 |
+| – | 7. 12. 2026 | nastavenie práce s Claude (CLAUDE.md, skills, pravidlá PR) | – |
 | 0.2 | 6. 12. 2026 | planéty na mape, robot Astrom, panel planéty | #79, #48, #49 |
 | 0.1 | 29. 11. 2026 | úvodná obrazovka, 3D mapa so Slnkom, raketa | #79, #52, #53 |
 | – | 29. 11. 2026 | návrh obrazoviek a navigácie (dokument) | #53 |
 | – | 15. 11. 2026 | štruktúra repozitára a README projektu | – |
+
+---
+
+## 13. 12. 2026 – verzia 0.3: prvý hrateľný prototyp
+
+**Autor:** Gabriel Vano
+
+**Úlohy:** #50 Navrhnúť objavovanie, interakcie a priebežné kvízy bez hodnotenia,
+#51 Navrhnúť odomykanie obsahu a motiváciu, #68 Zobrazovať slovenské osobnosti
+po splnení misie, #69 Navrhnúť pomenovanie rakiet podľa slovenských horolezcov
+a objaviteľov, #70 Vytvoriť priebežné kvízy bez známkovania, #71 Navrhnúť
+interaktívne experimenty a simulácie, #73 Implementovať nápovedy robota Astro,
+#74 Vytvoriť vesmírny denník objavov, #75 Navrhnúť odznaky za dokončené misie,
+#76 Vytvoriť galériu planét, sond a osobností, #78 Implementovať navigáciu
+medzi scénami, #80 Ukladať postup hráča a obsah denníka
+
+**Čo sme urobili**
+
+- Do hry sme prevzali rozpracovanú verziu tímu a ďalej vyvíjame z nej.
+- Všetkých 8 planét má objavy a kvízy. Na povrchu sa dá pristáť a chodiť po ňom.
+- 6 pokusov podľa štandardu ŠPÚ (napr. deň a noc, fázy Mesiaca, fázy Venuše,
+  pohyb planét).
+- Vesmírny denník, odznaky, body a hodnosti, galéria a Slovenský kútik.
+  Postup hráča sa ukladá.
+
+**Rozhodnutia tímu**
+
+- Robot sa volá **Astro** (predtým Astrom).
+- Body a hodnosti v hre ostávajú, deti sa však medzi sebou neporovnávajú
+  (žiadne rebríčky).
+
+**Upratanie boardu**
+
+- Zatvorených 39 prázdnych duplikátov #6–#44 z prvého importu.
+- Zatvorené úlohy hotové vo verzii 0.3 (zoznam vyššie), karty sú v Done.
+- K otvoreným úlohám pribudol komentár, čo ešte chýba.
+- Nové úlohy: #90–#94 R01–R05 (vylepšenia hry) a #95–#101 O01–O07
+  (odovzdanie).
+
+**Ukážky**
+
+*TODO: doplniť snímky obrazovky verzie 0.3 – napr.
+`obrazky/v0.3-povrch.png`, `obrazky/v0.3-dennik.png`, `obrazky/v0.3-kviz.png`.*
+
+**Súbory:** `game/scripts/` (nové napr. `surface.gd`, `journal.gd`, `quiz.gd`,
+`experiment.gd`, `compare.gd`), `game/data/` (nové `badges.json`,
+`slovakia.json`, `constellations.json`, `rockets.json`), `game/TIM.md`,
+`game/GRAFIKA.md`, `game/CHANGELOG.md`
+
+**Ďalší krok:** doplniť obsah planét a predstavy „kedysi × dnes“ (verzia 0.4).
+
+---
+
+## 7.–10. 12. 2026 – obsah Venuše, Merkúra a Marsa (na verzii 0.2)
+
+**Autor:** Peter Fidler
+
+**Úlohy:** #54 Merkúr – vlastnosti, pozorovanie a výskum, #55 Venuša –
+atmosféra, teplota a sondy, #57 Mars – povrch, voda a prieskumné sondy
+
+**Čo sme urobili**
+
+- Panel planéty so záložkami **Fakty / Predstavy / Sondy / Kvíz** pre Venušu,
+  Merkúr a Mars.
+- Pristátie na povrchu týchto planét.
+- Zdroje k obsahu v `content/planets/*.md`.
+
+**Stav:** do verzie 0.3 sa neprenášal, lebo vznikol na verzii 0.2.
+Je uložený v tagoch `archiv/venusa-obsah`, `archiv/merkur-obsah`
+a `archiv/mars-obsah`. Pull requesty #84–#86 sú zatvorené bez zlúčenia.
+
+**Ďalší krok:** poslúži ako podklad pre #63 S02 (historické predstavy),
+#64 S03 (časová os sond) a #65 S04 (porovnanie predstáv a objavov).
+
+---
+
+## 7. 12. 2026 – nastavenie práce s Claude
+
+**Čo sme urobili**
+
+- `CLAUDE.md` – spoločné pokyny pre Claude (projekt, záväzné rozhodnutia,
+  pravidlá kódu a textov).
+- Tímové skills v `.claude/skills/`: `github-ulohy`, `nova-verzia`,
+  `obsah-hry`, `dokumentacia`.
+- Pravidlá Pull Requestov a testovania pred zlúčením do `main`,
+  šablóna `.github/pull_request_template.md`.
 
 ---
 
@@ -100,14 +189,10 @@ Plán sa môže meniť podľa úloh v GitHub Projecte.
 
 | Verzia | Plánovaný obsah |
 |---|---|
-| 0.3 | objavy na planétach (karty s textom) a vesmírny denník |
-| 0.4 | kvízy s vysvetlením po každej planéte |
-| 0.5 | textúry planét a lepší vzhľad mapy |
-| 0.6 | pristátie na povrchu a chôdza astronauta |
-| 0.7 | vesmírne sondy a Slovenský kútik |
-| 0.8 | pokusy (deň a noc, fázy Mesiaca a ďalšie podľa požiadaviek ŠPÚ) |
-| 0.9 | odznaky, porovnanie planét, hviezdna obloha |
-| 1.0 | záverečná misia, nastavenia, testovanie so žiakmi |
+| 0.4 | obsah planét: 4 objavy a aspoň 3 otázky na planétu (#54–#61), predstavy „kedysi × dnes“ (#63 S02, #65 S04), viac sond a časová os (#62 S01, #64 S03), overenie Slovenského kútika (#66 H01, #67 H02), vzdelávacie ciele misií (#47 A04) |
+| 0.5 | vylepšenia hry: štart rakety z povrchu (#90 R01), slučka Marsu z povrchu Zeme (#92 R03), „mapa“ → „Slnečná sústava“ (#93 R04); ak zostane čas, mesiace na oblohe (#91 R02) a prachový vír na Marse (#94 R05) |
+| 0.6 | testovanie: herné mechaniky (#81 V01), odborná správnosť (#82 V02), deti 10–11 rokov (#83 V03) |
+| 1.0 | odovzdanie: export .exe a WebGL (#95 O01), GDD (#96 O02), ADD (#97 O03), TDD (#98 O04), trailer (#99 O05), splash screen (#100 O06), prezentácia (#101 O07) – **najneskôr 48 h pred termínom** |
 
 ---
 
