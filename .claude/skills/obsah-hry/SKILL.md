@@ -53,6 +53,10 @@ Nové hodnoty pridáva programátor (`show_sky` v `scripts/surface.gd`
 a `SHOW_KINDS` v `tools/check_content.py`). Po úprave spusti
 `python3 tools/check_content.py` – nepovolenú hodnotu nahlási.
 
+**Prachové víry:** v časti `surface` voliteľný kľúč `"dust_devils"` – počet
+vírov na povrchu (celé číslo 0–5, Mars má 2). Patrí len tam, kde je
+atmosféra a prach (Mars); kontrola overí rozsah.
+
 ## Ako vybrať učivo
 
 Podklad je štandard ŠPÚ *Astronómia – voliteľný predmet* (kap. Slnečná sústava,
