@@ -41,15 +41,6 @@ for b in bodies:
         for key in ("q", "hint", "explain"):
             if not q.get(key):
                 errors.append(f"bodies.json/{bid}: otázka {i + 1} nemá '{key}'")
-    # prelet cez prstence (verzia 0.4): len teleso s "rings"; záverečné slová Astra
-    if b.get("ring_flight"):
-        if b.get("ring_flight") is not True:
-            errors.append(f"bodies.json/{bid}: 'ring_flight' má byť true (alebo chýbať)")
-        if not b.get("rings"):
-            errors.append(f"bodies.json/{bid}: 'ring_flight' bez 'rings' – teleso nemá prstence")
-        for n in (1, 2):
-            if f"ring_end_{n}_{bid}" not in texts:
-                errors.append(f"bodies.json/{bid}: chýba text 'ring_end_{n}_{bid}' v texts.json")
     for m in b.get("missions", []):
         if "mission_" + m not in texts:
             errors.append(f"bodies.json/{bid}: pokus '{m}' nemá text 'mission_{m}' v texts.json")
@@ -59,6 +50,15 @@ for b in bodies:
     for c in b.get("sk", []):
         if c not in sk_ids:
             errors.append(f"bodies.json/{bid}: karta '{c}' nie je v slovakia.json")
+    # prelet cez prstence (verzia 0.4): len teleso s "rings"; záverečné slová Astra
+    if b.get("ring_flight"):
+        if b.get("ring_flight") is not True:
+            errors.append(f"bodies.json/{bid}: 'ring_flight' má byť true (alebo chýbať)")
+        if not b.get("rings"):
+            errors.append(f"bodies.json/{bid}: 'ring_flight' bez 'rings' – teleso nemá prstence")
+        for n in (1, 2):
+            if f"ring_end_{n}_{bid}" not in texts:
+                errors.append(f"bodies.json/{bid}: chýba text 'ring_end_{n}_{bid}' v texts.json")
 
 for c in cons:
     n = len(c.get("stars", []))
@@ -83,9 +83,9 @@ for path in glob.glob(os.path.join(ROOT, "scripts", "*.gd")):
     used |= set(re.findall(r'"key": "([a-z_0-9]+)"', src))
     used |= set(re.findall(r'"(ph_[a-z_]+)"', src))
     used |= set(re.findall(r'"(cmp_col_[a-z_]+)"', src))
+used |= {f"ring_end_{n}_{b.get('id')}" for b in bodies if b.get("ring_flight") for n in (1, 2)}
 used |= {"cmp_tab_" + t for t in ("size", "distance", "table")} | {"cmp_note_" + t for t in ("size", "distance", "table")}
 used |= {"dn_task_night", "dn_task_day", "settings_sound_muted", "settings_sound_no_files"} | {"journal_tab_" + t for t in ("bodies", "probes", "sk", "badges")}
-used |= {f"ring_end_{n}_{b.get('id')}" for b in bodies if b.get("ring_flight") for n in (1, 2)}
 for k in sorted(used):
     if k not in texts:
         errors.append(f"texts.json: chýba text '{k}'")
