@@ -952,15 +952,19 @@
     "facts": [
       {
         "title": "Z čoho sú prstence",
-        "text": "Prstence nie sú pevné obruče. Tvoria ich miliardy kúskov ľadu a kameňa – od zrniek prachu až po balvany veľké ako dom. Každý kúsok obieha okolo Saturna sám."
+        "text": "Prstence nie sú pevné obruče. Tvoria ich miliardy kúskov – takmer celé z vodného ľadu, s trochou prachu a kameňa. Väčšina je menšia ako lopta, niektoré sú veľké ako dom a pár až ako hora. Každý kúsok obieha okolo Saturna sám."
       },
       {
         "title": "Široké, ale tenké",
-        "text": "Prstence sú široké státisíce kilometrov, ale hrubé väčšinou len desiatky metrov. Sú tenšie ako list papiera v porovnaní s futbalovým ihriskom."
+        "text": "Prstence merajú naprieč asi 270 000 km, ale hrubé sú väčšinou len asi 10 metrov – ako trojposchodový dom. Keby boli veľké ako futbalové ihrisko, boli by tenšie ako list papiera."
       },
       {
         "title": "Planéta, ktorá by plávala",
         "text": "Saturn je obrovský, ale veľmi „ľahký“ – tvorí ho najmä plyn. Keby existovala dosť veľká vaňa s vodou, Saturn by v nej plával."
+      },
+      {
+        "title": "Mesiac, ktorý strieka",
+        "text": "Mesiac Enceladus má pod ľadovou kôrou oceán. Z trhlín na jeho povrchu striekajú gejzíry vody a ľadové zrnká z nich tvoria jeden zo Saturnových prstencov – prstenec E."
       }
     ],
     "probe": {
@@ -987,8 +991,19 @@
           "Sú z ohňa"
         ],
         "correct": 0,
-        "hint": "Spomeň si na list papiera a ihrisko.",
-        "explain": "Prstence sú široké státisíce kilometrov, no hrubé väčšinou len desiatky metrov."
+        "hint": "Spomeň si na prelet raketou cez prstenec.",
+        "explain": "Prstence sú široké státisíce kilometrov, no hrubé väčšinou len asi 10 metrov."
+      },
+      {
+        "q": "Kadiaľ preletela sonda Cassini na konci misie v roku 2017?",
+        "options": [
+          "Medzerou medzi Saturnom a jeho prstencami",
+          "Stredom Saturna",
+          "Okolo Slnka"
+        ],
+        "correct": 0,
+        "hint": "Bolo to miesto, kam sa ešte žiadna sonda neodvážila.",
+        "explain": "Cassini preletela 22-krát úzkou medzerou medzi Saturnom a prstencami. Potom vletela do Saturna a zhorela v jeho atmosfére."
       }
     ],
     "missions": [],
