@@ -58,6 +58,9 @@ for b in bodies:
     for m in b.get("missions", []):
         if "mission_" + m not in texts:
             errors.append(f"bodies.json/{bid}: pokus '{m}' nemá text 'mission_{m}' v texts.json")
+    dd = b.get("surface", {}).get("dust_devils")
+    if dd is not None and (not isinstance(dd, int) or isinstance(dd, bool) or not 0 <= dd <= 5):
+        errors.append(f"bodies.json/{bid}: surface.dust_devils má byť celé číslo 0–5 (je {dd!r})")
     sb = b.get("surface", {}).get("sky_body")
     if sb and sb not in [x.get("id") for x in bodies]:
         errors.append(f"bodies.json/{bid}: surface.sky_body '{sb}' nie je známe teleso")

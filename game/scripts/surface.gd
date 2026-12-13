@@ -22,6 +22,7 @@ extends Node3D
 #   sun_size  veľkosť Slnka na oblohe (0 = nevidno ho)
 #   sky_body  id telesa na oblohe (napr. "jupiter"), sky_size jeho veľkosť
 #   rocks     počet kameňov         note  čo povie Astro po pristátí
+#   dust_devils  počet prachových vírov (0–5, verzia 0.4), napr. Mars 2
 # Vlastná textúra pôdy: assets/art/surfaces/<id>.png
 #
 # Objav môže mať voliteľný kľúč "show" (verzia 0.4) – čo sa po jeho nájdení
@@ -49,6 +50,9 @@ const JUMP_SPEED = 6.0
 const EARTH_GRAVITY = 16.0
 const ROCKET_SCALE = 3.5
 const SUN_DIR = Vector3(0.5, 0.42, -0.76)
+const DEVIL_PUFFS = 120          # obláčiky v jednom víre (kvôli WebGL najviac 150)
+const DEVIL_SPEED = 1.0          # rýchlosť presunu víru po guli
+const DEVIL_AVOID = 10.0         # bližšie k rakete vír nepríde
 
 var solar
 var body: Dictionary = {}
@@ -93,6 +97,7 @@ var _print_side: float = 1.0
 var _dust: CPUParticles3D
 var _sky_moons: Node3D = null    # mesiace na oblohe (show_sky "moons")
 var _sky_moon_list: Array = []   # {node, angle, speed, elev}
+var _devils: Array = []          # prachové víry: {node, dir, head, spin}
 
 
 func setup(b: Dictionary, solar_ref) -> void:
@@ -111,6 +116,7 @@ func _ready() -> void:
 	_build_beacons()
 	_build_samples()
 	_build_prints()
+	_build_dust_devils()
 	_build_actors()
 	refresh()
 	# objavy, ktoré niečo ukazujú na oblohe a hráč ich už našiel
@@ -635,6 +641,97 @@ func _build_prints() -> void:
 	add_child(_dust)
 
 
+# --- prachové víry (verzia 0.4) ----------------------------------------------------
+
+# Priesvitné krútiace sa stĺpy prachu. Obláčiky stúpajú z krúžku pri zemi
+# a rozširujú sa do lievika; celý vír sa točí okolo svojej osi, takže prach
+# krúži. Víry sa pomaly presúvajú po guli a vyhýbajú sa rakete.
+# CPUParticles3D (nie GPUParticles3D) kvôli rendereru GL Compatibility a WebGL.
+func _build_dust_devils() -> void:
+	var count: int = clampi(int(spec.get("dust_devils", 0)), 0, 5)
+	if count <= 0:
+		return
+	var rng = RandomNumberGenerator.new()
+	rng.seed = _seed + 505
+	var puff = SphereMesh.new()
+	puff.radius = 0.5
+	puff.height = 1.0
+	puff.radial_segments = 6
+	puff.rings = 3
+	var pmat = StandardMaterial3D.new()
+	pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pmat.vertex_color_use_as_albedo = true
+	puff.material = pmat
+	var dust: Color = Color(str(_ground_colors()[1])).lightened(0.2)
+	var ramp = Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.25, 1.0])
+	ramp.colors = PackedColorArray([Color(dust.r, dust.g, dust.b, 0.0), Color(dust.r, dust.g, dust.b, 0.42), Color(dust.r, dust.g, dust.b, 0.0)])
+	var grow = Curve.new()
+	grow.add_point(Vector2(0.0, 0.5))
+	grow.add_point(Vector2(1.0, 1.6))
+	for i in count:
+		# začni ďaleko od rakety (raketa stojí na "severnom póle" gule)
+		var dir: Vector3 = Vector3.DOWN
+		for attempt in 20:
+			dir = Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 0.5), rng.randf_range(-1.0, 1.0))
+			if dir.length() > 0.1:
+				break
+		dir = dir.normalized()
+		var node = Node3D.new()
+		add_child(node)
+		var p = CPUParticles3D.new()
+		p.mesh = puff
+		p.amount = mini(DEVIL_PUFFS, 150)
+		p.lifetime = 3.2
+		p.local_coords = true           # prach sa točí spolu s vírom
+		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+		p.emission_ring_axis = Vector3.UP
+		p.emission_ring_radius = 0.9
+		p.emission_ring_inner_radius = 0.4
+		p.emission_ring_height = 0.2
+		p.direction = Vector3.UP
+		p.spread = 6.0
+		p.gravity = Vector3(0, 0.4, 0)
+		p.initial_velocity_min = 2.4
+		p.initial_velocity_max = 3.4
+		p.radial_accel_min = 0.3      # lievik: hore je vír širší
+		p.radial_accel_max = 0.8
+		p.scale_amount_min = 0.7
+		p.scale_amount_max = 1.4
+		p.scale_amount_curve = grow
+		p.color_ramp = ramp
+		node.add_child(p)
+		_devils.append({"node": node, "dir": dir, "head": _tangent(dir), "spin": rng.randf_range(0.0, TAU)})
+	_move_dust_devils(0.0)
+
+
+func _move_dust_devils(delta: float) -> void:
+	for i in _devils.size():
+		var d: Dictionary = _devils[i]
+		var dir: Vector3 = d["dir"]
+		var head: Vector3 = d["head"]
+		# pomaly mení smer, akoby ho niesol vietor
+		head = head.rotated(dir, sin(_clock * 0.3 + float(i) * 2.1) * 0.5 * delta)
+		# pri rakete odbočí preč od nej
+		if dir.dot(Vector3.UP) > cos(DEVIL_AVOID / RADIUS):
+			var away: Vector3 = Vector3.DOWN - dir * dir.dot(Vector3.DOWN)
+			if away.length() > 0.001:
+				head = head.lerp(away.normalized(), 1.0 - exp(-2.5 * delta))
+		head = (head - dir * dir.dot(head)).normalized()
+		if delta > 0.0:
+			var axis: Vector3 = dir.cross(head).normalized()
+			var ang: float = DEVIL_SPEED * delta / RADIUS
+			dir = dir.rotated(axis, ang).normalized()
+			head = head.rotated(axis, ang)
+			head = (head - dir * dir.dot(head)).normalized()
+		d["dir"] = dir
+		d["head"] = head
+		d["spin"] = float(d["spin"]) + 2.6 * delta
+		var node: Node3D = d["node"]
+		node.transform = Transform3D(_basis_on(dir, head) * Basis(Vector3.UP, float(d["spin"])), dir * (RADIUS + ground_h(dir)))
+
+
 func _puff() -> void:
 	_dust.restart()
 	_dust.emitting = true
@@ -804,6 +901,7 @@ func _process(delta: float) -> void:
 
 	_update_sky(Vector3.UP if _landing else _up)
 	_place_sky_moons(delta)
+	_move_dust_devils(delta)
 	for s in samples:
 		if s["node"] != null and not bool(s["taken"]):
 			var gem: Node3D = s["node"].get_node("Gem")
