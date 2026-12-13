@@ -24,6 +24,10 @@ extends Node3D
 #   rocks     počet kameňov         note  čo povie Astro po pristátí
 # Vlastná textúra pôdy: assets/art/surfaces/<id>.png
 #
+# Objav môže mať voliteľný kľúč "show" (verzia 0.4) – čo sa po jeho nájdení
+# ukáže na oblohe. "moons" = mesiace telesa z poľa "moons" v bodies.json
+# (show_sky). Ak je objav už nájdený, mesiace sú na oblohe hneď po pristátí.
+#
 # Celý povrch leží hlboko "pod" Slnečnou sústavou (Y = -3000), aby sa obe
 # scény navzájom nevideli. Všetky výpočty nižšie sú v miestnych súradniciach,
 # kde stred gule je bod (0, 0, 0).
@@ -87,6 +91,8 @@ var _print_count: int = 0
 var _print_dist: float = 0.0
 var _print_side: float = 1.0
 var _dust: CPUParticles3D
+var _sky_moons: Node3D = null    # mesiace na oblohe (show_sky "moons")
+var _sky_moon_list: Array = []   # {node, angle, speed, elev}
 
 
 func setup(b: Dictionary, solar_ref) -> void:
@@ -107,6 +113,12 @@ func _ready() -> void:
 	_build_prints()
 	_build_actors()
 	refresh()
+	# objavy, ktoré niečo ukazujú na oblohe a hráč ich už našiel
+	var facts: Array = body.get("facts", [])
+	for i in facts.size():
+		var show: String = str(facts[i].get("show", ""))
+		if show != "" and Game.has("fact:%s:%d" % [str(body.get("id", "")), i]):
+			show_sky(show)
 	_start_landing()
 
 
@@ -400,6 +412,90 @@ func _build_light_and_sky() -> void:
 		var sky_rings: Array = Game.body_by_id[sky_id].get("rings", [])
 		if not sky_rings.is_empty():
 			planet.add_child(Fx.rings(size, sky_rings, Art.texture("planets/" + sky_id + "_rings")))
+
+
+# --- čo ukazujú objavy na oblohe (kľúč "show", verzia 0.4) ----------------------
+
+# Ukáže na oblohe to, čo patrí k objavu. Vráti true, ak sa niečo nové ukázalo
+# (vtedy na to Astro upozorní). Zatiaľ pozná len "moons".
+func show_sky(kind: String) -> bool:
+	if kind == "moons":
+		return _show_moons()
+	return false
+
+
+# Mesiace telesa z poľa "moons" sa objavia nízko nad obzorom pred hráčom
+# a pomaly sa posúvajú – rýchlejšie tie s kratšou dobou obehu ("period").
+# Malé mesiace (radius < 0.08, napr. Phobos a Deimos) sú hrboľaté,
+# veľké (Mesiac, mesiace Jupitera) sú guľaté.
+func _show_moons() -> bool:
+	var moons: Array = body.get("moons", [])
+	if _sky_moons != null or moons.is_empty():
+		return false
+	_sky_moons = Node3D.new()
+	add_child(_sky_moons)
+	_sky_moons.basis = _basis_on(_up, _fwd)
+	for i in moons.size():
+		var m: Dictionary = moons[i]
+		var r: float = clampf(float(m.get("radius", 0.05)) * 110.0, 3.0, 14.0)
+		var lumpy: bool = float(m.get("radius", 0.05)) < 0.08
+		var mi = MeshInstance3D.new()
+		mi.mesh = _moon_mesh(r, lumpy, _seed + 17 * i)
+		var mat = StandardMaterial3D.new()
+		var c: Color = Color(str(m.get("color", "999999")))
+		mat.albedo_color = c
+		mat.roughness = 1.0
+		mat.emission_enabled = true          # aby boli vidieť aj v tieni
+		mat.emission = c
+		mat.emission_energy_multiplier = 0.2
+		mi.material_override = mat
+		mi.rotation = Vector3(0.7 * i, 1.3 * i, 0.4)
+		_sky_moons.add_child(mi)
+		_sky_moon_list.append({
+			"node": mi,
+			"angle": -0.35 + 0.3 * float(i),
+			"speed": 0.12 / maxf(1.0, float(m.get("period", 8))),
+			"elev": deg_to_rad(14.0 + 7.0 * float(i)),
+		})
+	_place_sky_moons(0.0)
+	return true
+
+
+func _moon_mesh(r: float, lumpy: bool, seed_value: int) -> Mesh:
+	var sm = SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2.0
+	sm.radial_segments = 16
+	sm.rings = 8
+	if not lumpy:
+		return sm
+	# hrboľatý tvar "zemiaka": body gule posunieme podľa šumu
+	var arrays: Array = sm.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var n = FastNoiseLite.new()
+	n.seed = seed_value
+	n.frequency = 0.35 / r
+	for i in verts.size():
+		var d: Vector3 = verts[i].normalized()
+		var k: float = 1.0 + 0.28 * n.get_noise_3dv(d * r)
+		verts[i] = Vector3(d.x * 1.3, d.y * 0.85, d.z) * r * k
+		normals[i] = d
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var shaped = ArrayMesh.new()
+	shaped.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return shaped
+
+
+func _place_sky_moons(delta: float) -> void:
+	for mm in _sky_moon_list:
+		mm["angle"] = float(mm["angle"]) + float(mm["speed"]) * delta
+		var a: float = float(mm["angle"])
+		var e: float = float(mm["elev"])
+		var node: Node3D = mm["node"]
+		node.position = Vector3(sin(a) * cos(e), sin(e), -cos(a) * cos(e)) * 260.0
+		node.rotate_y(delta * 0.1)
 
 
 # --- majáky s objavmi ----------------------------------------------------------
@@ -707,6 +803,7 @@ func _process(delta: float) -> void:
 		b["gem"].rotate_y(delta * 1.5)
 
 	_update_sky(Vector3.UP if _landing else _up)
+	_place_sky_moons(delta)
 	for s in samples:
 		if s["node"] != null and not bool(s["taken"]):
 			var gem: Node3D = s["node"].get_node("Gem")

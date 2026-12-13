@@ -590,7 +590,17 @@ func _open_fact(i: int) -> void:
 		"image": "cards/fact_%s_%d" % [current, i + 1],
 	})
 	card.closed.connect(Game.mark.bind("fact:%s:%d" % [current, i]))
+	# objav s kľúčom "show" ukáže niečo na oblohe povrchu (verzia 0.4);
+	# Astro na to upozorní, keď hráč zavrie kartu
+	var show: String = str(f.get("show", ""))
+	if state == "surface" and surface != null and show != "" and surface.show_sky(show):
+		card.closed.connect(_on_sky_shown.bind(show))
 	open_modal(card)
+
+
+func _on_sky_shown(kind: String) -> void:
+	if state == "surface":
+		speech.hint(Game.t("sky_" + kind, {"name": str(Game.body_by_id[current]["name"])}))
 
 
 # Karta sondy – otvára sa z mapy (raketa pri sonde) aj z obežnej dráhy.
