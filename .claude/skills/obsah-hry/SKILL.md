@@ -12,9 +12,11 @@ hneď jednoducho vysvetli. Oslovenie „ty“, priateľský tón robota.
 
 ## Pravidlá, ktoré sa nesmú porušiť
 
-- **Žiadne známky, body, test ani rebríček.** Kvíz = otázka + 3 odpovede +
-  vysvetlenie, ktoré sa ukáže po odpovedi (správnej aj nesprávnej).
-  Pri nesprávnej odpovedi povzbuď a nechaj skúsiť znova.
+- **Žiadne známky, záverečný test ani spoločný rebríček.** Body a hodnosti
+  za vlastný postup sú v hre povolené ako hravá motivácia, ale v textoch ich
+  nepoužívaj ako hodnotenie a nikdy nepíš o strate bodov.
+  Kvíz = otázka + 3 odpovede + nápoveda + vysvetlenie, ktoré sa ukáže po
+  odpovedi. Pri nesprávnej odpovedi povzbuď, daj nápovedu a nechaj skúsiť znova.
 - **Fakty over.** Čísla (vzdialenosti, teploty, veľkosti), názvy sond, roky
   misií a mená osobností musia byť správne. Ak nemáš istotu alebo nemôžeš
   overiť, napíš do textu `TODO overiť` a povedz to používateľovi.
@@ -23,17 +25,81 @@ hneď jednoducho vysvetli. Oslovenie „ty“, priateľský tón robota.
   „Detva“) sú neoverené – nepoužívaj ich, kým ich tím nepotvrdí.
 - Všetko po slovensky so správnou diakritikou (UTF-8).
 
-## Formát
+## Formát textov
 
 - Karta objavu: nadpis + najviac 3–4 vety.
-- Poznámka robota (`astrom` v bodies.json): 1–2 vety, zaujímavosť alebo rada.
+- Slová robota **Astro** (`intro`, `surface.note`): 1–2 vety, zaujímavosť
+  alebo rada, rodovo neutrálne.
 - Pri planéte pár **„Kedysi si ľudia mysleli…“ / „Sonda … zistila…“** – uveď
-  sondu a rok.
-- Texty UI patria do `game/data/texts.json`, údaje o telesách do
-  `game/data/bodies.json`. Nové druhy obsahu (objavy, sondy, kvízy, osobnosti)
-  daj do samostatných JSON v `game/data/` a zachovaj štýl kľúčov (`id`
-  anglicky malými písmenami, napr. `mars`, texty po slovensky).
-- Po úprave JSON over, že je platný (napr. `python -m json.tool súbor.json`).
+  sondu a rok. `bodies.json` na to **zatiaľ nemá pole**; formát navrhnú úlohy
+  #63 S02 a #65 S04. Dovtedy tieto páry **nepíš do `facts`** – priprav ich
+  len ako podklad (napr. do `content/planets/`).
+- Cieľ pre každú planétu: **4 objavy a aspoň 3 otázky** kvízu.
+
+## Kde je čo (`game/data/`)
+
+| Súbor | Obsah |
+|---|---|
+| `bodies.json` | Slnko a planéty – zoznam objektov, formát nižšie |
+| `texts.json` | texty rozhrania (`Game.t("kluc")`), aj texty pokusov `mission_…`, `vp_`, `orb_`, `mot_`, `rom_` |
+| `slovakia.json` | karty Slovenského kútika: `id`, `title`, `subtitle`, `text`, `question` |
+| `badges.json`, `constellations.json`, `rockets.json`, `credits.json` | odznaky, súhvezdia, mená rakiet, autori |
+
+### Formát telesa v `bodies.json`
+
+Obsahové kľúče (vzhľad a dráhu – `radius`, `orbit`, `texture`, `atmosphere`… –
+mení grafik alebo programátor, nie obsah):
+
+```
+{ "id": "mars",                      // anglicky, malými písmenami
+  "name": "Mars", "kind": "Kamenná planéta", "tagline": "Červená planéta",
+  "intro": "…",                      // čo povie Astro pri príchode k planéte
+  "stats": [["Poradie od Slnka", "4."], ["Deň", "24,6 hodiny"]],
+  "facts": [ { "title": "Prečo je červený", "text": "…" } ],   // objavy
+  "probe": { "name": "Perseverance", "text": "…", "sk": false }, // sk: slovenská stopa
+  "quiz": [ { "q": "…?", "options": ["…", "…", "…"],
+              "correct": 1,          // poradie správnej odpovede OD NULY
+              "hint": "…",           // nápoveda po chybe
+              "explain": "…" } ],    // vysvetlenie po odpovedi
+  "missions": ["motion"],            // pokusy; každý potrebuje "mission_<id>" v texts.json
+  "sk": ["musilova", "sopky"],       // id kariet zo slovakia.json, ktoré sa tu odomknú
+  "surface": { "name": "Mars", "gravity": 0.38, "note": "…",  // note = Astro po pristátí
+               "sky_body": "…" },    // voliteľne: teleso na oblohe (id z bodies.json)
+  "real": { "diameter": 6779, "distance": 228, "day": "24,6 hodiny",
+            "year": "687 dní", "moons": "2" } }  // skutočné údaje pre Porovnanie (km, mil. km)
+```
+
+Odpovede v kvíze sa v hre premiešajú samy. Pri plynných obroch je `surface`
+mesiac (Európa, Titan, Titania, Triton), pri Zemi Mesiac.
+
+### Prelet cez prstence (kľúč `ring_flight`)
+
+Teleso s prstencami môže mať v `bodies.json` voliteľný kľúč `"ring_flight": true`
+(Saturn). Na obežnej dráhe sa potom objaví úloha **Preletieť prstencami** –
+raketa preletí pomedzi kúsky ľadu a po prelete sa to zaráta ako jeden pokus.
+
+- Teleso musí mať aj `"rings"` (vzhľad prstencov – mení grafik).
+- Do `texts.json` patria dva texty, ktoré Astro povie na konci:
+  `ring_end_1_<id>` a `ring_end_2_<id>` (napr. `ring_end_1_saturn`).
+  Spoločné texty preletu (`ring_row`, `ring_approach`, `ring_thin`,
+  `ring_inside`, `ring_after`) sú pre všetky telesá rovnaké.
+- Ak v hre niečo zjednodušujeme (skutočné kúsky ľadu sú od seba ďalej),
+  Astro to povie – napr. „v hre si to môžeme dovoliť“.
+
+`python3 tools/check_content.py` overí, že teleso má `rings` aj oba texty.
+
+## Kontrola po úprave
+
+Z priečinka `game/` spusti:
+
+```
+python3 tools/check_content.py
+```
+
+(na Windows `python tools/check_content.py`). Nájde chyby v JSON, chýbajúce
+kľúče, zlé `correct`, pokusy bez textu a neznáme karty `sk`. Musí skončiť
+„V poriadku“. Nové druhy obsahu daj do samostatných JSON v `game/data/`
+a zachovaj štýl kľúčov (`id` anglicky malými písmenami, texty po slovensky).
 
 ## Ako vybrať učivo
 
@@ -49,20 +115,8 @@ s. 7–8). Je pre celý 2. stupeň, preto vyber a zjednoduš. Zjednodušený mod
 7. zapíše objav do denníka.
 
 Pokročilé pojmy (konjunkcia, opozícia, elongácia, retrográdny pohyb, ohniská elipsy)
-daj len ako voliteľné „pre zvedavých“, ak vôbec.
-
-## Prelet cez prstence (kľúč `ring_flight`)
-
-Teleso s prstencami môže mať v `bodies.json` voliteľný kľúč `"ring_flight": true`
-(Saturn). Na obežnej dráhe sa potom objaví úloha **Preletieť prstencami** –
-raketa preletí pomedzi kúsky ľadu a po prelete sa to zaráta ako jeden pokus.
-
-- Teleso musí mať aj `"rings"` (vzhľad prstencov – mení grafik).
-- Do `texts.json` patria dva texty, ktoré Astro povie na konci:
-  `ring_end_1_<id>` a `ring_end_2_<id>` (napr. `ring_end_1_saturn`).
-  Spoločné texty preletu (`ring_row`, `ring_approach`, `ring_thin`,
-  `ring_inside`, `ring_after`) sú pre všetky telesá rovnaké.
-- Ak v hre niečo zjednodušujeme (skutočné kúsky ľadu sú od seba ďalej),
-  Astro to povie – napr. „v hre si to môžeme dovoliť“.
-
-`python3 tools/check_content.py` overí, že teleso má `rings` aj oba texty.
+sú v hre súčasťou **pokusov podľa ŠPÚ** (`mission_…` a texty `vp_`, `orb_`, `mot_`,
+`rom_` v `texts.json`). Používaj ich **len v pokusoch a v objavoch, ktoré k nim
+patria**, nie v ostatných kartách a kvízoch. Vysvetľuj ich jednoducho
+a s prirovnaním z bežného života, napr. retrográdny pohyb: „Ako keď auto, v ktorom
+sedíš, predbieha pomalšie auto – zdá sa, že ide dozadu, hoci ide dopredu.“

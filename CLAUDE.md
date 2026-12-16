@@ -15,58 +15,104 @@ Platí pre celý tím. Osobné poznámky si každý píše do `CLAUDE.local.md`
 
 ## Záväzné rozhodnutia tímu (nemeniť bez súhlasu tímu)
 
-1. **Žiadny záverečný test, žiadne známky, body ani rebríčky.** Povolené sú len
-   priebežné krátke kvízy, ktoré po odpovedi vysvetlia, prečo je to tak.
-   Nesprávna odpoveď sa netrestá – hráč dostane nápovedu a skúsi znova.
+1. **Žiadny záverečný test a žiadne známky.** Povolené sú len priebežné krátke
+   kvízy, ktoré po odpovedi vysvetlia, prečo je to tak. Nesprávna odpoveď sa
+   netrestá – hráč dostane nápovedu a skúsi znova, **body za chybu nestráca**.
    Toto platí aj pre „záverečnú misiu“ – je to príbeh, kde hráč použije, čo sa naučil, nie test.
-2. **Sprievodca je robot**, rodovo neutrálny; hráč je mladý astronaut.
+   **Body a hodnosti za vlastný postup** sú povolené ako hravá motivácia
+   (hráč vidí len svoj postup). **Žiadny spoločný rebríček** – deti sa medzi
+   sebou neporovnávajú.
+2. **Sprievodca je robot Astro**, rodovo neutrálny; hráč je mladý astronaut.
 3. Pri planétach porovnávame **„čo si ľudia mysleli pred sondami“ vs. „čo zistili sondy“**
    (ktoré sondy, kedy, čo objavili).
 4. Po splnení vybraných úloh sa odomkne krátka informácia o **slovenskej osobnosti**
    spojenej s vesmírom. Mená a zásluhy **vždy overiť** – nevymýšľať.
    Potvrdený je zatiaľ Ivan Bella; ostatné mená z poznámok z hodiny sú neoverené.
-5. Odmeny sú odznaky, denník objavov a odomykaný obsah – nie hodnotenie žiaka.
+5. Odmeny sú odznaky, body a hodnosti za vlastný postup, denník objavov
+   a odomykaný obsah – nie hodnotenie žiaka.
 6. Vzdelávací obsah vychádza zo štandardu ŠPÚ *Astronómia – voliteľný predmet,
    nižšie stredné vzdelávanie* (kap. Slnečná sústava, s. 7–8). Štandard je pre celý
    2. stupeň, preto obsah **zjednodušujeme pre 5. ročník**.
 
-### Otvorené otázky
-
-- **Meno robota:** v pôvodných dokumentoch je *Astro*, v hre a kóde *Astrom*
-  („Som Astrom“). Kým tím nerozhodne, nemeň ho v hre a v nových textoch použi to,
-  čo je v `game/data/texts.json`.
+Meno robota je rozhodnuté: **Astro** (do verzie 0.2 sa v hre volal Astrom).
 
 ## Štruktúra repozitára
 
 ```
-game/            Godot projekt (Godot 4.5, renderer GL Compatibility kvôli WebGL)
+game/            Godot projekt (Godot 4.3+, overené v 4.5, renderer GL Compatibility kvôli WebGL)
   main.tscn        hlavná scéna
-  scripts/         GDScript (popis súborov v game/README.md)
-  data/            texts.json (texty UI), bodies.json (Slnko a planéty)
-  visuals/         3D modely rakety a robota
-  assets/          fonty (Inter), neskôr obrázky a zvuky
+  project.godot    nastavenia projektu
+  scripts/         GDScript (prehľad nižšie a v game/README.md)
+  data/            obsah hry v JSON (prehľad nižšie)
+  visuals/         3D modely (raketa, astronaut, robot Astro, sondy)
+  assets/          art/ (textúry planét a povrchov, odznaky, karty…), sfx/, fonts/ (Inter)
+  tools/           Python nástroje: check_content.py, check_art.py, make_*.py
+  README.md        ovládanie, priebeh hry, súlad so ŠPÚ, MoSCoW, kde sa čo upravuje
+  TIM.md           role, kto vlastní ktoré priečinky, pravidlá commitov
+  GRAFIKA.md       zadanie a postup pre grafika
   CHANGELOG.md     zmeny po verziách
 content/         podklady k obsahu (planéty, sondy, osobnosti, kvízy)
 docs/
-  game_design/     návrh obrazoviek a wireframy
-  vyvoj/           denník vývoja + snímky obrazovky
-  odovzdanie/      GDD/ADD/TDD, šablóny, prezentácia, trailer, splash
+  game_design/     návrh obrazoviek (navrh-obrazoviek.md) a wireframes/
+  vyvoj/           denník vývoja + snímky obrazovky (obrazky/)
+  odovzdanie/      GDD/ADD/TDD, šablóny (sablony/), prezentácia, trailer, splash
   requirements/ moodboard/ storyboard/
 prototypes/ tools/
 Assets/          starý priečinok, zatiaľ nepresúvať
 .claude/skills/  tímové skills pre Claude (pozri .claude/skills/README.md)
+.github/         šablóna Pull Requestu
 ```
+
+Staršie verzie obsahu, ktoré sa neprenášali do aktuálnej hry, sú uložené
+v **tagoch `archiv/*`** (napr. `archiv/mars-obsah` – obsah Venuše, Merkúra
+a Marsa na verzii 0.2). Pozrieť: `git show archiv/mars-obsah:content/planets/mars.md`.
+
+### Skripty (`game/scripts/`)
+
+| Súbor | Úloha |
+|---|---|
+| `game.gd` | autoload `Game`: dáta, postup, ukladanie, body a hodnosti, odznaky, zvuk |
+| `main.gd` | stavy hry a prechody, mapa, panel planéty, okná |
+| `solar_system.gd` | 3D mapa, kamera, riadenie rakety |
+| `surface.gd` | chôdza po guľovom povrchu, majáky s objavmi, vzorky |
+| `models.gd`, `art.gd` | most medzi logikou a grafikou (model / obrázok podľa mena) |
+| `experiment.gd` + `venus_phases.gd`, `orbits.gd`, `planet_motion.gd`, `romer.gd` | 2D pokusy podľa ŠPÚ (spoločný základ `experiment.gd`) |
+| `daynight.gd`, `phases.gd`, `sky.gd` | pokusy deň a noc, fázy Mesiaca, súhvezdia |
+| `quiz.gd`, `card.gd`, `journal.gd`, `compare.gd`, `credits.gd`, `title.gd`, `settings.gd`, `finale.gd` | okná (kvíz, karta, denník, porovnanie, autori, úvod, nastavenia, záverečná misia) |
+| `scorebar.gd`, `radar.gd` | ukazovateľ bodov a hodnosti, radar na povrchu |
+| `fx.gd` | efekty: atmosféra, oblaky, prstence, hviezdne pozadie |
+| `ui.gd`, `astro.gd`, `speech.gd`, `badge_icon.gd` | vzhľad rozhrania, robot Astro, bubliny reči, ikony odznakov |
+
+### Dáta (`game/data/`)
+
+`bodies.json` (Slnko a planéty: dráha, vzhľad, objavy, sonda, kvíz, pokusy,
+povrch – formát v skille **obsah-hry**), `texts.json` (texty UI),
+`slovakia.json` (Slovenský kútik), `badges.json` (odznaky),
+`constellations.json` (súhvezdia), `rockets.json` (mená rakiet),
+`credits.json` (obrazovka Autori).
+
+### Role a priečinky (podľa `game/TIM.md`)
+
+| Rola | Vlastní |
+|---|---|
+| **Programátor** | `scripts/`, `main.tscn`, `project.godot`, `tools/` |
+| **Grafik** | `visuals/`, `assets/art/`, vzhľadové časti `data/bodies.json`, farby v `scripts/ui.gd` – postup v `game/GRAFIKA.md` |
+| **Obsah** (ktokoľvek) | `data/*.json` – texty, otázky, overenie faktov |
+
+Jeden commit = jedna vec jednej roly; nemiešaj v jednom commite `scripts/` a `visuals/`.
 
 ## Ako je hra napísaná (dodržiavaj)
 
-- Godot **4.5**, GDScript s typmi (`var x: int`, `-> void`), odsadenie **tabulátorom**.
+- Godot **4.3 alebo novší** (overené v 4.5), renderer **GL Compatibility**,
+  GDScript s typmi (`var x: int`, `-> void`), odsadenie **tabulátorom**.
 - **UI sa skladá v kóde**, nie v editore scén: pomocné funkcie sú v `scripts/ui.gd`
   (farby, tlačidlá, panely). Nové obrazovky rob rovnako.
 - **Texty nikdy natvrdo v kóde.** Patria do `game/data/texts.json` a v kóde sa
   čítajú cez `Game.t("kluc", {"name": ...})`.
 - **Údaje o telesách** patria do `game/data/bodies.json` (veľkosť, dráha, farba,
-  popis, poznámka robota). Nový obsah (objavy, sondy, kvízy) daj tiež do JSON
-  v `game/data/`, nie do skriptov.
+  objavy, sonda, kvíz, povrch, slová robota Astro). Nový obsah daj tiež do JSON
+  v `game/data/`, nie do skriptov. Po úprave dát spusti
+  `python3 tools/check_content.py` (z priečinka `game/`).
 - Autoload `Game` (`scripts/game.gd`) drží spoločné dáta – postup hráča
   a denník sem patria tiež.
 - Každý skript začína hlavičkovým komentárom: čo robí a v ktorej verzii.
@@ -87,18 +133,26 @@ Assets/          starý priečinok, zatiaľ nepresúvať
 - Krátke vety, najviac 3–4 vety na jednu kartu objavu.
 - Vecne správne – čísla, dátumy a názvy sond over. Ak si nie si istý, označ to
   `TODO overiť` a povedz to, nevymýšľaj.
-- Priateľský tón, oslovenie „ty“. Žiadne „zlé / nesprávne, máš 0 bodov“ –
-  namiesto toho vysvetlenie a povzbudenie.
+- Priateľský tón, oslovenie „ty“. Žiadne „zlé / nesprávne“, žiadne strhávanie
+  bodov ani porovnávanie s ostatnými – namiesto toho vysvetlenie a povzbudenie.
+  Body a hodnosti spomínaj ako odmenu za vlastný postup („Máš nový odznak!“),
+  nikdy ako známku.
 
 ## Git a úlohy
 
 - Hlavná vetva `main` musí byť **vždy hrateľná**. Priamo do nej necommituj –
   nová práca ide na vetvu `feature/kratky-popis` a do `main` cez Pull Request
   (postup nižšie v časti „Testovanie a merge“).
-- Formát commitov (podľa doterajšej histórie):
-  - `[Hra] Verzia 0.3 – objavy a denník (refs #12 #34)` – zmeny v hre
-  - `[DOC] Návrh obrazoviek – úprava (#53)` – dokumentácia
-  - `[Obsah] …`, `[Grafika] …`, `[Nástroje] …` podľa potreby
+- Správa commitu začína **značkou roly** (podľa `game/TIM.md`):
+  - `[KOD] Raketa spomalí pri planéte (refs #78)` – skripty, scény, nástroje
+  - `[GFX] Nový model rakety s oknami` – modely, textúry, ilustrácie
+  - `[DATA] Opravená otázka o Venuši (refs #55)` – obsah v `game/data/*.json`
+  - `[DOC] Denník vývoja – verzia 0.3` – dokumentácia, CLAUDE.md, skills
+  - uzavretie verzie hry: `[KOD] Verzia X.Y – krátky popis (refs #a #b)`
+  - staršie značky `[Hra]`, `[Obsah]`, `[Grafika]`, `[Nástroje]` už nepoužívaj.
+- Rovnaká značka patrí aj do názvu Pull Requestu.
+- Každý commituje **pod vlastným menom** (`git config user.name` / `user.email`).
+  Ak identita nie je nastavená, Claude ju sám nenastavuje – opýta sa.
 - Číslo úlohy z GitHub Projectu pridaj do commitu (`refs #číslo`, pri dokončení `closes #číslo`).
 - V gite sú súbory s koncami riadkov LF (Windows si ich lokálne prevádza na CRLF) – nepreformátuj celé súbory.
 - Necommituj `.godot/`, exporty (`export/`, `build/`) ani súbory s heslami a tokenmi.
@@ -112,10 +166,13 @@ Assets/          starý priečinok, zatiaľ nepresúvať
 - Každá karta je Issue v repozitári s názvom `[KÓD] Názov úlohy`, napr.
   `[D01] Vytvoriť vesmírny denník objavov`. Kódy oblastí: A analýza, G game design,
   U grafika a UI, P planéty, S sondy a história, H slovenské osobnosti,
-  Q herné úlohy, D denník a odmeny, T technický vývoj, V testovanie.
+  Q herné úlohy, D denník a odmeny, T technický vývoj, V testovanie,
+  R vylepšenia hry, O odovzdanie.
   Nové Issue dostane ďalšie voľné číslo v oblasti.
 - Nové Issues pridáva do boardu **automaticky workflow** (do Backlogu).
-  `gh project item-add` nevolaj – skončí chybou „Content already exists“.
+  Pre nové Issue `gh project item-add` nevolaj – skončí chybou
+  „Content already exists“. Ak však **staršie Issue na boarde chýba**
+  (napr. vzniklo pred zapnutím workflow), pridaj ho cez `item-add` – po súhlase.
 - **Pred vytváraním alebo úpravou Issues vždy najprv zisti aktuálny stav**
   (`gh issue list --state all`) – v minulosti vznikali duplicity.
 - Vytvorenie Issue, presun karty alebo zatvorenie úlohy najprv ukáž
@@ -138,7 +195,8 @@ Kód sa do `main` dostane až po tom, čo ho **iný člen tímu (tester)** spust
    Kartu presunie do **Testing**.
 2. **Tester** si v GitHub Desktop prepne na vetvu PR, spustí hru v Godote (F5)
    a prejde zoznam. Skontroluje aj texty (slovenčina, primeranosť veku, žiadne
-   známky ani body) a že sa nič staré nepokazilo.
+   známky, záverečný test ani rebríček, chyba v kvíze neberie body) a že sa
+   nič staré nepokazilo.
 3. **Funguje:** tester dá v PR **Approve** a urobí **Merge** (Squash alebo
    Merge commit). Issues s `closes #` sa zatvoria samé, karta ide do **Done**.
    Vetvu po merge zmaže.
