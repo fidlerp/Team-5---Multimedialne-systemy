@@ -72,6 +72,22 @@ mení grafik alebo programátor, nie obsah):
 Odpovede v kvíze sa v hre premiešajú samy. Pri plynných obroch je `surface`
 mesiac (Európa, Titan, Titania, Triton), pri Zemi Mesiac.
 
+### Prelet cez prstence (kľúč `ring_flight`)
+
+Teleso s prstencami môže mať v `bodies.json` voliteľný kľúč `"ring_flight": true`
+(Saturn). Na obežnej dráhe sa potom objaví úloha **Preletieť prstencami** –
+raketa preletí pomedzi kúsky ľadu a po prelete sa to zaráta ako jeden pokus.
+
+- Teleso musí mať aj `"rings"` (vzhľad prstencov – mení grafik).
+- Do `texts.json` patria dva texty, ktoré Astro povie na konci:
+  `ring_end_1_<id>` a `ring_end_2_<id>` (napr. `ring_end_1_saturn`).
+  Spoločné texty preletu (`ring_row`, `ring_approach`, `ring_thin`,
+  `ring_inside`, `ring_after`) sú pre všetky telesá rovnaké.
+- Ak v hre niečo zjednodušujeme (skutočné kúsky ľadu sú od seba ďalej),
+  Astro to povie – napr. „v hre si to môžeme dovoliť“.
+
+`python3 tools/check_content.py` overí, že teleso má `rings` aj oba texty.
+
 ## Kontrola po úprave
 
 Z priečinka `game/` spusti:

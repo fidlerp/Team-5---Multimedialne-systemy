@@ -121,6 +121,12 @@ Jeden commit = jedna vec jednej roly; nemiešaj v jednom commite `scripts/` a `v
   nepoužívaj nič, čo vo webe nefunguje (C#, vlákna, prístup k súborom mimo `user://`).
 - Väčšie zmeny over spustením v Godote. Ak Godot nie je dostupný, povedz to
   a napíš, čo treba ručne skontrolovať.
+- **Testy v Godote vždy s voľbou `--test-save`** (za `--`, napr.
+  `godot --headless --path game -s test.gd -- --test-save`). Postup sa potom
+  ukladá do `user://test_save.json`. **Skutočné uloženie hráča**
+  (`user://maly_astronom_save.json`) sa pri testoch nikdy nemení ani neobnovuje
+  zo zálohy. Testovací skript má najprv overiť `Game.save_path` a bez
+  testovacieho uloženia nič nezapisovať.
 
 ## Texty pre deti
 
