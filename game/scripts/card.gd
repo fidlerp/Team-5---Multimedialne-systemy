@@ -24,17 +24,19 @@ func setup(d: Dictionary) -> Control:
 func _ready() -> void:
 	var accent: Color = data.get("accent", UI.YELLOW)
 	var body = UI.build_modal(self, 660.0, accent)
-	if bool(data.get("flag", false)):
-		body.add_child(UI.tricolor())
+	var tex: Texture2D = null
 	if data.has("image"):
-		var tex: Texture2D = Art.texture(str(data["image"]))
-		if tex != null:
-			var pic = TextureRect.new()
-			pic.texture = tex
-			pic.custom_minimum_size = Vector2(0, 220)
-			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			body.add_child(pic)
+		tex = Art.texture(str(data["image"]))
+	# vlajka nad kartou len vtedy, keď karta nemá ilustráciu (tá má vlajku v sebe)
+	if bool(data.get("flag", false)) and tex == null:
+		body.add_child(UI.tricolor())
+	if tex != null:
+		var pic = TextureRect.new()
+		pic.texture = tex
+		pic.custom_minimum_size = Vector2(0, 220)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		body.add_child(pic)
 	if data.has("kicker"):
 		body.add_child(UI.label(str(data["kicker"]).to_upper(), 14, accent, true))
 	body.add_child(UI.wrap(str(data.get("title", "")), 30, UI.TEXT, true))
