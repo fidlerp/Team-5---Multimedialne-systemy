@@ -426,7 +426,8 @@
         "radius": 0.16,
         "dist": 1.5,
         "period": 9,
-        "color": "c9c9c9"
+        "color": "c9c9c9",
+        "texture": "moon"
       }
     ],
     "pin": {

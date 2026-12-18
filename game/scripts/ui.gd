@@ -149,17 +149,89 @@ static func clear(node: Node) -> void:
 		c.queue_free()
 
 
-# Slovenská trikolóra ako tenký pásik (na karty Slovenského kútika).
+# Slovenská vlajka (na karty Slovenského kútika): trikolóra + zjednodušený
+# štátny znak (červený štít, biely dvojkríž, modré trojvršie). Bez znaku by
+# trikolóra vyzerala ako ruská vlajka. h = výška jedného pruhu.
 static func tricolor(h: float = 6.0) -> Control:
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 0)
-	for col in [SK_WHITE, SK_BLUE, SK_RED]:
-		var r = ColorRect.new()
-		r.color = col
-		r.custom_minimum_size = Vector2(90, h)
-		v.add_child(r)
-	v.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	return v
+	var flag = Control.new()
+	flag.custom_minimum_size = Vector2(h * 9.0, h * 6.0)
+	flag.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	flag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flag.draw.connect(func(): _draw_sk_flag(flag))
+	return flag
+
+
+static func _draw_sk_flag(c: Control) -> void:
+	var w: float = c.size.x
+	var h: float = c.size.y
+	var cols: Array = [SK_WHITE, SK_BLUE, SK_RED]
+	for k in 3:
+		c.draw_rect(Rect2(0, h * k / 3.0, w, h / 3.0), cols[k])
+	# štít: výška 62 % vlajky, stred v tretine šírky
+	var sh: float = h * 0.62
+	var sw: float = sh * 0.82
+	var x0: float = w * 0.3 - sw / 2.0
+	var y0: float = h / 2.0 - sh / 2.0
+	c.draw_colored_polygon(_shield_pts(x0, y0, sw, sh), SK_WHITE)
+	var b: float = maxf(1.0, sh * 0.06)
+	var ix: float = x0 + b
+	var iy: float = y0 + b
+	var iw: float = sw - 2.0 * b
+	var ih: float = sh - 2.0 * b
+	c.draw_colored_polygon(_shield_pts(ix, iy, iw, ih), SK_RED)
+	var hills: PackedVector2Array = _hills_pts(ix, iy, iw, ih)
+	if hills.size() >= 3:
+		c.draw_colored_polygon(hills, SK_BLUE)
+	# dvojkríž
+	var cx: float = ix + iw / 2.0
+	var bw: float = ih * 0.085
+	c.draw_rect(Rect2(cx - bw / 2.0, iy + ih * 0.1, bw, ih * 0.6), SK_WHITE)
+	c.draw_rect(Rect2(cx - iw * 0.22, iy + ih * 0.22 - bw / 2.0, iw * 0.44, bw), SK_WHITE)
+	c.draw_rect(Rect2(cx - iw * 0.32, iy + ih * 0.42 - bw / 2.0, iw * 0.64, bw), SK_WHITE)
+
+
+# Spodný okraj štítu v bode x (rovné boky do 55 %, potom oblúk ku špičke).
+static func _shield_bottom(x: float, x0: float, y0: float, w: float, h: float) -> float:
+	var t: float = clampf((x - (x0 + w / 2.0)) / (w / 2.0), -1.0, 1.0)
+	return y0 + h * 0.55 + h * 0.45 * sqrt(1.0 - t * t)
+
+
+static func _shield_pts(x0: float, y0: float, w: float, h: float) -> PackedVector2Array:
+	var pts = PackedVector2Array([Vector2(x0, y0), Vector2(x0 + w, y0)])
+	for i in range(21):
+		var x: float = x0 + w - w * float(i) / 20.0
+		pts.append(Vector2(x, _shield_bottom(x, x0, y0, w, h)))
+	return pts
+
+
+# Trojvršie: horná hrana z troch oblúkov, dolná hrana = okraj štítu.
+static func _hills_pts(x0: float, y0: float, w: float, h: float) -> PackedVector2Array:
+	var circles: Array = [[0.5, 0.72, 0.24], [0.23, 0.8, 0.22], [0.77, 0.8, 0.22]]
+	var top = PackedVector2Array()
+	var bottom = PackedVector2Array()
+	for i in range(25):
+		var x: float = x0 + w * float(i) / 24.0
+		var yb: float = _shield_bottom(x, x0, y0, w, h)
+		var y: float = yb
+		for cc in circles:
+			var ccx: float = x0 + w * float(cc[0])
+			var ccy: float = y0 + h * float(cc[1])
+			var r: float = w * float(cc[2])
+			var dx: float = x - ccx
+			if absf(dx) < r:
+				y = minf(y, ccy - sqrt(r * r - dx * dx))
+		if y < yb - 0.5:
+			top.append(Vector2(x, y))
+			bottom.append(Vector2(x, yb))
+	var pts = PackedVector2Array()
+	if top.size() < 2:
+		return pts
+	for p in top:
+		pts.append(p)
+	for i in range(bottom.size() - 1, -1, -1):
+		pts.append(bottom[i])
+	return pts
 
 
 # Postaví okno v strede obrazovky so stmaveným pozadím priamo do "root".

@@ -216,6 +216,14 @@ func _build_body(b: Dictionary) -> void:
 		var mmat = StandardMaterial3D.new()
 		mmat.albedo_color = Color(str(ms.get("color", "bbbbbb")))
 		mmat.roughness = 1.0
+		# vlastná textúra mesiaca: "texture": "moon" -> assets/art/planets/moon.png
+		if ms.has("texture"):
+			var mtex: Texture2D = Art.texture("planets/" + str(ms["texture"]))
+			if mtex != null:
+				mmat.albedo_texture = mtex
+				mmat.albedo_color = Color(1, 1, 1)
+				mm.radial_segments = 48
+				mm.rings = 24
 		mi.material_override = mmat
 		pivot.add_child(mi)
 		moons.append({"node": mi, "dist": float(ms.get("dist", 2.0)), "period": float(ms.get("period", 8.0)), "phase": float(i) * 1.7})
