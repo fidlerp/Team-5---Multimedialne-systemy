@@ -4,6 +4,8 @@ extends Control
 # Pohyb planét, Rømer). Okno má hore úlohu, v strede obrázok, pod ním
 # posúvače a riadok so stavom. Hráč plní úlohy postupne; keď je úloha
 # splnená, odomkne sa tlačidlo Ďalej.
+# Verzia 0.4: text úlohy má stálu výšku a posúva sa, aby okno nebolo
+# vyššie ako obrazovka (tlačidlá vždy viditeľné, aj pri malom okne).
 #
 # Konkrétny pokus (napr. venus_phases.gd) len vyplní:
 #   exp_id, kicker_key, done_key  – kľúče textov v data/texts.json
@@ -16,6 +18,7 @@ signal closed
 
 const UI = preload("res://scripts/ui.gd")
 const VIEW_SIZE = Vector2(860, 320)
+const TASK_LINES = 2                # výška textu úlohy v riadkoch, dlhší text sa posúva
 const SUN = Color(1.0, 0.8, 0.25)
 const LIT = Color(0.95, 0.94, 0.86)
 const DARK = Color(0.15, 0.17, 0.25)
@@ -31,6 +34,7 @@ var val: Array = []                 # aktuálne hodnoty posúvačov
 
 var _view: Control
 var _task: Label
+var _task_scroll: ScrollContainer
 var _status: Label
 var _next: Button
 var _step: int = 0
@@ -55,8 +59,14 @@ func _ready() -> void:
 	_font = UI.bold if UI.bold != null else ThemeDB.fallback_font
 	var body = UI.build_modal(self, 920.0, UI.CYAN)
 	body.add_child(UI.label(Game.t(kicker_key), 14, UI.CYAN, true))
+	# text úlohy má stálu výšku a dlhší text (napr. záver pokusu) sa posúva,
+	# aby sa okno nezväčšilo a tlačidlá ostali na obrazovke aj pri malom okne
+	_task_scroll = ScrollContainer.new()
+	_task_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(_task_scroll)
 	_task = UI.wrap("", 21, UI.TEXT, true)
-	body.add_child(_task)
+	_task_scroll.add_child(_task)
+	_task_scroll.custom_minimum_size = Vector2(0, TASK_LINES * _task.get_line_height() + 2)
 
 	_view = Control.new()
 	_view.custom_minimum_size = VIEW_SIZE
@@ -105,6 +115,7 @@ func _on_slide(value: float, i: int) -> void:
 
 func _update() -> void:
 	_status.text = status_text()
+	var old_text: String = _task.text
 	if _step < tasks.size():
 		_task.text = Game.t(str(tasks[_step]["key"]))
 		var ok: Callable = tasks[_step]["ok"]
@@ -114,6 +125,8 @@ func _update() -> void:
 		_task.text = Game.t(done_key)
 		_next.disabled = false
 		_next.text = Game.t("done")
+	if _task.text != old_text:
+		_task_scroll.scroll_vertical = 0      # nový text sa číta od začiatku
 	_view.queue_redraw()
 
 
