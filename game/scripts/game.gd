@@ -9,6 +9,7 @@ extends Node
 #   probe:<teleso>          nájdená sonda
 #   quiz:<teleso>           dokončený kvíz
 #   exp:<pokus>             dokončený pokus (daynight, phases, venusphases, orbits, motion, romer)
+#   ring:<teleso>           prelet cez prstence (verzia 0.4, teleso s "ring_flight")
 #   con:<súhvezdie>         pospájané súhvezdie
 #   sk:<karta>              karta Slovenského kútika
 #   badge:<odznak>          získaný odznak
@@ -31,7 +32,7 @@ const Art = preload("res://scripts/art.gd")
 const SAVE_PATH = "user://maly_astronom_save.json"
 const TEST_SAVE_PATH = "user://test_save.json"   # pri voľbe --test-save
 # Body za splnené veci podľa začiatku kľúča (fact:mars:0 -> "fact").
-const POINTS = {"fact": 50, "probe": 80, "exp": 100, "quiz": 150, "con": 60, "sample": 20, "walk": 100, "final": 300}
+const POINTS = {"fact": 50, "probe": 80, "exp": 100, "ring": 100, "quiz": 150, "con": 60, "sample": 20, "walk": 100, "final": 300}
 const SAMPLES_PER_BODY = 6          # vzorky hornín na každom povrchu
 # Hodnosti: pri akom podiele z najvyššieho možného počtu bodov sa získajú.
 # Mená sú v data/texts.json (rank_0 až rank_5).
@@ -195,10 +196,20 @@ func body_keys(id: String) -> Array:
 	var missions: Array = b.get("missions", [])
 	for m in missions:
 		keys.append("exp:" + str(m))
+	if has_ring_flight(id):
+		keys.append("ring:" + id)
 	var quiz: Array = b.get("quiz", [])
 	if not quiz.is_empty():
 		keys.append("quiz:" + id)
 	return keys
+
+
+# Dá sa pri telese preletieť prstencami? (verzia 0.4: "ring_flight": true a "rings")
+func has_ring_flight(id: String) -> bool:
+	if not body_by_id.has(id):
+		return false
+	var b: Dictionary = body_by_id[id]
+	return bool(b.get("ring_flight", false)) and not (b.get("rings", []) as Array).is_empty()
 
 
 func body_done_count(id: String) -> int:

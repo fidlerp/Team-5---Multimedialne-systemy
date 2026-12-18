@@ -25,7 +25,7 @@ Každý si môže pridať skill pre svoju časť práce (grafika, zvuk, export, 
    a `description` – jedna-dve vety **kedy** sa má použiť. Podľa toho ho Claude vyberá.
 3. Pod hlavičku napíš postup tak, ako by si ho vysvetlil novému členovi tímu:
    kde sú súbory, aké pravidlá platia, čo skontrolovať na konci.
-4. Commit: `[Nástroje] Skill grafika-sprity`, Pull Request do `main`.
+4. Commit: `[DOC] Skill grafika-sprity`, Pull Request do `main`.
 
 Tipy:
 - Jeden skill = jedna činnosť. Radšej dva krátke ako jeden dlhý.

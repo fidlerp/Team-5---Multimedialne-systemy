@@ -18,6 +18,7 @@ extends Node3D
 #               štart z povrchu je animovaný od verzie 0.4)
 #   surface     chôdza po povrchu (scripts/surface.gd)
 #   experiment  beží pokus Deň a noc
+#   rings       prelet cez prstence (scripts/ring_flight.gd, verzia 0.4)
 #
 # Odletieť sa dá kedykoľvek – všetko, čo hráč stihol, je uložené (Game.mark).
 # ---------------------------------------------------------------------------
@@ -44,9 +45,11 @@ const Credits = preload("res://scripts/credits.gd")
 const BadgeIcon = preload("res://scripts/badge_icon.gd")
 const Scorebar = preload("res://scripts/scorebar.gd")
 const Radar = preload("res://scripts/radar.gd")
+const RingFlight = preload("res://scripts/ring_flight.gd")
 
 var solar
 var surface                        # povrch planéty (existuje len počas prechádzky)
+var ring_flight                    # prelet cez prstence (existuje len počas preletu)
 var speech
 var state: String = "title"
 var current: String = ""
@@ -551,6 +554,8 @@ func _build_body_ui() -> void:
 	for m in missions:
 		var mid: String = str(m)
 		vb.add_child(_task_row(Game.t("mission_" + mid), Game.has("exp:" + mid), true, _open_mission.bind(mid)))
+	if Game.has_ring_flight(current):
+		vb.add_child(_task_row(Game.t("ring_row"), Game.has("ring:" + current), true, _start_ring_flight))
 	var quiz: Array = b.get("quiz", [])
 	if not quiz.is_empty():
 		var ready_for_quiz: bool = Game.facts_done(current)
@@ -669,6 +674,68 @@ func _end_daynight() -> void:
 	state = "body"
 	_build_body_ui()
 	speech.hint(Game.t("after_experiment"))
+
+
+# --- prelet cez prstence (verzia 0.4, úloha R06) --------------------------------
+# Scéna je v scripts/ring_flight.gd. Uloží sa až na konci (ring:<teleso>);
+# tlačidlom v rohu sa dá prelet kedykoľvek ukončiť bez uloženia.
+
+func _start_ring_flight() -> void:
+	if state != "body" or _modal_open or not Game.has_ring_flight(current):
+		return
+	state = "rings"
+	_clear_body_ui()
+	speech.clear()
+	Game.sfx("launch")
+	_fade_to(1.0, _ring_begin)
+
+
+func _ring_begin() -> void:
+	ring_flight = RingFlight.new()
+	ring_flight.setup(Game.body_by_id[current], solar)
+	add_child(ring_flight)
+	ring_flight.step_reached.connect(_on_ring_step)
+	ring_flight.finished.connect(_on_ring_finished)
+	_corner_button(Game.t("ring_quit"), _end_ring_flight)
+	_fade_to(0.0, _fade_done)
+
+
+func _on_ring_step(kind: String) -> void:
+	if state != "rings":
+		return
+	if kind == "approach":
+		speech.hint(Game.t("ring_approach", {"name": str(Game.body_by_id[current]["name"])}))
+	elif kind == "thin":
+		speech.hint(Game.t("ring_thin"))
+	elif kind == "inside":
+		speech.hint(Game.t("ring_inside"))
+
+
+func _on_ring_finished() -> void:
+	if state != "rings":
+		return
+	Game.mark("ring:" + current)
+	speech.say([Game.t("ring_end_1_" + current), Game.t("ring_end_2_" + current)], _end_ring_flight)
+
+
+func _end_ring_flight() -> void:
+	if state != "rings":
+		return
+	state = "landing"
+	_clear_body_ui()
+	speech.clear()
+	_fade_to(1.0, _ring_cleanup)
+
+
+func _ring_cleanup() -> void:
+	if ring_flight != null:
+		ring_flight.queue_free()
+		ring_flight = null
+	solar.cam.make_current()
+	state = "body"
+	_build_body_ui()
+	speech.hint(Game.t("ring_after"))
+	_fade_to(0.0, _fade_done)
 
 
 # --- pristátie a povrch --------------------------------------------------------
