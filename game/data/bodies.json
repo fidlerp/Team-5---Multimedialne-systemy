@@ -1257,16 +1257,20 @@
       },
       {
         "title": "Najsilnejší vietor",
-        "text": "Na Neptúne fúkajú najsilnejšie vetry v Slnečnej sústave – až 2 000 km za hodinu. To je rýchlejšie ako stíhačka."
+        "text": "Na Neptúne fúkajú najsilnejšie vetry v Slnečnej sústave – až 2 000 km za hodinu. To je rýchlejšie ako zvuk."
       },
       {
         "title": "Prečo je modrý",
         "text": "V atmosfére Neptúna je plyn metán. Ten pohlcuje červené svetlo a modré odráža, preto je Neptún krásne modrý."
+      },
+      {
+        "title": "Objavený na papieri",
+        "text": "Astronómovia si všimli, že Urán sa pohybuje trochu inak, než by mal. Francúzsky astronóm Urbain Le Verrier vypočítal, že ho priťahuje neznáma planéta, a určil, kde ju hľadať. V roku 1846 ju tam Johann Galle naozaj našiel ďalekohľadom. Neptún je prvá planéta, ktorú ľudia najprv objavili výpočtom."
       }
     ],
     "probe": {
       "name": "Voyager 2",
-      "text": "Jediná sonda, ktorá navštívila Urán aj Neptún. Okolo Neptúna preletela v roku 1989. Odštartovala už v roku 1977, stále letí a dnes je ďaleko za hranicou Slnečnej sústavy."
+      "text": "Jediná sonda, ktorá navštívila Urán aj Neptún. Okolo Neptúna preletela v roku 1989. Odštartovala už v roku 1977, stále letí a dnes je ďaleko za poslednou planétou."
     },
     "quiz": [
       {
@@ -1290,6 +1294,17 @@
         "correct": 0,
         "hint": "Čím je planéta ďalej od Slnka, tým dlhšiu má cestu.",
         "explain": "Neptún má veľmi dlhú obežnú dráhu – jeden obeh mu trvá 165 rokov."
+      },
+      {
+        "q": "Prečo je Neptún modrý?",
+        "options": [
+          "Je pokrytý veľkým oceánom",
+          "V jeho atmosfére je plyn metán",
+          "Odráža modrú farbu Zeme"
+        ],
+        "correct": 1,
+        "hint": "Spomeň si na objav o farbe Neptúna.",
+        "explain": "Metán v atmosfére Neptúna pohlcuje červené svetlo a modré odráža, preto Neptún vyzerá modrý."
       }
     ],
     "missions": [],
