@@ -653,11 +653,11 @@ FACT_ICON = {
     "mercury": ["rotate", "thermometer", "crater", "telescope"],
     "venus": ["flame", "rotate_back", "sunrise", "clock"],
     "earth": ["drop", "calendar", "tilt", "meteor"],
-    "mars": ["rock", "volcano", "moons", "asteroids"],
+    "mars": ["rock", "volcano", "moons", "asteroids", "wind", "storm", "drop"],
     "jupiter": ["sizes", "storm", "moons", "stopwatch"],
-    "saturn": ["rings", "thin", "wave"],
-    "uranus": ["tilt", "rings", "telescope"],
-    "neptune": ["ellipse", "wind", "lightbeam"],
+    "saturn": ["rings", "thin", "wave", "drop"],
+    "uranus": ["tilt", "rings", "telescope", "satellite"],
+    "neptune": ["ellipse", "wind", "lightbeam", "observatory"],
 }
 PROBE_ICON = {"earth": "cube", "uranus": "telescope"}
 
