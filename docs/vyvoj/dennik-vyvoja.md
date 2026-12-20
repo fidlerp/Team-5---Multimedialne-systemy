@@ -9,6 +9,7 @@ podľa šablóny na konci dokumentu.
 
 | Verzia | Dátum | Čo pribudlo | Úlohy |
 |---|---|---|---|
+| – | 20. 12. 2026 | vzdelávacie ciele misií; 4. objav a 3. otázka pri Neptúne a Uráne | #47, #60, #61 |
 | 0.3 | 13. 12. 2026 | prvý hrateľný prototyp: 8 planét s objavmi a kvízmi, povrch, pokusy, denník, odznaky, Slovenský kútik | #50, #51, #68–#71, #73–#76, #78, #80 |
 | – | 7.–10. 12. 2026 | obsah Venuše, Merkúra a Marsa na verzii 0.2 (do 0.3 sa neprenášal) | #54, #55, #57 |
 | – | 7. 12. 2026 | nastavenie práce s Claude (CLAUDE.md, skills, pravidlá PR) | – |
@@ -16,6 +17,45 @@ podľa šablóny na konci dokumentu.
 | 0.1 | 29. 11. 2026 | úvodná obrazovka, 3D mapa so Slnkom, raketa | #79, #52, #53 |
 | – | 29. 11. 2026 | návrh obrazoviek a navigácie (dokument) | #53 |
 | – | 15. 11. 2026 | štruktúra repozitára a README projektu | – |
+
+---
+
+## 20. 12. 2026 – vzdelávacie ciele misií, Neptún a Urán
+
+**Autor:** Peter Fidler
+
+**Úlohy:** #47 A04 Definovať vzdelávacie ciele jednotlivých misií,
+#61 P08 Neptún – atmosféra, vzdialenosť a výskum,
+#60 P07 Urán – os rotácie, prstence a výskum
+
+**Čo sme urobili**
+
+- Dokument [`docs/requirements/vzdelavacie-ciele-misii.md`](../requirements/vzdelavacie-ciele-misii.md):
+  vzdelávací cieľ pre každú misiu hry (13 misií), väzba na výkonový štandard ŠPÚ,
+  nepokryté body štandardu (samostatný projekt žiaka) a matica nadväznosti
+  cieľ → funkcia hry → herná úloha → úloha na boarde. Zlúčené v PR #113, #47 je hotová.
+- Neptún: nový 4. objav „Objavený na papieri“ (objav výpočtom – Le Verrier a Galle,
+  1846) a 3. kvízová otázka „Prečo je Neptún modrý?“. Opravené dve nepresnosti:
+  vietor sa už neporovnáva so stíhačkou, ale s rýchlosťou zvuku; Voyager 2 je
+  „ďaleko za poslednou planétou“, nie za hranicou Slnečnej sústavy. PR #114 – čaká na testera.
+- Urán: nový 4. objav „Navštívila ho jediná sonda“ (Voyager 2, 1986) a 3. kvízová
+  otázka o tejto sonde. Urán tak spĺňa kritérium „aspoň jedna sonda“ – v poli
+  sondy je Webbov ďalekohľad, ktorý sondou nie je. PR #115 – čaká na testera.
+- Pre grafika nové issue #116 [U06] Ilustrácie 4. objavov Neptúna a Uránu – ilustrácie kariet `fact_neptune_4`
+  a `fact_uranus_4`. Kým nebudú hotové, karty sa ukážu bez obrázka.
+
+**Overenie**
+
+- `tools/check_content.py` prešiel bez chýb.
+- Headless test v Godote s `--test-save`: obe planéty majú 4 objavy a 3 otázky,
+  4 majáky na povrchu (Triton, Titania), nový objav sa uloží do denníka.
+  Maximum bodov sa prerátalo samo, v kóde nebolo treba nič meniť.
+
+**Súbory:** `docs/requirements/vzdelavacie-ciele-misii.md`, `game/data/bodies.json`
+
+**Ďalší krok:** otestovať a zlúčiť PR Neptúna a Uránu (tester); potom v dokumente
+vzdelávacích cieľov zmeniť riadky o objavoch a kvíze na cieľ „4 objavy, aspoň 3
+otázky“. Doplniť obsah ďalších planét podľa #54–#58 a predstavy „kedysi × dnes“ (#63, #65).
 
 ---
 
@@ -189,7 +229,7 @@ Plán sa môže meniť podľa úloh v GitHub Projecte.
 
 | Verzia | Plánovaný obsah |
 |---|---|
-| 0.4 | obsah planét: 4 objavy a aspoň 3 otázky na planétu (#54–#61), predstavy „kedysi × dnes“ (#63 S02, #65 S04), viac sond a časová os (#62 S01, #64 S03), overenie Slovenského kútika (#66 H01, #67 H02), vzdelávacie ciele misií (#47 A04) |
+| 0.4 | obsah planét: 4 objavy a aspoň 3 otázky na planétu (#54–#61), predstavy „kedysi × dnes“ (#63 S02, #65 S04), viac sond a časová os (#62 S01, #64 S03), overenie Slovenského kútika (#66 H01, #67 H02), vzdelávacie ciele misií (#47 A04) – hotové |
 | 0.5 | vylepšenia hry: štart rakety z povrchu (#90 R01), slučka Marsu z povrchu Zeme (#92 R03), „mapa“ → „Slnečná sústava“ (#93 R04); ak zostane čas, mesiace na oblohe (#91 R02) a prachový vír na Marse (#94 R05) |
 | 0.6 | testovanie: herné mechaniky (#81 V01), odborná správnosť (#82 V02), deti 10–11 rokov (#83 V03) |
 | 1.0 | odovzdanie: export .exe a WebGL (#95 O01), GDD (#96 O02), ADD (#97 O03), TDD (#98 O04), trailer (#99 O05), splash screen (#100 O06), prezentácia (#101 O07) – **najneskôr 48 h pred termínom** |
