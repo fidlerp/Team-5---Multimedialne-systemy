@@ -9,7 +9,7 @@ podľa šablóny na konci dokumentu.
 
 | Verzia | Dátum | Čo pribudlo | Úlohy |
 |---|---|---|---|
-| – | 20. 12. 2026 | vzdelávacie ciele misií; 4. objav a 3. otázka pri Neptúne a Uráne | #47, #60, #61 |
+| – | 20. 12. 2026 | vzdelávacie ciele misií; 4. objav a 3. otázka pri Neptúne a Uráne | #47, #60, #61, #116 |
 | 0.3 | 13. 12. 2026 | prvý hrateľný prototyp: 8 planét s objavmi a kvízmi, povrch, pokusy, denník, odznaky, Slovenský kútik | #50, #51, #68–#71, #73–#76, #78, #80 |
 | – | 7.–10. 12. 2026 | obsah Venuše, Merkúra a Marsa na verzii 0.2 (do 0.3 sa neprenášal) | #54, #55, #57 |
 | – | 7. 12. 2026 | nastavenie práce s Claude (CLAUDE.md, skills, pravidlá PR) | – |
@@ -26,7 +26,8 @@ podľa šablóny na konci dokumentu.
 
 **Úlohy:** #47 A04 Definovať vzdelávacie ciele jednotlivých misií,
 #61 P08 Neptún – atmosféra, vzdialenosť a výskum,
-#60 P07 Urán – os rotácie, prstence a výskum
+#60 P07 Urán – os rotácie, prstence a výskum,
+#116 U06 Ilustrácie chýbajúcich objavov (Mars, Saturn, Neptún, Urán)
 
 **Čo sme urobili**
 
@@ -41,8 +42,9 @@ podľa šablóny na konci dokumentu.
 - Urán: nový 4. objav „Navštívila ho jediná sonda“ (Voyager 2, 1986) a 3. kvízová
   otázka o tejto sonde. Urán tak spĺňa kritérium „aspoň jedna sonda“ – v poli
   sondy je Webbov ďalekohľad, ktorý sondou nie je. PR #115 – čaká na testera.
-- Pre grafika nové issue #116 [U06] Ilustrácie 4. objavov Neptúna a Uránu – ilustrácie kariet `fact_neptune_4`
-  a `fact_uranus_4`. Kým nebudú hotové, karty sa ukážu bez obrázka.
+- Ilustrácie 6 chýbajúcich kariet objavov (issue #116, PR #118 – čaká na testera):
+  Mars 5–7 (od PR #103 mal Mars 7 objavov, ale len 4 karty), Saturn 4, Neptún 4
+  a Urán 4. Ikony objavov sú doplnené v `make_2d.py`; `check_art.py` hlási 97 z 99 miest.
 
 **Overenie**
 
@@ -51,7 +53,8 @@ podľa šablóny na konci dokumentu.
   4 majáky na povrchu (Triton, Titania), nový objav sa uloží do denníka.
   Maximum bodov sa prerátalo samo, v kóde nebolo treba nič meniť.
 
-**Súbory:** `docs/requirements/vzdelavacie-ciele-misii.md`, `game/data/bodies.json`
+**Súbory:** `docs/requirements/vzdelavacie-ciele-misii.md`, `game/data/bodies.json`,
+`game/tools/make_2d.py`, `game/assets/art/cards/`
 
 **Ďalší krok:** otestovať a zlúčiť PR Neptúna a Uránu (tester); potom v dokumente
 vzdelávacích cieľov zmeniť riadky o objavoch a kvíze na cieľ „4 objavy, aspoň 3
