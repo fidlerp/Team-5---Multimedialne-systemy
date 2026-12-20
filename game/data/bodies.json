@@ -1148,6 +1148,10 @@
       {
         "title": "Objavený ďalekohľadom",
         "text": "Urán je prvá planéta, ktorú ľudia objavili ďalekohľadom. V roku 1781 si ho všimol astronóm William Herschel."
+      },
+      {
+        "title": "Navštívila ho jediná sonda",
+        "text": "Okolo Uránu zatiaľ preletela len jediná sonda – Voyager 2, v roku 1986. Za pár dní objavila 10 nových mesiacov a 2 nové prstence. Odvtedy Urán skúmame už len ďalekohľadmi."
       }
     ],
     "probe": {
@@ -1176,6 +1180,17 @@
         "correct": 1,
         "hint": "Práve sa na ne pozeráš.",
         "explain": "Urán má 13 tmavých úzkych prstencov. Prstence majú aj Jupiter a Neptún, len ich zle vidno."
+      },
+      {
+        "q": "Ktorá sonda ako jediná preletela okolo Uránu?",
+        "options": [
+          "Voyager 2",
+          "Apollo 11",
+          "Cassini"
+        ],
+        "correct": 0,
+        "hint": "Tá istá sonda neskôr navštívila aj Neptún.",
+        "explain": "Voyager 2 preletel okolo Uránu v roku 1986 a okolo Neptúna v roku 1989. Žiadna iná sonda tam zatiaľ nebola."
       }
     ],
     "missions": [],
