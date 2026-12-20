@@ -14,7 +14,8 @@ extends Node3D
 #   map         mapa Slnečnej sústavy, hráč riadi raketu (klik a drž)
 #   travel      raketa prilieta k planéte, kamera sa približuje
 #   body        obežná dráha planéty: úlohy, sonda, pokusy, kvíz
-#   landing     krátke stmavenie pri pristávaní a štarte
+#   landing     pristávanie a štart z povrchu (animácia rakety a stmavenie;
+#               štart z povrchu je animovaný od verzie 0.4)
 #   surface     chôdza po povrchu (scripts/surface.gd)
 #   experiment  beží pokus Deň a noc
 #   rings       prelet cez prstence (scripts/ring_flight.gd, verzia 0.4)
@@ -594,7 +595,17 @@ func _open_fact(i: int) -> void:
 		"image": "cards/fact_%s_%d" % [current, i + 1],
 	})
 	card.closed.connect(Game.mark.bind("fact:%s:%d" % [current, i]))
+	# objav s kľúčom "show" ukáže niečo na oblohe povrchu (verzia 0.4);
+	# Astro na to upozorní, keď hráč zavrie kartu
+	var show: String = str(f.get("show", ""))
+	if state == "surface" and surface != null and show != "" and surface.show_sky(show):
+		card.closed.connect(_on_sky_shown.bind(show))
 	open_modal(card)
+
+
+func _on_sky_shown(kind: String) -> void:
+	if state == "surface":
+		speech.hint(Game.t("sky_" + kind, {"name": str(Game.body_by_id[current]["name"])}))
 
 
 # Karta sondy – otvára sa z mapy (raketa pri sonde) aj z obežnej dráhy.
@@ -756,6 +767,7 @@ func _start_surface() -> void:
 	add_child(surface)
 	surface.fact_reached.connect(_open_fact)
 	surface.landed.connect(_on_landed)
+	surface.took_off.connect(_on_took_off)
 	surface.antipode_reached.connect(_on_antipode)
 	surface.sample_collected.connect(_on_sample)
 	_fade_to(0.0, _fade_done)
@@ -778,13 +790,20 @@ func _on_antipode() -> void:
 	Game.mark("walk:antipode")
 
 
+# Štart z povrchu (verzia 0.4): najprv animácia v surface.gd, po signáli
+# took_off stmavne obrazovka. Počas štartu je UI preč a kliky blokuje
+# (zatiaľ priehľadná) vrstva fade.
 func _take_off() -> void:
-	if state != "surface":
+	if state != "surface" or surface == null:
 		return
 	state = "landing"
 	_clear_body_ui()
 	speech.clear()
-	Game.sfx("launch")
+	fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	surface.take_off()
+
+
+func _on_took_off() -> void:
 	_fade_to(1.0, _end_surface)
 
 
@@ -833,18 +852,30 @@ func _build_surface_ui() -> void:
 	var percent: int = int(round(float(s.get("gravity", 1.0)) * 100.0))
 	vb.add_child(UI.label(Game.t("surface_gravity", {"g": percent}), 15, UI.YELLOW, true))
 	vb.add_child(UI.wrap(Game.t("surface_controls"), 14, UI.MUTED))
+	# pri viac ako 5 objavoch (napr. Mars, verzia 0.4) sú riadky nižšie
+	# a zoznam sa posúva, aby panel neprekryl radar vpravo dole
+	var compact: bool = facts.size() > 5
+	var rows: VBoxContainer = vb
+	if compact:
+		var sc = ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.custom_minimum_size = Vector2(0, 5 * 34)
+		rows = UI.vbox(4)
+		rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(rows)
+		vb.add_child(sc)
 	for i in facts.size():
 		var known: bool = Game.has("fact:%s:%d" % [current, i])
 		var text: String = Game.t("surface_beacon_found", {"title": str(facts[i].get("title", ""))}) if known else Game.t("surface_beacon", {"n": i + 1})
-		var row = UI.button(text, "ghost", 15)
+		var row = UI.button(text, "ghost", 14 if compact else 15)
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		row.custom_minimum_size = Vector2(0, 38)
+		row.custom_minimum_size = Vector2(0, 30 if compact else 38)
 		row.clip_text = true
 		row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		if known:
 			UI.paint(row, Color(UI.GREEN.r, UI.GREEN.g, UI.GREEN.b, 0.16), UI.GREEN)
 		row.pressed.connect(_walk_to.bind(i))
-		vb.add_child(row)
+		rows.add_child(row)
 	var jump = UI.button(Game.t("jump"), "ghost", 16)
 	jump.pressed.connect(_jump)
 	vb.add_child(jump)

@@ -101,6 +101,28 @@ kľúče, zlé `correct`, pokusy bez textu a neznáme karty `sk`. Musí skonči�
 „V poriadku“. Nové druhy obsahu daj do samostatných JSON v `game/data/`
 a zachovaj štýl kľúčov (`id` anglicky malými písmenami, texty po slovensky).
 
+## Objav, ktorý niečo ukáže na oblohe (kľúč `show`)
+
+Objav v `bodies.json` môže mať voliteľný kľúč `"show"` (verzia 0.4). Keď hráč
+na povrchu dôjde k jeho majáku, na oblohe sa niečo ukáže a Astro na to
+upozorní textom `sky_<hodnota>` z `texts.json`.
+
+| Hodnota | Čo sa ukáže | Podmienka |
+|---|---|---|
+| `"moons"` | mesiace telesa z jeho poľa `"moons"`, pomaly sa posúvajú | teleso má `"moons"` a `"surface"` |
+
+```
+{ "title": "Dva malé mesiace", "text": "…", "show": "moons" }
+```
+
+Nové hodnoty pridáva programátor (`show_sky` v `scripts/surface.gd`
+a `SHOW_KINDS` v `tools/check_content.py`). Po úprave spusti
+`python3 tools/check_content.py` – nepovolenú hodnotu nahlási.
+
+**Prachové víry:** v časti `surface` voliteľný kľúč `"dust_devils"` – počet
+vírov na povrchu (celé číslo 0–5, Mars má 2). Patrí len tam, kde je
+atmosféra a prach (Mars); kontrola overí rozsah.
+
 ## Ako vybrať učivo
 
 Podklad je štandard ŠPÚ *Astronómia – voliteľný predmet* (kap. Slnečná sústava,

@@ -4,6 +4,7 @@ Nájde preklepy v JSON, chýbajúce texty a chyby v otázkach."""
 import json, os, re, sys, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHOW_KINDS = ["moons"]      # hodnoty kľúča "show" pri objave (surface.gd, show_sky)
 errors = []
 
 def load(name):
@@ -41,9 +42,25 @@ for b in bodies:
         for key in ("q", "hint", "explain"):
             if not q.get(key):
                 errors.append(f"bodies.json/{bid}: otázka {i + 1} nemá '{key}'")
+    # voliteľný kľúč objavu "show" – čo sa po nájdení ukáže na oblohe povrchu
+    for i, f in enumerate(b.get("facts", [])):
+        show = f.get("show")
+        if show is None:
+            continue
+        if show not in SHOW_KINDS:
+            errors.append(f"bodies.json/{bid}: objav {i + 1} má neznáme 'show': '{show}' (povolené: {', '.join(SHOW_KINDS)})")
+        elif show == "moons" and not b.get("moons"):
+            errors.append(f"bodies.json/{bid}: objav {i + 1} má 'show': 'moons', ale teleso nemá pole 'moons'")
+        elif "sky_" + show not in texts:
+            errors.append(f"bodies.json/{bid}: objav {i + 1} – chýba text 'sky_{show}' v texts.json")
+        if "surface" not in b:
+            errors.append(f"bodies.json/{bid}: objav {i + 1} má 'show', ale na telese sa nedá pristáť")
     for m in b.get("missions", []):
         if "mission_" + m not in texts:
             errors.append(f"bodies.json/{bid}: pokus '{m}' nemá text 'mission_{m}' v texts.json")
+    dd = b.get("surface", {}).get("dust_devils")
+    if dd is not None and (not isinstance(dd, int) or isinstance(dd, bool) or not 0 <= dd <= 5):
+        errors.append(f"bodies.json/{bid}: surface.dust_devils má byť celé číslo 0–5 (je {dd!r})")
     sb = b.get("surface", {}).get("sky_body")
     if sb and sb not in [x.get("id") for x in bodies]:
         errors.append(f"bodies.json/{bid}: surface.sky_body '{sb}' nie je známe teleso")
@@ -86,6 +103,7 @@ for path in glob.glob(os.path.join(ROOT, "scripts", "*.gd")):
 used |= {f"ring_end_{n}_{b.get('id')}" for b in bodies if b.get("ring_flight") for n in (1, 2)}
 used |= {"cmp_tab_" + t for t in ("size", "distance", "table")} | {"cmp_note_" + t for t in ("size", "distance", "table")}
 used |= {"dn_task_night", "dn_task_day", "settings_sound_muted", "settings_sound_no_files"} | {"journal_tab_" + t for t in ("bodies", "probes", "sk", "badges")}
+used |= {"sky_" + k for k in SHOW_KINDS}      # Game.t("sky_" + kind) v main.gd
 for k in sorted(used):
     if k not in texts:
         errors.append(f"texts.json: chýba text '{k}'")

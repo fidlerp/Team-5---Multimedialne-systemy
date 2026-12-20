@@ -8,6 +8,8 @@ extends Node3D
 #
 # Raketa pristane, hráč vystúpi a hľadá svietiace majáky. Každý maják je jeden
 # "objav" z data/bodies.json. Výška skoku závisí od gravitácie telesa.
+# Pri štarte (take_off, verzia 0.4) hráč a Astro nastúpia a raketa odletí
+# rovnako, ako priletela.
 #
 # Ovládanie: W / šípka hore = dopredu, S = dozadu, A a D = otáčanie,
 #            medzerník = skok, klik na objav = astronaut tam dôjde sám.
@@ -20,7 +22,12 @@ extends Node3D
 #   sun_size  veľkosť Slnka na oblohe (0 = nevidno ho)
 #   sky_body  id telesa na oblohe (napr. "jupiter"), sky_size jeho veľkosť
 #   rocks     počet kameňov         note  čo povie Astro po pristátí
+#   dust_devils  počet prachových vírov (0–5, verzia 0.4), napr. Mars 2
 # Vlastná textúra pôdy: assets/art/surfaces/<id>.png
+#
+# Objav môže mať voliteľný kľúč "show" (verzia 0.4) – čo sa po jeho nájdení
+# ukáže na oblohe. "moons" = mesiace telesa z poľa "moons" v bodies.json
+# (show_sky). Ak je objav už nájdený, mesiace sú na oblohe hneď po pristátí.
 #
 # Celý povrch leží hlboko "pod" Slnečnou sústavou (Y = -3000), aby sa obe
 # scény navzájom nevideli. Všetky výpočty nižšie sú v miestnych súradniciach,
@@ -29,6 +36,7 @@ extends Node3D
 
 signal fact_reached(index)
 signal landed
+signal took_off                  # raketa po štarte zmizla hore (verzia 0.4)
 signal antipode_reached
 signal sample_collected(index)
 
@@ -42,6 +50,9 @@ const JUMP_SPEED = 6.0
 const EARTH_GRAVITY = 16.0
 const ROCKET_SCALE = 3.5
 const SUN_DIR = Vector3(0.5, 0.42, -0.76)
+const DEVIL_PUFFS = 120          # obláčiky v jednom víre (kvôli WebGL najviac 150)
+const DEVIL_SPEED = 1.0          # rýchlosť presunu víru po guli
+const DEVIL_AVOID = 10.0         # bližšie k rakete vír nepríde
 
 var solar
 var body: Dictionary = {}
@@ -84,6 +95,9 @@ var _print_count: int = 0
 var _print_dist: float = 0.0
 var _print_side: float = 1.0
 var _dust: CPUParticles3D
+var _sky_moons: Node3D = null    # mesiace na oblohe (show_sky "moons")
+var _sky_moon_list: Array = []   # {node, angle, speed, elev}
+var _devils: Array = []          # prachové víry: {node, dir, head, spin}
 
 
 func setup(b: Dictionary, solar_ref) -> void:
@@ -102,8 +116,15 @@ func _ready() -> void:
 	_build_beacons()
 	_build_samples()
 	_build_prints()
+	_build_dust_devils()
 	_build_actors()
 	refresh()
+	# objavy, ktoré niečo ukazujú na oblohe a hráč ich už našiel
+	var facts: Array = body.get("facts", [])
+	for i in facts.size():
+		var show: String = str(facts[i].get("show", ""))
+		if show != "" and Game.has("fact:%s:%d" % [str(body.get("id", "")), i]):
+			show_sky(show)
 	_start_landing()
 
 
@@ -399,13 +420,100 @@ func _build_light_and_sky() -> void:
 			planet.add_child(Fx.rings(size, sky_rings, Art.texture("planets/" + sky_id + "_rings")))
 
 
+# --- čo ukazujú objavy na oblohe (kľúč "show", verzia 0.4) ----------------------
+
+# Ukáže na oblohe to, čo patrí k objavu. Vráti true, ak sa niečo nové ukázalo
+# (vtedy na to Astro upozorní). Zatiaľ pozná len "moons".
+func show_sky(kind: String) -> bool:
+	if kind == "moons":
+		return _show_moons()
+	return false
+
+
+# Mesiace telesa z poľa "moons" sa objavia nízko nad obzorom pred hráčom
+# a pomaly sa posúvajú – rýchlejšie tie s kratšou dobou obehu ("period").
+# Malé mesiace (radius < 0.08, napr. Phobos a Deimos) sú hrboľaté,
+# veľké (Mesiac, mesiace Jupitera) sú guľaté.
+func _show_moons() -> bool:
+	var moons: Array = body.get("moons", [])
+	if _sky_moons != null or moons.is_empty():
+		return false
+	_sky_moons = Node3D.new()
+	add_child(_sky_moons)
+	_sky_moons.basis = _basis_on(_up, _fwd)
+	for i in moons.size():
+		var m: Dictionary = moons[i]
+		var r: float = clampf(float(m.get("radius", 0.05)) * 110.0, 3.0, 14.0)
+		var lumpy: bool = float(m.get("radius", 0.05)) < 0.08
+		var mi = MeshInstance3D.new()
+		mi.mesh = _moon_mesh(r, lumpy, _seed + 17 * i)
+		var mat = StandardMaterial3D.new()
+		var c: Color = Color(str(m.get("color", "999999")))
+		mat.albedo_color = c
+		mat.roughness = 1.0
+		mat.emission_enabled = true          # aby boli vidieť aj v tieni
+		mat.emission = c
+		mat.emission_energy_multiplier = 0.2
+		mi.material_override = mat
+		mi.rotation = Vector3(0.7 * i, 1.3 * i, 0.4)
+		_sky_moons.add_child(mi)
+		_sky_moon_list.append({
+			"node": mi,
+			"angle": -0.35 + 0.3 * float(i),
+			"speed": 0.12 / maxf(1.0, float(m.get("period", 8))),
+			"elev": deg_to_rad(14.0 + 7.0 * float(i)),
+		})
+	_place_sky_moons(0.0)
+	return true
+
+
+func _moon_mesh(r: float, lumpy: bool, seed_value: int) -> Mesh:
+	var sm = SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2.0
+	sm.radial_segments = 16
+	sm.rings = 8
+	if not lumpy:
+		return sm
+	# hrboľatý tvar "zemiaka": body gule posunieme podľa šumu
+	var arrays: Array = sm.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var n = FastNoiseLite.new()
+	n.seed = seed_value
+	n.frequency = 0.35 / r
+	for i in verts.size():
+		var d: Vector3 = verts[i].normalized()
+		var k: float = 1.0 + 0.28 * n.get_noise_3dv(d * r)
+		verts[i] = Vector3(d.x * 1.3, d.y * 0.85, d.z) * r * k
+		normals[i] = d
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var shaped = ArrayMesh.new()
+	shaped.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return shaped
+
+
+func _place_sky_moons(delta: float) -> void:
+	for mm in _sky_moon_list:
+		mm["angle"] = float(mm["angle"]) + float(mm["speed"]) * delta
+		var a: float = float(mm["angle"])
+		var e: float = float(mm["elev"])
+		var node: Node3D = mm["node"]
+		node.position = Vector3(sin(a) * cos(e), sin(e), -cos(a) * cos(e)) * 260.0
+		node.rotate_y(delta * 0.1)
+
+
 # --- majáky s objavmi ----------------------------------------------------------
 
 func _build_beacons() -> void:
 	var facts: Array = body.get("facts", [])
+	# čím vyššie číslo objavu, tým ďalej od rakety (od 52° až po 150° od nej).
+	# Pri 4 objavoch je krok 36° ako doteraz; pri viacerých (napr. Mars so 7,
+	# verzia 0.4) sa krok zmenší, aby sa majáky nezhlukli pri odvrátenej strane.
+	var step: float = minf(36.0, 98.0 / float(maxi(1, facts.size() - 1)))
 	for i in facts.size():
-		# čím vyššie číslo objavu, tým ďalej od rakety (až na druhú stranu gule)
-		var polar: float = deg_to_rad(minf(52.0 + 36.0 * float(i), 150.0))
+		var polar: float = deg_to_rad(minf(52.0 + step * float(i), 150.0))
 		var az: float = -1.2 + 2.4 * float(i)
 		var dir: Vector3 = Vector3(sin(polar) * cos(az), cos(polar), sin(polar) * sin(az)).normalized()
 		var node = Node3D.new()
@@ -536,6 +644,97 @@ func _build_prints() -> void:
 	add_child(_dust)
 
 
+# --- prachové víry (verzia 0.4) ----------------------------------------------------
+
+# Priesvitné krútiace sa stĺpy prachu. Obláčiky stúpajú z krúžku pri zemi
+# a rozširujú sa do lievika; celý vír sa točí okolo svojej osi, takže prach
+# krúži. Víry sa pomaly presúvajú po guli a vyhýbajú sa rakete.
+# CPUParticles3D (nie GPUParticles3D) kvôli rendereru GL Compatibility a WebGL.
+func _build_dust_devils() -> void:
+	var count: int = clampi(int(spec.get("dust_devils", 0)), 0, 5)
+	if count <= 0:
+		return
+	var rng = RandomNumberGenerator.new()
+	rng.seed = _seed + 505
+	var puff = SphereMesh.new()
+	puff.radius = 0.5
+	puff.height = 1.0
+	puff.radial_segments = 6
+	puff.rings = 3
+	var pmat = StandardMaterial3D.new()
+	pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pmat.vertex_color_use_as_albedo = true
+	puff.material = pmat
+	var dust: Color = Color(str(_ground_colors()[1])).lightened(0.2)
+	var ramp = Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.25, 1.0])
+	ramp.colors = PackedColorArray([Color(dust.r, dust.g, dust.b, 0.0), Color(dust.r, dust.g, dust.b, 0.42), Color(dust.r, dust.g, dust.b, 0.0)])
+	var grow = Curve.new()
+	grow.add_point(Vector2(0.0, 0.5))
+	grow.add_point(Vector2(1.0, 1.6))
+	for i in count:
+		# začni ďaleko od rakety (raketa stojí na "severnom póle" gule)
+		var dir: Vector3 = Vector3.DOWN
+		for attempt in 20:
+			dir = Vector3(rng.randf_range(-1.0, 1.0), rng.randf_range(-1.0, 0.5), rng.randf_range(-1.0, 1.0))
+			if dir.length() > 0.1:
+				break
+		dir = dir.normalized()
+		var node = Node3D.new()
+		add_child(node)
+		var p = CPUParticles3D.new()
+		p.mesh = puff
+		p.amount = mini(DEVIL_PUFFS, 150)
+		p.lifetime = 3.2
+		p.local_coords = true           # prach sa točí spolu s vírom
+		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+		p.emission_ring_axis = Vector3.UP
+		p.emission_ring_radius = 0.9
+		p.emission_ring_inner_radius = 0.4
+		p.emission_ring_height = 0.2
+		p.direction = Vector3.UP
+		p.spread = 6.0
+		p.gravity = Vector3(0, 0.4, 0)
+		p.initial_velocity_min = 2.4
+		p.initial_velocity_max = 3.4
+		p.radial_accel_min = 0.3      # lievik: hore je vír širší
+		p.radial_accel_max = 0.8
+		p.scale_amount_min = 0.7
+		p.scale_amount_max = 1.4
+		p.scale_amount_curve = grow
+		p.color_ramp = ramp
+		node.add_child(p)
+		_devils.append({"node": node, "dir": dir, "head": _tangent(dir), "spin": rng.randf_range(0.0, TAU)})
+	_move_dust_devils(0.0)
+
+
+func _move_dust_devils(delta: float) -> void:
+	for i in _devils.size():
+		var d: Dictionary = _devils[i]
+		var dir: Vector3 = d["dir"]
+		var head: Vector3 = d["head"]
+		# pomaly mení smer, akoby ho niesol vietor
+		head = head.rotated(dir, sin(_clock * 0.3 + float(i) * 2.1) * 0.5 * delta)
+		# pri rakete odbočí preč od nej
+		if dir.dot(Vector3.UP) > cos(DEVIL_AVOID / RADIUS):
+			var away: Vector3 = Vector3.DOWN - dir * dir.dot(Vector3.DOWN)
+			if away.length() > 0.001:
+				head = head.lerp(away.normalized(), 1.0 - exp(-2.5 * delta))
+		head = (head - dir * dir.dot(head)).normalized()
+		if delta > 0.0:
+			var axis: Vector3 = dir.cross(head).normalized()
+			var ang: float = DEVIL_SPEED * delta / RADIUS
+			dir = dir.rotated(axis, ang).normalized()
+			head = head.rotated(axis, ang)
+			head = (head - dir * dir.dot(head)).normalized()
+		d["dir"] = dir
+		d["head"] = head
+		d["spin"] = float(d["spin"]) + 2.6 * delta
+		var node: Node3D = d["node"]
+		node.transform = Transform3D(_basis_on(dir, head) * Basis(Vector3.UP, float(d["spin"])), dir * (RADIUS + ground_h(dir)))
+
+
 func _puff() -> void:
 	_dust.restart()
 	_dust.emitting = true
@@ -645,6 +844,43 @@ func _landing_done() -> void:
 	landed.emit()
 
 
+# Štart z povrchu – zrkadlo pristátia (verzia 0.4). Astronaut a Astro
+# "nastúpia" (zmenšia sa a zmiznú pri rakete), kamera prejde do pohľadu ako
+# pri pristátí, raketa zvíri prach a stúpa 3 s o 40 jednotiek. Potom pošle
+# signál took_off. Počas štartu sa nedá chodiť (_landing = true).
+func take_off() -> void:
+	if _landing:
+		return
+	_landing = true
+	_has_target = false
+	_jump_request = false
+	var base: Vector3 = Vector3(0, RADIUS + 0.5, 0)      # pätka rakety
+	var board = create_tween().set_parallel(true)
+	for actor in [player, _robot]:
+		var a: Node3D = actor
+		# kto stojí blízko, dôjde k rakete; kto je ďaleko, zmizne na mieste
+		var goal: Vector3 = base if a.position.distance_to(base) < 10.0 else a.position
+		board.tween_property(a, "position", goal, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		board.tween_property(a, "scale", a.scale * 0.05, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	board.chain().tween_callback(_hide_crew)
+	board.chain().tween_interval(0.5)                    # kamera sa presunie k rakete
+	board.chain().tween_callback(_ignite)
+	board.chain().tween_property(_rocket, "position:y", _rocket.position.y + 40.0, 3.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	board.chain().tween_callback(func() -> void: took_off.emit())
+
+
+func _hide_crew() -> void:
+	player.visible = false
+	_robot.visible = false
+
+
+func _ignite() -> void:
+	if _flame != null:
+		_flame.visible = true
+	_puff()
+	Game.sfx("launch")
+
+
 # --- pohyb ---------------------------------------------------------------------
 
 # Obloha s atmosférou: obzor je tam, kde ho vidí hráč, a na odvrátenej strane
@@ -667,6 +903,8 @@ func _process(delta: float) -> void:
 		b["gem"].rotate_y(delta * 1.5)
 
 	_update_sky(Vector3.UP if _landing else _up)
+	_place_sky_moons(delta)
+	_move_dust_devils(delta)
 	for s in samples:
 		if s["node"] != null and not bool(s["taken"]):
 			var gem: Node3D = s["node"].get_node("Gem")
